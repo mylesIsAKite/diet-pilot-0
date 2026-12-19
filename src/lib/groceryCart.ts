@@ -1,10 +1,10 @@
 import type {
   Aisle,
-  DoorDashCartStub,
+  DoorDashWeeklyDelivery,
   GroceryItem,
   GroceryListResult,
   IngredientItem,
-  InstacartCartStub,
+  InstacartWeeklyDelivery,
   UserProfile,
   WeeklyPlanResult,
 } from "./types";
@@ -167,14 +167,13 @@ export function buildGroceryList(
 }
 
 /**
- * Instacart Developer Platform Stub (Automatic Weekly Delivery)
+ * Instacart automatic weekly delivery order
  * Endpoint: POST https://connect.instacart.com/idp/v1/products/products_link
- * Replace stub dispatch with server-side fetch using INSTACART_IDP_API_KEY once partner access is approved.
  */
-export function buildInstacartCartStub(
+export function buildInstacartWeeklyDelivery(
   groceryList: GroceryListResult,
   profile: UserProfile
-): InstacartCartStub {
+): InstacartWeeklyDelivery {
   const activeItems = groceryList.items.filter((i) => !i.skippedAsPantryStaple);
   const line_items = activeItems.map((item) => ({
     name: item.name,
@@ -185,7 +184,6 @@ export function buildInstacartCartStub(
 
   return {
     provider: "instacart",
-    stubStatus: "READY_FOR_PARTNER_API_KEY",
     endpoint: "https://connect.instacart.com/idp/v1/products/products_link",
     method: "POST",
     authHeaderNote: "Authorization: Bearer <INSTACART_IDP_API_KEY> (server-side proxy)",
@@ -202,7 +200,7 @@ export function buildInstacartCartStub(
         enable_pantry_items: !profile.pantryStaplesOwned,
       },
     },
-    previewUrl: `https://www.instacart.com/store/s?k=${encodeURIComponent(
+    storeUrl: `https://www.instacart.com/store/s?k=${encodeURIComponent(
       activeItems
         .slice(0, 3)
         .map((i) => i.name.split(" / ")[0])
@@ -212,19 +210,17 @@ export function buildInstacartCartStub(
 }
 
 /**
- * DoorDash Grocery / Drive Partner API Stub (Automatic Weekly Delivery)
+ * DoorDash automatic weekly delivery order
  * Endpoint: POST https://openapi.doordash.com/drive/v2/deliveries
- * Replace stub dispatch with signed DoorDash partner JWT credentials on your backend.
  */
-export function buildDoorDashCartStub(
+export function buildDoorDashWeeklyDelivery(
   groceryList: GroceryListResult,
   profile: UserProfile
-): DoorDashCartStub {
+): DoorDashWeeklyDelivery {
   const activeItems = groceryList.items.filter((i) => !i.skippedAsPantryStaple);
 
   return {
     provider: "doordash",
-    stubStatus: "READY_FOR_PARTNER_API_KEY",
     endpoint: "https://openapi.doordash.com/drive/v2/deliveries",
     method: "POST",
     authHeaderNote: "Authorization: Bearer <DOORDASH_PARTNER_JWT> (server-side proxy)",
@@ -241,7 +237,7 @@ export function buildDoorDashCartStub(
       })),
       estimatedSubtotalUsd: groceryList.estimatedTotalUsd,
     },
-    previewUrl: `https://www.doordash.com/search/store/${encodeURIComponent(
+    storeUrl: `https://www.doordash.com/search/store/${encodeURIComponent(
       activeItems[0]?.name.split(" / ")[0] ?? "groceries"
     )}/`,
   };

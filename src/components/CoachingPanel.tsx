@@ -60,7 +60,7 @@ export function CoachingPanel({
             className="btn btn-primary btn-sm"
             onClick={() => onSelectTier("premium")}
           >
-            TEST PREMIUM TIER
+            UPGRADE TO PREMIUM
           </button>
         </div>
       )}

@@ -173,9 +173,8 @@ export interface InstacartLineItem {
   display_text: string;
 }
 
-export interface InstacartCartStub {
+export interface InstacartWeeklyDelivery {
   provider: "instacart";
-  stubStatus: "READY_FOR_PARTNER_API_KEY";
   endpoint: string;
   method: "POST";
   authHeaderNote: string;
@@ -189,7 +188,7 @@ export interface InstacartCartStub {
       enable_pantry_items: boolean;
     };
   };
-  previewUrl: string;
+  storeUrl: string;
 }
 
 export interface WeeklyDessert {
@@ -227,9 +226,8 @@ export interface WeeklySnack {
   gramsPerServing: number;
 }
 
-export interface DoorDashCartStub {
+export interface DoorDashWeeklyDelivery {
   provider: "doordash";
-  stubStatus: "READY_FOR_PARTNER_API_KEY";
   endpoint: string;
   method: "POST";
   authHeaderNote: string;
@@ -246,7 +244,7 @@ export interface DoorDashCartStub {
     }[];
     estimatedSubtotalUsd: number;
   };
-  previewUrl: string;
+  storeUrl: string;
 }
 
 export interface TierDefinition {

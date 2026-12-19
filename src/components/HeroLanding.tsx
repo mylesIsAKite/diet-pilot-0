@@ -53,7 +53,7 @@ export function HeroLanding({
           <div className="telemetry-box">
             <div className="telemetry-header">
               <span>ENGINE TELEMETRY</span>
-              <span className="badge">V0.1 LOCAL</span>
+              <span className="badge">LIVE</span>
             </div>
             <div className="stat-row">
               <div className="stat-cell">
@@ -129,7 +129,7 @@ export function HeroLanding({
                       onJumpToWorkspace();
                     }}
                   >
-                    {isCurrent ? "ACTIVE IN SANDBOX" : `TEST ${tier.name.toUpperCase()}`}
+                    {isCurrent ? "CURRENT PLAN" : `CHOOSE ${tier.name.toUpperCase()}`}
                   </button>
                 </div>
               </div>

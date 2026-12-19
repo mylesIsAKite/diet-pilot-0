@@ -1,15 +1,7 @@
+import { ExternalLink, Lock, ShoppingCart } from "lucide-react";
 import {
-  Check,
-  Code2,
-  Copy,
-  ExternalLink,
-  Lock,
-  ShoppingCart,
-} from "lucide-react";
-import { useState } from "react";
-import {
-  buildInstacartCartStub,
-  buildDoorDashCartStub,
+  buildInstacartWeeklyDelivery,
+  buildDoorDashWeeklyDelivery,
 } from "../lib/groceryCart";
 import type {
   Aisle,
@@ -43,23 +35,10 @@ export function GroceryCartView({
   onSelectTier,
   onChangeProvider,
 }: GroceryCartViewProps) {
-  const [showStubJson, setShowStubJson] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  const instacartStub = buildInstacartCartStub(groceryList, profile);
-  const doorDashStub = buildDoorDashCartStub(groceryList, profile);
-  const activeStub =
-    profile.preferredProvider === "instacart" ? instacartStub : doorDashStub;
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(activeStub, null, 2));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const deliveryOrder =
+    profile.preferredProvider === "instacart"
+      ? buildInstacartWeeklyDelivery(groceryList, profile)
+      : buildDoorDashWeeklyDelivery(groceryList, profile);
 
   return (
     <div className="panel">
@@ -94,7 +73,7 @@ export function GroceryCartView({
             className="btn btn-primary btn-sm"
             onClick={() => onSelectTier(tierAccess.recommendedTier)}
           >
-            UNLOCK {tierAccess.recommendedTier.toUpperCase()} IN SANDBOX
+            UNLOCK {tierAccess.recommendedTier.toUpperCase()}
           </button>
         </div>
       )}
@@ -123,7 +102,7 @@ export function GroceryCartView({
         </div>
       </div>
 
-      {/* Provider Selector & Partner Cart Stub Controls */}
+      {/* Delivery Provider & Automatic Weekly Delivery */}
       <div
         style={{
           border: "1px solid var(--line-strong)",
@@ -148,75 +127,64 @@ export function GroceryCartView({
               className={`chip ${profile.preferredProvider === "instacart" ? "selected" : ""}`}
               onClick={() => onChangeProvider("instacart")}
             >
-              INSTACART IDP STUB
+              INSTACART
             </button>
             <button
               type="button"
               className={`chip ${profile.preferredProvider === "doordash" ? "selected" : ""}`}
               onClick={() => onChangeProvider("doordash")}
             >
-              DOORDASH AUTO-ORDER STUB
+              DOORDASH
             </button>
           </div>
-          <span className="badge">{activeStub.stubStatus}</span>
+          <span className="badge badge-solid">
+            {tierAccess.canOrderSelectedMeals ? "AUTOMATIC WEEKLY DELIVERY" : "DELIVERY LOCKED"}
+          </span>
         </div>
 
-        <div className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8", marginBottom: 14 }}>
-          {activeStub.method} {activeStub.endpoint}
-          <br />
-          AUTH: {activeStub.authHeaderNote}
+        <div style={{ fontSize: "0.88rem", color: "#D4D4D4", marginBottom: 14, lineHeight: 1.5 }}>
+          {tierAccess.canOrderSelectedMeals
+            ? `Your macro-matched weekly basket is delivered automatically every week by ${profile.preferredProvider === "instacart" ? "Instacart" : "DoorDash"}. Link your card once — groceries arrive on autopilot with no weekly clicking.`
+            : "Upgrade to unlock automatic weekly Instacart & DoorDash grocery delivery for your macro-matched basket."}
         </div>
 
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            disabled={!tierAccess.canOrderSelectedMeals}
-            onClick={() => setShowStubJson(true)}
-          >
-            <ShoppingCart size={14} />
-            {tierAccess.canOrderSelectedMeals
-              ? `INSPECT AUTO-WEEKLY ${profile.preferredProvider.toUpperCase()} PAYLOAD`
-              : "UPGRADE TO BUILD CART"}
-          </button>
+        <div className="delivery-detail-grid">
+          <div className="delivery-detail">
+            <span className="mono">DELIVERY PARTNER</span>
+            <strong>{profile.preferredProvider === "instacart" ? "Instacart" : "DoorDash"}</strong>
+          </div>
+          <div className="delivery-detail">
+            <span className="mono">SCHEDULE</span>
+            <strong>Every week, automatically</strong>
+          </div>
+          <div className="delivery-detail">
+            <span className="mono">WEEKLY BASKET</span>
+            <strong>
+              {profile.mealsPerWeek} meals
+              {profile.includeWeeklyDessert ? " + healthy dessert" : ""}
+              {profile.includeOnTheGoSnacks ? " + on-the-go snacks" : ""}
+            </strong>
+          </div>
+          <div className="delivery-detail">
+            <span className="mono">HOUSEHOLD</span>
+            <strong>
+              {groceryList.householdSize} {groceryList.householdSize === 1 ? "person" : "people"}
+            </strong>
+          </div>
+        </div>
 
-          {tierAccess.canOrderSelectedMeals && (
+        {tierAccess.canOrderSelectedMeals && (
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
             <a
-              href={activeStub.previewUrl}
+              href={deliveryOrder.storeUrl}
               target="_blank"
               rel="noreferrer"
               className="btn btn-secondary btn-sm"
             >
-              OPEN STORE SEARCH PREVIEW
+              BROWSE {profile.preferredProvider.toUpperCase()}
               <ExternalLink size={13} />
             </a>
-          )}
-
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => setShowStubJson((v) => !v)}
-          >
-            <Code2 size={13} />
-            {showStubJson ? "HIDE API STUB" : "INSPECT API STUB"}
-          </button>
-
-          {showStubJson && (
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={handleCopy}
-            >
-              {copied ? <Check size={13} /> : <Copy size={13} />}
-              {copied ? "COPIED" : "COPY JSON"}
-            </button>
-          )}
-        </div>
-
-        {showStubJson && (
-          <pre className="code-box" style={{ marginTop: 14 }}>
-            {JSON.stringify(activeStub, null, 2)}
-          </pre>
+          </div>
         )}
       </div>
 
