@@ -107,12 +107,17 @@ export function CustomizationPanel({
         <input
           type="range"
           min={100}
-          max={320}
+          max={500}
           step={5}
           value={profile.weightLbs}
           onChange={(e) => update("weightLbs", Number(e.target.value))}
           className="range"
         />
+        <div className="range-bounds">
+          <span>100 lbs</span>
+          <span>300 lbs</span>
+          <span>500 lbs</span>
+        </div>
       </div>
 
       <div className="field-group">

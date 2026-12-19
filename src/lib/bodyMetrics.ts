@@ -47,8 +47,8 @@ export function getMetricRule(
     case "goalWeight": {
       const label = field === "currentWeight" ? "Current weight" : "Goal weight";
       return units.weightUnit === "kg"
-        ? { label: `${label} (kg)`, min: 41, max: 181, allowDecimal: true }
-        : { label: `${label} (lbs)`, min: 90, max: 400, allowDecimal: true };
+        ? { label: `${label} (kg)`, min: 45, max: 227, allowDecimal: true }
+        : { label: `${label} (lbs)`, min: 100, max: 500, allowDecimal: true };
     }
     case "age":
       return { label: "Age", min: 16, max: 95, allowDecimal: false };

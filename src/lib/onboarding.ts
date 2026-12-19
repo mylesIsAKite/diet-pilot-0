@@ -148,7 +148,7 @@ export function createInitialOnboardingAnswers(
       ? "beginner_gym"
       : "stay_active";
 
-  const currentWeight = Math.max(90, Math.min(400, profile.weightLbs || 175));
+  const currentWeight = Math.max(100, Math.min(500, profile.weightLbs || 175));
   const goalWeight =
     profile.goal === "weight_loss"
       ? Math.max(105, currentWeight - 15)
@@ -216,7 +216,7 @@ export function mapOnboardingToProfile(
 
   return {
     ...current,
-    weightLbs: Math.max(90, Math.min(400, Math.round(answers.currentWeightLbs))),
+    weightLbs: Math.max(100, Math.min(500, Math.round(answers.currentWeightLbs))),
     goal,
     pace: answers.pace,
     dietStyle: answers.dietStyle,
