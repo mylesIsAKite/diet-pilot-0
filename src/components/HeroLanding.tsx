@@ -30,9 +30,10 @@ export function HeroLanding({
             </h1>
             <p className="hero-subtitle">
               Diet Pilot 0 turns your goal, budget cap, allergies, and cooking
-              speed into a rotating weekly meal system — then pre-fills your
-              Instacart or Walmart cart with one-tap review. Built for real
-              beginners, busy lifters, and zero-waste grocery bills.
+              speed into a rotating weekly meal system plus a weekly healthy
+              dessert — with automatic weekly Instacart &amp; DoorDash grocery
+              delivery. Link your card once and groceries order automatically
+              every week with no clicking required.
             </p>
             <div className="hero-actions">
               <button
@@ -60,8 +61,8 @@ export function HeroLanding({
                 <div className="stat-label">MEAL VARIATIONS</div>
               </div>
               <div className="stat-cell">
-                <div className="stat-value">1-TAP</div>
-                <div className="stat-label">CART CONFIRMATION</div>
+                <div className="stat-value">AUTO-WK</div>
+                <div className="stat-label">INSTACART & DOORDASH</div>
               </div>
               <div className="stat-cell">
                 <div className="stat-value">15 / WK</div>
@@ -84,7 +85,7 @@ export function HeroLanding({
             >
               <ShieldCheck size={15} />
               <span>
-                Zero blind auto-charges — every cart previews before checkout.
+                Link card once — automatic weekly Instacart & DoorDash delivery with zero clicking.
               </span>
             </div>
           </div>

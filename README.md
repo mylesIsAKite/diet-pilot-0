@@ -12,12 +12,13 @@ Pure monochrome nutrition, macro-matched grocery cart builder, and judgment-free
   - Filters out allergies (`dairy`, `gluten`, `nuts`, `shellfish`, `soy`), dislikes, diet styles (`standard`, `high_protein`, `keto`, `vegetarian`, `vegan`, `pescatarian`, `halal`, `kosher`), spice tolerance, and cooking skill; scales gram weights to hit daily macro targets.
 - **Weekly Grocery Calculator & Cart Builder (`src/lib/groceryCart.ts`):**
   - Aggregates ingredients across household size/servings into an aisle-grouped, cost-estimated list with budget cap tracking and pantry-staple skipping.
-  - Typed partner integration stubs for **Instacart Developer Platform** (`POST /idp/v1/products/products_link`) and **Walmart Recipe/Affiliate Cart API** — ready for server-side partner API keys.
+  - Includes **1 rotating Weekly Healthy Dessert** per week (e.g., *Greek Yogurt Protein Cheesecake Cup*, *Dark Chocolate PB Protein Bites*, *Warm Berry Protein Crumble*, *60-Second Chocolate Protein Mug Cake*, *High-Protein Ice Cream Pint*) automatically added to the weekly grocery order.
+  - Typed partner integration stubs for **Automatic Weekly Instacart & DoorDash Grocery Delivery** (link card once, groceries order automatically every week with no clicking required) — ready for server-side partner API keys.
 - **Interactive Muscle Map & Beginner Tracks (`src/components/MuscleExplorer.tsx`):**
   - 9 clickable muscle groups (*Chest, Back, Shoulders, Biceps, Triceps, Abs & Core, Quads, Hamstrings, Glutes*) with **Gym-Anxiety Mode** prioritizing guided machines and low-attention stations, plus joint-safe mobility options and form cues.
 - **Three-Tier Subscription & Gating Logic (`src/lib/tiers.ts`):**
   - **Free ($0/mo):** Workouts, interactive muscle map, basic macro plan & text-only grocery list.
-  - **Pro ($14.99/mo):** Weekly macro-matched Instacart/Walmart carts up to **15 meals/week** + full customization.
+  - **Pro ($14.99/mo):** Automatic weekly Instacart & DoorDash grocery delivery (link card once, zero clicking) up to **15 meals/week** + 1 rotating Weekly Healthy Dessert + full customization.
   - **Bulk Deal ($24.99/mo):** Triggered at **16–21 meals/week** (full-week coverage, bulkers, families).
   - **Premium ($79–$99/mo):** Full food ordering + 1-on-1 human coaching calls (weekly in Month 1, stepping down to biweekly/monthly after Month 1).
   - Includes a **Live Sandbox Tier Switcher** in the header to test every tier's gating and upsell prompts immediately.
@@ -47,7 +48,7 @@ src/
 │   ├── types.ts             # Shared TypeScript interfaces
 │   ├── tiers.ts             # Free / Pro / Bulk Deal (15-meal cutoff) / Premium gating
 │   ├── mealGenerator.ts     # Macro calculator, dietary filter, budget/variety planner
-│   ├── groceryCart.ts       # Aisle aggregator + Instacart IDP & Walmart Cart API stubs
+│   ├── groceryCart.ts       # Aisle aggregator + Instacart IDP & DoorDash Auto-Weekly API stubs
 │   └── __tests__/
 │       └── dietPilot.test.ts
 ├── components/
@@ -62,15 +63,15 @@ src/
 └── styles.css
 ```
 
-## Instacart & Walmart Partner API Setup (Next Steps)
+## Instacart & DoorDash Partner API Setup (Next Steps)
 
 Both cart integrations are currently implemented as typed client-side stubs in `src/lib/groceryCart.ts` so you can inspect the exact request payloads without exposing credentials in the browser:
 
 1. **Instacart Developer Platform (IDP):**
    - Apply for partner access at the Instacart Developer Platform and obtain `INSTACART_IDP_API_KEY`.
    - Add a small backend proxy route (e.g., `POST /api/cart/instacart`) that forwards `buildInstacartCartStub().payload` to `https://connect.instacart.com/idp/v1/products/products_link` with `Authorization: Bearer $INSTACART_IDP_API_KEY` and returns the hosted `products_link_url`.
-2. **Walmart Affiliate / Recipe Cart API:**
-   - Register on Walmart I/O for `WM_CONSUMER.ID` and private signing key.
-   - Forward `buildWalmartCartStub().payload` through a backend proxy route (`POST /api/cart/walmart`) to resolve item IDs and return a one-tap pre-filled cart link.
+2. **DoorDash Grocery / Drive Partner API:**
+   - Obtain DoorDash partner JWT credentials (`DOORDASH_PARTNER_JWT`).
+   - Forward `buildDoorDashCartStub().payload` through a scheduled server-side job / backend proxy route (`POST /api/cart/doordash`) for automatic weekly grocery delivery.
 3. **Self-Hosting:**
    - Build static assets with `npm run build` and serve `dist/` on Vercel, Netlify, Cloudflare Pages, or any Node/static host.

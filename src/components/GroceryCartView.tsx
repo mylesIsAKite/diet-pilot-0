@@ -9,7 +9,7 @@ import {
 import { useState } from "react";
 import {
   buildInstacartCartStub,
-  buildWalmartCartStub,
+  buildDoorDashCartStub,
 } from "../lib/groceryCart";
 import type {
   Aisle,
@@ -24,7 +24,7 @@ interface GroceryCartViewProps {
   profile: UserProfile;
   tierAccess: TierAccessEvaluation;
   onSelectTier: (tier: TierId) => void;
-  onChangeProvider: (provider: "instacart" | "walmart") => void;
+  onChangeProvider: (provider: "instacart" | "doordash") => void;
 }
 
 const AISLES: Aisle[] = [
@@ -32,6 +32,7 @@ const AISLES: Aisle[] = [
   "Produce",
   "Grains & Bakery",
   "Sauces & Pantry",
+  "Healthy Desserts",
 ];
 
 export function GroceryCartView({
@@ -45,9 +46,9 @@ export function GroceryCartView({
   const [copied, setCopied] = useState(false);
 
   const instacartStub = buildInstacartCartStub(groceryList, profile);
-  const walmartStub = buildWalmartCartStub(groceryList, profile);
+  const doorDashStub = buildDoorDashCartStub(groceryList, profile);
   const activeStub =
-    profile.preferredProvider === "instacart" ? instacartStub : walmartStub;
+    profile.preferredProvider === "instacart" ? instacartStub : doorDashStub;
 
   const handleCopy = async () => {
     try {
@@ -64,7 +65,7 @@ export function GroceryCartView({
       <div className="panel-header">
         <div className="panel-title">
           <ShoppingCart size={16} />
-          <span>WEEKLY GROCERY CALCULATOR & CART BUILDER</span>
+          <span>AUTOMATIC WEEKLY GROCERY DELIVERY (INSTACART &amp; DOORDASH)</span>
         </div>
         <span className="badge">
           {groceryList.activeItemCount} ITEMS · {groceryList.totalServings} SERVINGS
@@ -150,10 +151,10 @@ export function GroceryCartView({
             </button>
             <button
               type="button"
-              className={`chip ${profile.preferredProvider === "walmart" ? "selected" : ""}`}
-              onClick={() => onChangeProvider("walmart")}
+              className={`chip ${profile.preferredProvider === "doordash" ? "selected" : ""}`}
+              onClick={() => onChangeProvider("doordash")}
             >
-              WALMART CART STUB
+              DOORDASH AUTO-ORDER STUB
             </button>
           </div>
           <span className="badge">{activeStub.stubStatus}</span>
@@ -174,7 +175,7 @@ export function GroceryCartView({
           >
             <ShoppingCart size={14} />
             {tierAccess.canOrderSelectedMeals
-              ? `PREVIEW ${profile.preferredProvider.toUpperCase()} CART PAYLOAD`
+              ? `INSPECT AUTO-WEEKLY ${profile.preferredProvider.toUpperCase()} PAYLOAD`
               : "UPGRADE TO BUILD CART"}
           </button>
 

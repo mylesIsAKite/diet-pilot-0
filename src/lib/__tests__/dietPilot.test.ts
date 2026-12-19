@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildGroceryList, buildInstacartCartStub, buildWalmartCartStub } from "../groceryCart";
+import { buildDoorDashCartStub, buildGroceryList, buildInstacartCartStub } from "../groceryCart";
 import { calculateMacroTargets, filterLibrary, generateWeeklyPlan } from "../mealGenerator";
 import { evaluateTierAccess, PRO_MEAL_LIMIT } from "../tiers";
 import type { UserProfile } from "../types";
@@ -115,7 +115,24 @@ describe("Grocery list aggregator & cart stubs", () => {
     expect(pantrySkippedList.estimatedTotalUsd).toBeLessThan(singleList.estimatedTotalUsd);
   });
 
-  it("builds typed Instacart and Walmart cart integration stubs", () => {
+  it("rotates a Weekly Healthy Dessert and includes it in the grocery list respecting allergies", () => {
+    const week1 = generateWeeklyPlan(BASE_PROFILE, 0);
+    const week2 = generateWeeklyPlan(BASE_PROFILE, 1);
+    expect(week1.weeklyDessert.name).not.toBe(week2.weeklyDessert.name);
+
+    const list = buildGroceryList(week1, BASE_PROFILE);
+    expect(list.byAisle["Healthy Desserts"]).toHaveLength(1);
+    expect(list.byAisle["Healthy Desserts"][0].name).toContain("Weekly Healthy Dessert");
+
+    const dairyNutFree = generateWeeklyPlan(
+      { ...BASE_PROFILE, allergies: ["dairy", "nuts"] },
+      0
+    );
+    expect(dairyNutFree.weeklyDessert.allergens).not.toContain("dairy");
+    expect(dairyNutFree.weeklyDessert.allergens).not.toContain("nuts");
+  });
+
+  it("builds typed Instacart and DoorDash automatic weekly delivery stubs", () => {
     const plan = generateWeeklyPlan(BASE_PROFILE);
     const list = buildGroceryList(plan, BASE_PROFILE);
 
@@ -125,10 +142,13 @@ describe("Grocery list aggregator & cart stubs", () => {
     expect(instacart.payload.link_type).toBe("shopping_list");
     expect(instacart.payload.line_items.length).toBe(list.activeItemCount);
 
-    const walmart = buildWalmartCartStub(list, BASE_PROFILE);
-    expect(walmart.stubStatus).toBe("READY_FOR_PARTNER_API_KEY");
-    expect(walmart.payload.items.length).toBe(list.activeItemCount);
-    expect(walmart.payload.estimatedSubtotalUsd).toBe(list.estimatedTotalUsd);
+    const doorDash = buildDoorDashCartStub(list, BASE_PROFILE);
+    expect(doorDash.stubStatus).toBe("READY_FOR_PARTNER_API_KEY");
+    expect(doorDash.provider).toBe("doordash");
+    expect(doorDash.payload.deliveryCadence).toBe("AUTOMATIC_WEEKLY");
+    expect(doorDash.payload.autoOrderEnabled).toBe(true);
+    expect(doorDash.payload.items.length).toBe(list.activeItemCount);
+    expect(doorDash.payload.estimatedSubtotalUsd).toBe(list.estimatedTotalUsd);
   });
 });
 

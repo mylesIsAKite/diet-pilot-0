@@ -1,11 +1,11 @@
 import type {
   Aisle,
+  DoorDashCartStub,
   GroceryItem,
   GroceryListResult,
   IngredientItem,
   InstacartCartStub,
   UserProfile,
-  WalmartCartStub,
   WeeklyPlanResult,
 } from "./types";
 
@@ -14,6 +14,7 @@ const AISLE_ORDER: Aisle[] = [
   "Produce",
   "Grains & Bakery",
   "Sauces & Pantry",
+  "Healthy Desserts",
 ];
 
 function formatQuantity(grams: number, unitLabel: string): string {
@@ -56,6 +57,7 @@ export function buildGroceryList(
     Produce: [],
     "Grains & Bakery": [],
     "Sauces & Pantry": [],
+    "Healthy Desserts": [],
   };
 
   const items: GroceryItem[] = [];
@@ -86,6 +88,25 @@ export function buildGroceryList(
     items.push(groceryItem);
     byAisle[item.aisle].push(groceryItem);
   }
+
+  // Include 1 Weekly Healthy Dessert (scaled by household servings) in the automatic grocery order
+  const dessert = plan.weeklyDessert;
+  const dessertCost = Number(
+    (dessert.estimatedCostPerServingUsd * household).toFixed(2)
+  );
+  const dessertGrams = dessert.gramsPerServing * household;
+  const dessertItem: GroceryItem = {
+    ingredientId: `dessert_${dessert.id}`,
+    name: `Weekly Healthy Dessert: ${dessert.groceryItemName}`,
+    aisle: "Healthy Desserts",
+    totalGrams: dessertGrams,
+    displayQuantity: `${household}× ${dessert.servingLabel}`,
+    estimatedCostUsd: dessertCost,
+    skippedAsPantryStaple: false,
+  };
+  estimatedTotalUsd += dessertCost;
+  items.push(dessertItem);
+  byAisle["Healthy Desserts"].push(dessertItem);
 
   for (const aisle of AISLE_ORDER) {
     byAisle[aisle].sort((a, b) => b.estimatedCostUsd - a.estimatedCostUsd);
@@ -121,10 +142,9 @@ export function buildGroceryList(
 }
 
 /**
- * Instacart Developer Platform Stub
+ * Instacart Developer Platform Stub (Automatic Weekly Delivery)
  * Endpoint: POST https://connect.instacart.com/idp/v1/products/products_link
- * Docs: https://docs.instacart.com/developer_platform_api/api/products/create_shopping_list_page
- * Replace stub dispatch with server-side fetch using INSTACART_API_KEY once partner access is approved.
+ * Replace stub dispatch with server-side fetch using INSTACART_IDP_API_KEY once partner access is approved.
  */
 export function buildInstacartCartStub(
   groceryList: GroceryListResult,
@@ -145,11 +165,11 @@ export function buildInstacartCartStub(
     method: "POST",
     authHeaderNote: "Authorization: Bearer <INSTACART_IDP_API_KEY> (server-side proxy)",
     payload: {
-      title: `Diet Pilot 0 — Weekly Macro Cart (${profile.mealsPerWeek} meals · ${groceryList.householdSize}x)`,
+      title: `Diet Pilot 0 — Automatic Weekly Instacart Delivery (${profile.mealsPerWeek} meals + 1 dessert · ${groceryList.householdSize}×)`,
       link_type: "shopping_list",
       instructions: [
-        "Pre-filled macro-matched weekly basket from Diet Pilot 0.",
-        "Review quantities and tap Checkout on Instacart — no blind auto-charges.",
+        "Automatic weekly Instacart grocery delivery from Diet Pilot 0.",
+        "Link your card once — macro-matched groceries and your weekly healthy dessert order automatically every week with no clicking required.",
       ],
       line_items,
       landing_page_configuration: {
@@ -167,25 +187,26 @@ export function buildInstacartCartStub(
 }
 
 /**
- * Walmart Recipe / Affiliate Cart API Stub
- * Endpoint: POST https://developer.api.walmart.com/api-proxy/service/affil/cart/v1/items
- * Replace stub dispatch with signed Walmart I/O partner credentials on your backend.
+ * DoorDash Grocery / Drive Partner API Stub (Automatic Weekly Delivery)
+ * Endpoint: POST https://openapi.doordash.com/drive/v2/deliveries
+ * Replace stub dispatch with signed DoorDash partner JWT credentials on your backend.
  */
-export function buildWalmartCartStub(
+export function buildDoorDashCartStub(
   groceryList: GroceryListResult,
   profile: UserProfile
-): WalmartCartStub {
+): DoorDashCartStub {
   const activeItems = groceryList.items.filter((i) => !i.skippedAsPantryStaple);
 
   return {
-    provider: "walmart",
+    provider: "doordash",
     stubStatus: "READY_FOR_PARTNER_API_KEY",
-    endpoint: "https://developer.api.walmart.com/api-proxy/service/affil/cart/v1/items",
+    endpoint: "https://openapi.doordash.com/drive/v2/deliveries",
     method: "POST",
-    authHeaderNote: "WM_SEC.KEY_VERSION + WM_CONSUMER.ID signature (server-side proxy)",
+    authHeaderNote: "Authorization: Bearer <DOORDASH_PARTNER_JWT> (server-side proxy)",
     payload: {
-      cartName: `Diet Pilot 0 Weekly Basket (${profile.mealsPerWeek} meals)`,
-      fulfillmentType: "DELIVERY",
+      orderName: `Diet Pilot 0 — Automatic Weekly DoorDash Delivery (${profile.mealsPerWeek} meals + 1 dessert)`,
+      deliveryCadence: "AUTOMATIC_WEEKLY",
+      autoOrderEnabled: true,
       servingsMultiplier: groceryList.householdSize,
       items: activeItems.map((i) => ({
         query: i.name,
@@ -195,8 +216,8 @@ export function buildWalmartCartStub(
       })),
       estimatedSubtotalUsd: groceryList.estimatedTotalUsd,
     },
-    previewUrl: `https://www.walmart.com/search?q=${encodeURIComponent(
-      activeItems[0]?.name.split(" / ")[0] ?? "chicken breast"
-    )}`,
+    previewUrl: `https://www.doordash.com/search/store/${encodeURIComponent(
+      activeItems[0]?.name.split(" / ")[0] ?? "groceries"
+    )}/`,
   };
 }

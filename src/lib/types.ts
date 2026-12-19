@@ -24,7 +24,7 @@ export type CookingSkill = "no_cook" | "under_15" | "under_30" | "batch_prep";
 
 export type SpiceTolerance = "none" | "mild" | "medium" | "hot";
 
-export type DeliveryProvider = "instacart" | "walmart";
+export type DeliveryProvider = "instacart" | "doordash";
 
 export type TierId = "free" | "pro" | "bulk" | "premium";
 
@@ -34,7 +34,8 @@ export type Aisle =
   | "Meat & Seafood"
   | "Produce"
   | "Grains & Bakery"
-  | "Sauces & Pantry";
+  | "Sauces & Pantry"
+  | "Healthy Desserts";
 
 export interface UserProfile {
   weightLbs: number;
@@ -133,6 +134,7 @@ export interface WeeklyPlanResult {
   filteredFormatVariations: number;
   basketSummary: BasketSummary;
   meals: GeneratedMeal[];
+  weeklyDessert: WeeklyDessert;
   warnings: string[];
 }
 
@@ -186,15 +188,32 @@ export interface InstacartCartStub {
   previewUrl: string;
 }
 
-export interface WalmartCartStub {
-  provider: "walmart";
+export interface WeeklyDessert {
+  id: string;
+  name: string;
+  description: string;
+  servingLabel: string;
+  calories: number;
+  proteinG: number;
+  carbsG: number;
+  fatG: number;
+  estimatedCostPerServingUsd: number;
+  allergens: Allergy[];
+  diets: DietStyle[];
+  groceryItemName: string;
+  gramsPerServing: number;
+}
+
+export interface DoorDashCartStub {
+  provider: "doordash";
   stubStatus: "READY_FOR_PARTNER_API_KEY";
   endpoint: string;
   method: "POST";
   authHeaderNote: string;
   payload: {
-    cartName: string;
-    fulfillmentType: "DELIVERY" | "PICKUP";
+    orderName: string;
+    deliveryCadence: "AUTOMATIC_WEEKLY";
+    autoOrderEnabled: boolean;
     servingsMultiplier: number;
     items: {
       query: string;

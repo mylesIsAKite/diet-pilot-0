@@ -5,6 +5,7 @@ import {
   PROTEINS,
   SAUCES,
   VEGGIES,
+  WEEKLY_DESSERTS,
 } from "../data/ingredients";
 import type {
   GeneratedMeal,
@@ -348,6 +349,16 @@ export function generateWeeklyPlan(
   const uniqueIngredientCount =
     usedProteins.size + usedVeggies.size + usedCarbs.size + usedSauces.size;
 
+  const eligibleDesserts = WEEKLY_DESSERTS.filter(
+    (d) =>
+      d.diets.includes(profile.dietStyle) &&
+      !profile.allergies.some((a) => d.allergens.includes(a))
+  );
+  const dessertPool =
+    eligibleDesserts.length > 0 ? eligibleDesserts : [WEEKLY_DESSERTS[2]];
+  const weeklyDessert =
+    dessertPool[((rotationOffset % dessertPool.length) + dessertPool.length) % dessertPool.length];
+
   return {
     macros,
     rawBaseVariations,
@@ -363,6 +374,7 @@ export function generateWeeklyPlan(
       uniqueIngredientCount,
     },
     meals,
+    weeklyDessert,
     warnings,
   };
 }

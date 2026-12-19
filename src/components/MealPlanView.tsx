@@ -12,7 +12,7 @@ export function MealPlanView({
   onRotateMenu,
   onOpenCart,
 }: MealPlanViewProps) {
-  const { macros, basketSummary } = plan;
+  const { macros, basketSummary, weeklyDessert } = plan;
 
   return (
     <div className="panel">
@@ -108,6 +108,53 @@ export function MealPlanView({
           </div>
         </div>
       )}
+
+      {/* Featured Rotating Weekly Healthy Dessert */}
+      <div
+        style={{
+          border: "1px solid var(--fg)",
+          background: "#000000",
+          padding: 16,
+          marginBottom: 18,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 16,
+          flexWrap: "wrap",
+          boxShadow: "var(--glow-soft)",
+        }}
+      >
+        <div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+            <span className="badge badge-solid">WEEKLY HEALTHY DESSERT · INCLUDED</span>
+            <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+              {weeklyDessert.servingLabel} · ${weeklyDessert.estimatedCostPerServingUsd.toFixed(2)}
+            </span>
+          </div>
+          <h3 className="display" style={{ fontSize: "1.08rem" }}>
+            {weeklyDessert.name}
+          </h3>
+          <p style={{ fontSize: "0.84rem", color: "#e4e4e7", marginTop: 4 }}>
+            {weeklyDessert.description} Auto-added to your weekly Instacart &amp; DoorDash order.
+          </p>
+        </div>
+        <div
+          className="mono"
+          style={{
+            display: "flex",
+            gap: 12,
+            fontSize: "0.78rem",
+            border: "1px solid var(--line-strong)",
+            padding: "8px 12px",
+            background: "#09090b",
+          }}
+        >
+          <span>{weeklyDessert.calories} kcal</span>
+          <span>P {weeklyDessert.proteinG}g</span>
+          <span>C {weeklyDessert.carbsG}g</span>
+          <span>F {weeklyDessert.fatG}g</span>
+        </div>
+      </div>
 
       {/* Meal Grid */}
       <div className="meal-grid">

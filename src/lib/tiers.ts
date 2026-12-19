@@ -20,7 +20,7 @@ export const TIERS: Record<TierId, TierDefinition> = {
       "Workout tracks (beginner, weight loss, muscle gain, injured/mobility)",
       "Basic macro targets & text-only grocery list",
     ],
-    upsellTrigger: "Tap 'Build Instacart / Walmart Cart' to unlock Pro",
+    upsellTrigger: "Unlock Automatic Weekly Instacart & DoorDash Delivery with Pro",
   },
   pro: {
     id: "pro",
@@ -35,7 +35,8 @@ export const TIERS: Record<TierId, TierDefinition> = {
     coachingCadenceLabel: null,
     highlights: [
       "Everything in Free",
-      "Weekly macro-matched Instacart & Walmart pre-filled carts",
+      "Automatic weekly Instacart & DoorDash grocery delivery (link card once, zero clicking)",
+      "1 rotating Weekly Healthy Dessert included in your plan & automatic delivery",
       "Up to 15 planned meals/week",
       "Full budget cap, allergy, diet & gym-anxiety controls",
     ],
@@ -105,7 +106,7 @@ export function evaluateTierAccess(
     upsellReason =
       clampedMeals > PRO_MEAL_LIMIT
         ? `Grocery ordering for ${clampedMeals} meals/week requires Bulk Deal ($24.99/mo) or Premium.`
-        : "Upgrade to Pro ($14.99/mo) to send your macro-matched list directly to Instacart or Walmart.";
+        : "Upgrade to Pro ($14.99/mo) for automatic weekly Instacart & DoorDash grocery delivery — link your card once and groceries order automatically every week.";
   } else if (requiresBulkUpgrade) {
     recommendedTier = "bulk";
     upsellReason = `Pro covers up to ${PRO_MEAL_LIMIT} meals/week. You selected ${clampedMeals} meals/week — switch to Bulk Deal ($24.99/mo) or Premium to unlock full-week ordering.`;

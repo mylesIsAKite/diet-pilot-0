@@ -196,7 +196,7 @@ export function App() {
 
       <footer className="container footer">
         <span>DIET PILOT 0 // PURE MONOCHROME NUTRITION & TRAINING ENGINE</span>
-        <span>LOCAL SELF-HOSTABLE BUILD · INSTACART & WALMART STUBS READY FOR API KEYS</span>
+        <span>LOCAL SELF-HOSTABLE BUILD · AUTOMATIC WEEKLY INSTACART & DOORDASH STUBS READY FOR API KEYS</span>
       </footer>
     </div>
   );
