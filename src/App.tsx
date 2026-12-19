@@ -4,12 +4,16 @@ import {
   PhoneCall,
   ShoppingCart,
   Sparkles,
+  TrendingUp,
   Users,
   Utensils,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CoachingPanel } from "./components/CoachingPanel";
-import { CommunityView } from "./components/CommunityView";
+import {
+  CommunityView,
+  type CommunityPrefillDraft,
+} from "./components/CommunityView";
 import { CustomizationPanel } from "./components/CustomizationPanel";
 import { GroceryCartView } from "./components/GroceryCartView";
 import { LandingPreview } from "./components/LandingPreview";
@@ -17,6 +21,7 @@ import { LaunchIntro } from "./components/LaunchIntro";
 import { MealPlanView } from "./components/MealPlanView";
 import { MuscleExplorer } from "./components/MuscleExplorer";
 import { OnboardingQuiz } from "./components/OnboardingQuiz";
+import { ProgressView } from "./components/ProgressView";
 import { buildGroceryList } from "./lib/groceryCart";
 import { generateWeeklyPlan } from "./lib/mealGenerator";
 import {
@@ -29,7 +34,15 @@ import {
 import { evaluateTierAccess, TIER_ORDER, TIERS } from "./lib/tiers";
 import type { TierId, UserProfile } from "./lib/types";
 
-type AppView = "landing" | "quiz" | "meals" | "cart" | "muscles" | "community" | "tiers";
+type AppView =
+  | "landing"
+  | "quiz"
+  | "meals"
+  | "cart"
+  | "muscles"
+  | "progress"
+  | "community"
+  | "tiers";
 
 const INITIAL_PROFILE: UserProfile = {
   weightLbs: 175,
@@ -64,6 +77,8 @@ export function App() {
   }, [planLock]);
   const [activeView, setActiveView] = useState<AppView>("landing");
   const [showLaunchIntro, setShowLaunchIntro] = useState(true);
+  const [communityPrefill, setCommunityPrefill] =
+    useState<CommunityPrefillDraft | null>(null);
 
   const generatedPlan = useMemo(
     () => generateWeeklyPlan(profile, rotationOffset),
@@ -173,6 +188,14 @@ export function App() {
             </button>
             <button
               type="button"
+              className={`tier-pill ${activeView === "progress" ? "active" : ""}`}
+              onClick={() => openView("progress")}
+            >
+              <TrendingUp size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              PROGRESS
+            </button>
+            <button
+              type="button"
               className={`tier-pill ${activeView === "community" ? "active" : ""}`}
               onClick={() => openView("community")}
             >
@@ -236,6 +259,7 @@ export function App() {
       {(activeView === "meals" ||
         activeView === "cart" ||
         activeView === "muscles" ||
+        activeView === "progress" ||
         activeView === "community" ||
         activeView === "tiers") && (
         <main id="pilot-workspace" className="workspace">
@@ -301,7 +325,22 @@ export function App() {
                   />
                 )}
 
-                {activeView === "community" && <CommunityView />}
+                {activeView === "progress" && (
+                  <ProgressView
+                    profile={profile}
+                    onShareToCommunity={(draft) => {
+                      setCommunityPrefill(draft);
+                      openView("community");
+                    }}
+                  />
+                )}
+
+                {activeView === "community" && (
+                  <CommunityView
+                    prefillDraft={communityPrefill}
+                    onConsumePrefill={() => setCommunityPrefill(null)}
+                  />
+                )}
 
                 {activeView === "tiers" && (
                   <CoachingPanel

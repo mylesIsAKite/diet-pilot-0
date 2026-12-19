@@ -63,7 +63,21 @@ function formatDateTime(iso: string): string {
   });
 }
 
-export function CommunityView() {
+export interface CommunityPrefillDraft {
+  body: string;
+  photoDataUrl?: string;
+  photoFileName?: string;
+}
+
+interface CommunityViewProps {
+  prefillDraft?: CommunityPrefillDraft | null;
+  onConsumePrefill?: () => void;
+}
+
+export function CommunityView({
+  prefillDraft,
+  onConsumePrefill,
+}: CommunityViewProps = {}) {
   const [initial] = useState(() => loadCommunityState());
   const [posts, setPosts] = useState<CommunityPost[]>(initial.posts);
   const [mediaRelease, setMediaRelease] = useState<MediaReleaseSignature | null>(
@@ -89,6 +103,23 @@ export function CommunityView() {
   // Inline replies
   const [openReplyPostId, setOpenReplyPostId] = useState<string | null>(null);
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (!prefillDraft) return;
+    setComposerKind("progress");
+    setBodyInput(prefillDraft.body);
+    if (prefillDraft.photoDataUrl) {
+      setPhotoDataUrl(prefillDraft.photoDataUrl);
+      setPhotoFileName(prefillDraft.photoFileName || "progress-photo.jpg");
+    }
+    setComposerError(null);
+    setComposerSuccess(
+      prefillDraft.photoDataUrl
+        ? "Milestone loaded from Progress Tracker. Sign the Media Release Agreement if needed before publishing."
+        : "Milestone loaded from Progress Tracker."
+    );
+    onConsumePrefill?.();
+  }, [prefillDraft, onConsumePrefill]);
 
   // Media Release Agreement Modal state
   const [showReleaseModal, setShowReleaseModal] = useState(false);

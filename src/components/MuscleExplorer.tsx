@@ -5,6 +5,7 @@ import {
   Copy,
   Dumbbell,
   Edit3,
+  Eye,
   History,
   Info,
   Play,
@@ -15,6 +16,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { ExerciseFormModal } from "./ExerciseFormModal";
 import {
   EQUIPMENT_FILTERS,
   EXERCISE_BY_ID,
@@ -81,6 +83,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [restSecondsLeft, setRestSecondsLeft] = useState<number>(0);
   const [expandedCueIds, setExpandedCueIds] = useState<Record<string, boolean>>({});
+  const [formExercise, setFormExercise] = useState<LibraryExercise | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const [selectedMuscle, setSelectedMuscle] = useState<MuscleGroupId | "all">("chest");
@@ -533,8 +536,19 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                             {meta && (
                               <button
                                 type="button"
+                                className="btn-outline-mono compact"
+                                title="Open visual form guide"
+                                onClick={() => setFormExercise(meta)}
+                              >
+                                <Eye size={13} />
+                                FORM
+                              </button>
+                            )}
+                            {meta && (
+                              <button
+                                type="button"
                                 className="icon-btn-mono"
-                                title="Form cue"
+                                title="Quick cue"
                                 onClick={() =>
                                   setExpandedCueIds((prev) => ({
                                     ...prev,
@@ -1031,6 +1045,14 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                     <button
                       type="button"
                       className="btn-outline-mono compact"
+                      onClick={() => setFormExercise(ex)}
+                    >
+                      <Eye size={13} />
+                      FORM
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-outline-mono compact"
                       onClick={() => openNewTemplateModal(ex)}
                     >
                       + TEMPLATE
@@ -1379,6 +1401,12 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
           </div>
         </div>
       )}
+
+      <ExerciseFormModal
+        exercise={formExercise}
+        beginnerMode={beginnerMode}
+        onClose={() => setFormExercise(null)}
+      />
     </div>
   );
 };
