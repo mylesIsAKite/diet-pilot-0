@@ -4,10 +4,12 @@ import {
   PhoneCall,
   ShoppingCart,
   Sparkles,
+  Users,
   Utensils,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CoachingPanel } from "./components/CoachingPanel";
+import { CommunityView } from "./components/CommunityView";
 import { CustomizationPanel } from "./components/CustomizationPanel";
 import { GroceryCartView } from "./components/GroceryCartView";
 import { LandingPreview } from "./components/LandingPreview";
@@ -19,7 +21,7 @@ import { generateWeeklyPlan } from "./lib/mealGenerator";
 import { evaluateTierAccess, TIER_ORDER, TIERS } from "./lib/tiers";
 import type { TierId, UserProfile } from "./lib/types";
 
-type AppView = "landing" | "quiz" | "meals" | "cart" | "muscles" | "tiers";
+type AppView = "landing" | "quiz" | "meals" | "cart" | "muscles" | "community" | "tiers";
 
 const INITIAL_PROFILE: UserProfile = {
   weightLbs: 175,
@@ -82,8 +84,11 @@ export function App() {
             style={{ background: "none", border: "none", cursor: "pointer" }}
             onClick={() => openView("landing")}
           >
-            <span className="brand-zero">0</span>
-            <span>DIET PILOT 0</span>
+            <img
+              src="/logo-wordmark.png"
+              alt="DIET PILOT Ø"
+              className="brand-wordmark"
+            />
           </button>
 
           <nav className="nav-links" aria-label="Primary Navigation">
@@ -126,6 +131,14 @@ export function App() {
             >
               <Activity size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
               MUSCLE MAP
+            </button>
+            <button
+              type="button"
+              className={`tier-pill ${activeView === "community" ? "active" : ""}`}
+              onClick={() => openView("community")}
+            >
+              <Users size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              COMMUNITY
             </button>
             <button
               type="button"
@@ -184,6 +197,7 @@ export function App() {
       {(activeView === "meals" ||
         activeView === "cart" ||
         activeView === "muscles" ||
+        activeView === "community" ||
         activeView === "tiers") && (
         <main id="pilot-workspace" className="workspace">
           <div className="container">
@@ -238,6 +252,8 @@ export function App() {
                     }
                   />
                 )}
+
+                {activeView === "community" && <CommunityView />}
 
                 {activeView === "tiers" && (
                   <CoachingPanel
