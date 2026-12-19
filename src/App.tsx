@@ -7,7 +7,7 @@ import {
   Users,
   Utensils,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CoachingPanel } from "./components/CoachingPanel";
 import { CommunityView } from "./components/CommunityView";
 import { CustomizationPanel } from "./components/CustomizationPanel";
@@ -19,6 +19,13 @@ import { MuscleExplorer } from "./components/MuscleExplorer";
 import { OnboardingQuiz } from "./components/OnboardingQuiz";
 import { buildGroceryList } from "./lib/groceryCart";
 import { generateWeeklyPlan } from "./lib/mealGenerator";
+import {
+  loadPlanLockState,
+  lockPlan,
+  savePlanLockState,
+  unlockPlan,
+  type SlotSelection,
+} from "./lib/planLock";
 import { evaluateTierAccess, TIER_ORDER, TIERS } from "./lib/tiers";
 import type { TierId, UserProfile } from "./lib/types";
 
@@ -47,14 +54,39 @@ const INITIAL_PROFILE: UserProfile = {
 
 export function App() {
   const [profile, setProfile] = useState<UserProfile>(INITIAL_PROFILE);
-  const [rotationOffset, setRotationOffset] = useState(0);
+  const [planLock, setPlanLock] = useState(() => loadPlanLockState());
+  const [rotationOffset, setRotationOffset] = useState(() =>
+    planLock.locked ? planLock.rotationOffset : 0
+  );
+
+  useEffect(() => {
+    savePlanLockState(planLock);
+  }, [planLock]);
   const [activeView, setActiveView] = useState<AppView>("landing");
   const [showLaunchIntro, setShowLaunchIntro] = useState(true);
 
-  const plan = useMemo(
+  const generatedPlan = useMemo(
     () => generateWeeklyPlan(profile, rotationOffset),
     [profile, rotationOffset]
   );
+
+  // While locked, serve the frozen snapshot so profile/rotation changes can't overwrite the chosen week.
+  const plan = planLock.locked && planLock.plan ? planLock.plan : generatedPlan;
+
+  const handleRotateMenu = () => {
+    if (planLock.locked) return;
+    setRotationOffset((n) => n + 1);
+  };
+
+  const handleLockPlan = (slots: SlotSelection) => {
+    setPlanLock((prev) =>
+      lockPlan(prev, { plan: generatedPlan, rotationOffset, slots })
+    );
+  };
+
+  const handleUnlockPlan = () => {
+    setPlanLock((prev) => unlockPlan(prev));
+  };
 
   const groceryList = useMemo(
     () => buildGroceryList(plan, profile),
@@ -182,7 +214,7 @@ export function App() {
           profile={profile}
           plan={plan}
           onChangeProfile={setProfile}
-          onRotateMenu={() => setRotationOffset((n) => n + 1)}
+          onRotateMenu={handleRotateMenu}
           onSelectTier={handleSelectTier}
           onOpenSection={(section) => openView(section)}
         />
@@ -230,8 +262,11 @@ export function App() {
                         includeOnTheGoSnacks: !prev.includeOnTheGoSnacks,
                       }))
                     }
-                    onRotateMenu={() => setRotationOffset((n) => n + 1)}
+                    onRotateMenu={handleRotateMenu}
                     onOpenCart={() => openView("cart")}
+                    planLock={planLock}
+                    onLockPlan={handleLockPlan}
+                    onUnlockPlan={handleUnlockPlan}
                   />
                 )}
 
