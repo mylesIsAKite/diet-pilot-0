@@ -15,6 +15,7 @@ const AISLE_ORDER: Aisle[] = [
   "Grains & Bakery",
   "Sauces & Pantry",
   "Healthy Desserts",
+  "On-the-Go Snacks",
 ];
 
 function formatQuantity(grams: number, unitLabel: string): string {
@@ -58,6 +59,7 @@ export function buildGroceryList(
     "Grains & Bakery": [],
     "Sauces & Pantry": [],
     "Healthy Desserts": [],
+    "On-the-Go Snacks": [],
   };
 
   const items: GroceryItem[] = [];
@@ -89,24 +91,47 @@ export function buildGroceryList(
     byAisle[item.aisle].push(groceryItem);
   }
 
-  // Include 1 Weekly Healthy Dessert (scaled by household servings) in the automatic grocery order
-  const dessert = plan.weeklyDessert;
-  const dessertCost = Number(
-    (dessert.estimatedCostPerServingUsd * household).toFixed(2)
-  );
-  const dessertGrams = dessert.gramsPerServing * household;
-  const dessertItem: GroceryItem = {
-    ingredientId: `dessert_${dessert.id}`,
-    name: `Weekly Healthy Dessert: ${dessert.groceryItemName}`,
-    aisle: "Healthy Desserts",
-    totalGrams: dessertGrams,
-    displayQuantity: `${household}× ${dessert.servingLabel}`,
-    estimatedCostUsd: dessertCost,
-    skippedAsPantryStaple: false,
-  };
-  estimatedTotalUsd += dessertCost;
-  items.push(dessertItem);
-  byAisle["Healthy Desserts"].push(dessertItem);
+  // Include 1 Weekly Healthy Dessert when enabled (scaled by household servings)
+  if (profile.includeWeeklyDessert && plan.weeklyDessert) {
+    const dessert = plan.weeklyDessert;
+    const dessertCost = Number(
+      (dessert.estimatedCostPerServingUsd * household).toFixed(2)
+    );
+    const dessertGrams = dessert.gramsPerServing * household;
+    const dessertItem: GroceryItem = {
+      ingredientId: `dessert_${dessert.id}`,
+      name: `Weekly Healthy Dessert: ${dessert.groceryItemName}`,
+      aisle: "Healthy Desserts",
+      totalGrams: dessertGrams,
+      displayQuantity: `${household}× ${dessert.servingLabel}`,
+      estimatedCostUsd: dessertCost,
+      skippedAsPantryStaple: false,
+    };
+    estimatedTotalUsd += dessertCost;
+    items.push(dessertItem);
+    byAisle["Healthy Desserts"].push(dessertItem);
+  }
+
+  // Include rotating On-the-Go Snacks when enabled (Grab-and-Go + Quick Make-and-Take)
+  if (profile.includeOnTheGoSnacks && plan.weeklySnacks.length > 0) {
+    for (const snack of plan.weeklySnacks) {
+      const snackCost = Number((snack.estimatedCostPerServingUsd * household).toFixed(2));
+      const snackGrams = snack.gramsPerServing * household;
+      const kindTag = snack.kind === "grab_and_go" ? "Grab-and-Go" : "Make-and-Take";
+      const snackItem: GroceryItem = {
+        ingredientId: `snack_${snack.id}`,
+        name: `${kindTag}: ${snack.groceryItemName}`,
+        aisle: "On-the-Go Snacks",
+        totalGrams: snackGrams,
+        displayQuantity: `${household}× ${snack.servingLabel}`,
+        estimatedCostUsd: snackCost,
+        skippedAsPantryStaple: false,
+      };
+      estimatedTotalUsd += snackCost;
+      items.push(snackItem);
+      byAisle["On-the-Go Snacks"].push(snackItem);
+    }
+  }
 
   for (const aisle of AISLE_ORDER) {
     byAisle[aisle].sort((a, b) => b.estimatedCostUsd - a.estimatedCostUsd);

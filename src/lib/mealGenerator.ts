@@ -6,6 +6,7 @@ import {
   SAUCES,
   VEGGIES,
   WEEKLY_DESSERTS,
+  WEEKLY_SNACKS,
 } from "../data/ingredients";
 import type {
   GeneratedMeal,
@@ -349,15 +350,48 @@ export function generateWeeklyPlan(
   const uniqueIngredientCount =
     usedProteins.size + usedVeggies.size + usedCarbs.size + usedSauces.size;
 
-  const eligibleDesserts = WEEKLY_DESSERTS.filter(
-    (d) =>
-      d.diets.includes(profile.dietStyle) &&
-      !profile.allergies.some((a) => d.allergens.includes(a))
-  );
-  const dessertPool =
-    eligibleDesserts.length > 0 ? eligibleDesserts : [WEEKLY_DESSERTS[2]];
-  const weeklyDessert =
-    dessertPool[((rotationOffset % dessertPool.length) + dessertPool.length) % dessertPool.length];
+  let weeklyDessert = null;
+  if (profile.includeWeeklyDessert) {
+    const eligibleDesserts = WEEKLY_DESSERTS.filter(
+      (d) =>
+        d.diets.includes(profile.dietStyle) &&
+        !profile.allergies.some((a) => d.allergens.includes(a))
+    );
+    const dessertPool =
+      eligibleDesserts.length > 0 ? eligibleDesserts : [WEEKLY_DESSERTS[2]];
+    weeklyDessert =
+      dessertPool[((rotationOffset % dessertPool.length) + dessertPool.length) % dessertPool.length];
+  }
+
+  const weeklySnacks = [];
+  if (profile.includeOnTheGoSnacks) {
+    const filterSnacks = (kind: "grab_and_go" | "make_and_take") =>
+      WEEKLY_SNACKS.filter(
+        (s) =>
+          s.kind === kind &&
+          s.diets.includes(profile.dietStyle) &&
+          !profile.allergies.some((a) => s.allergens.includes(a))
+      );
+
+    const grabPool = filterSnacks("grab_and_go");
+    const makePool = filterSnacks("make_and_take");
+    const fallbackGrab =
+      WEEKLY_SNACKS.find((s) => s.kind === "grab_and_go" && s.allergens.length === 0) ??
+      WEEKLY_SNACKS[0];
+    const fallbackMake =
+      WEEKLY_SNACKS.find((s) => s.kind === "make_and_take" && s.allergens.length === 0) ??
+      WEEKLY_SNACKS[7];
+
+    const grabChoice =
+      grabPool.length > 0
+        ? grabPool[((rotationOffset % grabPool.length) + grabPool.length) % grabPool.length]
+        : fallbackGrab;
+    const makeChoice =
+      makePool.length > 0
+        ? makePool[((rotationOffset % makePool.length) + makePool.length) % makePool.length]
+        : fallbackMake;
+    weeklySnacks.push(grabChoice, makeChoice);
+  }
 
   return {
     macros,
@@ -375,6 +409,7 @@ export function generateWeeklyPlan(
     },
     meals,
     weeklyDessert,
+    weeklySnacks,
     warnings,
   };
 }

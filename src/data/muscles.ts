@@ -12,7 +12,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Seated Chest Press Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 10–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Set seat so handles align with mid-chest.",
@@ -25,7 +25,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Incline Push-Up (Bench or Wall)",
         equipment: "Bodyweight / Calisthenics",
         setsReps: "3 × 8–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Higher hands = easier angle; lower as strength improves.",
@@ -37,7 +37,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Flat Dumbbell Bench Press",
         equipment: "Dumbbells + Bench",
         setsReps: "3 × 8–10",
-        anxietyFriendly: false,
+        beginnerFriendly: false,
         mobilityFriendly: false,
         formCues: [
           "Plant feet flat; lower dumbbells with wrists stacked over elbows.",
@@ -58,7 +58,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Chest-Supported Seated Row Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 10–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Keep chest glued to the pad so your lower back stays relaxed.",
@@ -70,7 +70,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Lat Pulldown (Neutral Grip)",
         equipment: "Cable Station",
         setsReps: "3 × 10–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Lean back just 10°; pull bar to upper collarbone.",
@@ -82,7 +82,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Single-Arm Dumbbell Row",
         equipment: "Dumbbell + Bench",
         setsReps: "3 × 10 / side",
-        anxietyFriendly: false,
+        beginnerFriendly: false,
         mobilityFriendly: false,
         formCues: [
           "Brace one hand on the bench; keep spine flat.",
@@ -103,7 +103,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Seated Machine Shoulder Press",
         equipment: "Guided Machine",
         setsReps: "3 × 10–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Use neutral (palms-facing) handles if overhead pressing feels tight.",
@@ -115,7 +115,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Lateral Raise Machine / Light Dumbbells",
         equipment: "Machine or Dumbbells",
         setsReps: "3 × 12–15",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Lead with elbows out to the sides, stopping at shoulder height.",
@@ -136,7 +136,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Preacher Curl Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 10–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Rest upper arms flat on the pad so you can't swing.",
@@ -148,7 +148,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Cable Rope Hammer Curl",
         equipment: "Cable Station",
         setsReps: "3 × 12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Thumbs point up throughout the rep.",
@@ -169,7 +169,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Cable Rope Triceps Pushdown",
         equipment: "Cable Station",
         setsReps: "3 × 12–15",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Pin elbows to your sides; spread the rope slightly at the bottom.",
@@ -181,7 +181,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Seated Triceps Dip Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 10–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: false,
         formCues: [
           "Keep shoulders down away from your ears.",
@@ -202,7 +202,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Dead Bug (Floor or Bench)",
         equipment: "Bodyweight / Mobility",
         setsReps: "3 × 8 / side",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Keep lower back gently pressed into the mat.",
@@ -214,7 +214,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Seated Ab Crunch Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 12–15",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Curl ribs toward pelvis rather than pulling with your arms.",
@@ -235,7 +235,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Seated Leg Press Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 10–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Place feet shoulder-width in the middle of the sled.",
@@ -247,7 +247,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Leg Extension Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 12–15",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Align knee joint with the machine's pivot dot.",
@@ -259,7 +259,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Goblet Squat",
         equipment: "Single Dumbbell",
         setsReps: "3 × 10",
-        anxietyFriendly: false,
+        beginnerFriendly: false,
         mobilityFriendly: false,
         formCues: [
           "Hold dumbbell close to your sternum; sit between your heels.",
@@ -280,7 +280,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Seated Leg Curl Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 10–12",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Lock thigh pad snugly so hips don't lift.",
@@ -292,7 +292,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Dumbbell Romanian Deadlift (RDL)",
         equipment: "Dumbbells",
         setsReps: "3 × 10",
-        anxietyFriendly: false,
+        beginnerFriendly: false,
         mobilityFriendly: false,
         formCues: [
           "Soft knees; hinge hips straight back as dumbbells skim thighs.",
@@ -313,7 +313,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Glute Bridge (Floor or Machine)",
         equipment: "Bodyweight / Machine",
         setsReps: "3 × 12–15",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Drive through heels and tuck pelvis slightly at the top.",
@@ -325,7 +325,7 @@ export const MUSCLE_GROUPS: MuscleGroupData[] = [
         name: "Seated Hip Abduction Machine",
         equipment: "Guided Machine",
         setsReps: "3 × 15",
-        anxietyFriendly: true,
+        beginnerFriendly: true,
         mobilityFriendly: true,
         formCues: [
           "Sit tall and push knees outward with steady control.",

@@ -3,16 +3,24 @@ import type { WeeklyPlanResult } from "../lib/types";
 
 interface MealPlanViewProps {
   plan: WeeklyPlanResult;
+  includeWeeklyDessert: boolean;
+  includeOnTheGoSnacks: boolean;
+  onToggleDessert: () => void;
+  onToggleSnacks: () => void;
   onRotateMenu: () => void;
   onOpenCart: () => void;
 }
 
 export function MealPlanView({
   plan,
+  includeWeeklyDessert,
+  includeOnTheGoSnacks,
+  onToggleDessert,
+  onToggleSnacks,
   onRotateMenu,
   onOpenCart,
 }: MealPlanViewProps) {
-  const { macros, basketSummary, weeklyDessert } = plan;
+  const { macros, basketSummary, weeklyDessert, weeklySnacks } = plan;
 
   return (
     <div className="panel">
@@ -109,51 +117,171 @@ export function MealPlanView({
         </div>
       )}
 
-      {/* Featured Rotating Weekly Healthy Dessert */}
+      {/* Optional Rotating Weekly Healthy Dessert */}
       <div
         style={{
-          border: "1px solid var(--fg)",
+          border: includeWeeklyDessert ? "1px solid var(--fg)" : "1px solid var(--line)",
+          background: "#000000",
+          padding: 16,
+          marginBottom: 14,
+          boxShadow: includeWeeklyDessert ? "var(--glow-soft)" : "none",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 12,
+            flexWrap: "wrap",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span className={`badge ${includeWeeklyDessert ? "badge-solid" : ""}`}>
+              WEEKLY HEALTHY DESSERT: {includeWeeklyDessert ? "ON" : "OFF"}
+            </span>
+            {includeWeeklyDessert && weeklyDessert && (
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+                {weeklyDessert.servingLabel} · ${weeklyDessert.estimatedCostPerServingUsd.toFixed(2)}
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={onToggleDessert}
+          >
+            {includeWeeklyDessert ? "TURN OFF DESSERT" : "ADD WEEKLY DESSERT"}
+          </button>
+        </div>
+
+        {includeWeeklyDessert && weeklyDessert ? (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 16,
+              flexWrap: "wrap",
+              marginTop: 12,
+            }}
+          >
+            <div>
+              <h3 className="display" style={{ fontSize: "1.06rem" }}>
+                {weeklyDessert.name}
+              </h3>
+              <p style={{ fontSize: "0.84rem", color: "#e4e4e7", marginTop: 4 }}>
+                {weeklyDessert.description} Auto-included in your weekly Instacart &amp; DoorDash order.
+              </p>
+            </div>
+            <div
+              className="mono"
+              style={{
+                display: "flex",
+                gap: 12,
+                fontSize: "0.76rem",
+                border: "1px solid var(--line-strong)",
+                padding: "8px 12px",
+                background: "#09090b",
+              }}
+            >
+              <span>{weeklyDessert.calories} kcal</span>
+              <span>P {weeklyDessert.proteinG}g</span>
+              <span>C {weeklyDessert.carbsG}g</span>
+              <span>F {weeklyDessert.fatG}g</span>
+            </div>
+          </div>
+        ) : (
+          <p className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8", marginTop: 10 }}>
+            EXCLUDED FROM THIS WEEK&apos;S PLAN &amp; AUTOMATIC GROCERY ORDER — MEALS ONLY.
+          </p>
+        )}
+      </div>
+
+      {/* Optional Rotating On-the-Go Snacks */}
+      <div
+        style={{
+          border: includeOnTheGoSnacks ? "1px solid var(--line-strong)" : "1px solid var(--line)",
           background: "#000000",
           padding: 16,
           marginBottom: 18,
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 16,
-          flexWrap: "wrap",
-          boxShadow: "var(--glow-soft)",
         }}
       >
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-            <span className="badge badge-solid">WEEKLY HEALTHY DESSERT · INCLUDED</span>
-            <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
-              {weeklyDessert.servingLabel} · ${weeklyDessert.estimatedCostPerServingUsd.toFixed(2)}
-            </span>
-          </div>
-          <h3 className="display" style={{ fontSize: "1.08rem" }}>
-            {weeklyDessert.name}
-          </h3>
-          <p style={{ fontSize: "0.84rem", color: "#e4e4e7", marginTop: 4 }}>
-            {weeklyDessert.description} Auto-added to your weekly Instacart &amp; DoorDash order.
-          </p>
-        </div>
         <div
-          className="mono"
           style={{
             display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
             gap: 12,
-            fontSize: "0.78rem",
-            border: "1px solid var(--line-strong)",
-            padding: "8px 12px",
-            background: "#09090b",
+            flexWrap: "wrap",
           }}
         >
-          <span>{weeklyDessert.calories} kcal</span>
-          <span>P {weeklyDessert.proteinG}g</span>
-          <span>C {weeklyDessert.carbsG}g</span>
-          <span>F {weeklyDessert.fatG}g</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span className={`badge ${includeOnTheGoSnacks ? "badge-solid" : ""}`}>
+              ON-THE-GO SNACKS: {includeOnTheGoSnacks ? "ON" : "OFF"}
+            </span>
+            {includeOnTheGoSnacks && (
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+                GRAB-AND-GO + QUICK MAKE-AND-TAKE · ROTATING WEEKLY
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={onToggleSnacks}
+          >
+            {includeOnTheGoSnacks ? "TURN OFF SNACKS" : "ADD ON-THE-GO SNACKS"}
+          </button>
         </div>
+
+        {includeOnTheGoSnacks && weeklySnacks.length > 0 ? (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+              gap: 12,
+              marginTop: 12,
+            }}
+          >
+            {weeklySnacks.map((snack) => (
+              <div
+                key={snack.id}
+                style={{
+                  border: "1px solid var(--line)",
+                  background: "#09090b",
+                  padding: 14,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                  <span className="badge">
+                    {snack.kind === "grab_and_go" ? "GRAB-AND-GO" : "QUICK MAKE-AND-TAKE"}
+                  </span>
+                  <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+                    {snack.servingLabel} · ${snack.estimatedCostPerServingUsd.toFixed(2)}
+                  </span>
+                </div>
+                <div className="display" style={{ fontSize: "0.96rem", fontWeight: 600 }}>
+                  {snack.name}
+                </div>
+                <p style={{ fontSize: "0.8rem", color: "#e4e4e7" }}>{snack.description}</p>
+                <div className="meal-macros" style={{ borderTop: "1px solid var(--line)", paddingTop: 8 }}>
+                  <span>{snack.calories} kcal</span>
+                  <span>P {snack.proteinG}g</span>
+                  <span>C {snack.carbsG}g</span>
+                  <span>F {snack.fatG}g</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8", marginTop: 10 }}>
+            EXCLUDED FROM THIS WEEK&apos;S PLAN &amp; AUTOMATIC GROCERY ORDER — MEALS ONLY.
+          </p>
+        )}
       </div>
 
       {/* Meal Grid */}

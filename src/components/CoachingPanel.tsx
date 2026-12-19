@@ -32,7 +32,7 @@ export function CoachingPanel({
             <div style={{ fontSize: "0.88rem", color: "#e4e4e7", marginTop: 4 }}>
               Cadence: <strong>{tierAccess.coachingCadence}</strong>. Includes
               unlimited grocery cart ordering (up to 21 meals/wk) plus custom
-              injury, macro, and gym-anxiety call adjustments.
+              injury, macro, and beginner workout adjustments.
             </div>
           </div>
           <span className="badge badge-solid">

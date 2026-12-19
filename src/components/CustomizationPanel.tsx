@@ -344,18 +344,56 @@ export function CustomizationPanel({
           className="toggle-row"
           role="button"
           tabIndex={0}
-          onClick={() => update("gymAnxietyMode", !profile.gymAnxietyMode)}
+          onClick={() => update("includeWeeklyDessert", !profile.includeWeeklyDessert)}
           onKeyDown={(e) =>
-            e.key === "Enter" && update("gymAnxietyMode", !profile.gymAnxietyMode)
+            e.key === "Enter" && update("includeWeeklyDessert", !profile.includeWeeklyDessert)
           }
         >
           <div>
-            <div className="toggle-row-title">Gym-Anxiety Mode</div>
+            <div className="toggle-row-title">Weekly Healthy Dessert</div>
             <div className="toggle-row-sub">
-              Prioritize guided machines & low-attention zones
+              Include 1 rotating macro dessert in plan &amp; auto-order
             </div>
           </div>
-          <div className={`toggle-indicator ${profile.gymAnxietyMode ? "on" : ""}`} />
+          <div className={`toggle-indicator ${profile.includeWeeklyDessert ? "on" : ""}`} />
+        </div>
+
+        <div
+          className="toggle-row"
+          role="button"
+          tabIndex={0}
+          onClick={() => update("includeOnTheGoSnacks", !profile.includeOnTheGoSnacks)}
+          onKeyDown={(e) =>
+            e.key === "Enter" && update("includeOnTheGoSnacks", !profile.includeOnTheGoSnacks)
+          }
+        >
+          <div>
+            <div className="toggle-row-title">On-the-Go Snacks</div>
+            <div className="toggle-row-sub">
+              Include Grab-and-Go + Quick Make-and-Take snacks
+            </div>
+          </div>
+          <div className={`toggle-indicator ${profile.includeOnTheGoSnacks ? "on" : ""}`} />
+        </div>
+
+        <div
+          className="toggle-row"
+          role="button"
+          tabIndex={0}
+          onClick={() => update("beginnerMode", !profile.beginnerMode)}
+          onKeyDown={(e) =>
+            e.key === "Enter" && update("beginnerMode", !profile.beginnerMode)
+          }
+        >
+          <div>
+            <div className="toggle-row-title">
+              Beginner: {profile.beginnerMode ? "ON" : "OFF"}
+            </div>
+            <div className="toggle-row-sub">
+              Extra beginner guidance, simpler workouts &amp; guided machines
+            </div>
+          </div>
+          <div className={`toggle-indicator ${profile.beginnerMode ? "on" : ""}`} />
         </div>
       </div>
     </aside>

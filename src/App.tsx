@@ -28,7 +28,9 @@ const INITIAL_PROFILE: UserProfile = {
   mealsPerWeek: 10,
   budgetMode: true,
   pantryStaplesOwned: true,
-  gymAnxietyMode: true,
+  beginnerMode: true,
+  includeWeeklyDessert: true,
+  includeOnTheGoSnacks: true,
   preferredProvider: "instacart",
   activeTier: "pro",
 };
@@ -101,6 +103,7 @@ export function App() {
       {/* Multi-step Interactive Onboarding Quiz */}
       <OnboardingQuiz
         profile={profile}
+        onSkipToDashboard={jumpToWorkspace}
         onAdoptPlan={(nextProfile) => {
           setProfile(nextProfile);
           setActiveTab("meals");
@@ -153,6 +156,20 @@ export function App() {
               {activeTab === "meals" && (
                 <MealPlanView
                   plan={plan}
+                  includeWeeklyDessert={profile.includeWeeklyDessert}
+                  includeOnTheGoSnacks={profile.includeOnTheGoSnacks}
+                  onToggleDessert={() =>
+                    setProfile((prev) => ({
+                      ...prev,
+                      includeWeeklyDessert: !prev.includeWeeklyDessert,
+                    }))
+                  }
+                  onToggleSnacks={() =>
+                    setProfile((prev) => ({
+                      ...prev,
+                      includeOnTheGoSnacks: !prev.includeOnTheGoSnacks,
+                    }))
+                  }
                   onRotateMenu={() => setRotationOffset((n) => n + 1)}
                   onOpenCart={() => setActiveTab("cart")}
                 />
@@ -172,12 +189,12 @@ export function App() {
 
               {activeTab === "muscles" && (
                 <MuscleExplorer
-                  gymAnxietyMode={profile.gymAnxietyMode}
+                  beginnerMode={profile.beginnerMode}
                   goal={profile.goal}
-                  onToggleGymAnxiety={() =>
+                  onToggleBeginnerMode={() =>
                     setProfile((prev) => ({
                       ...prev,
-                      gymAnxietyMode: !prev.gymAnxietyMode,
+                      beginnerMode: !prev.beginnerMode,
                     }))
                   }
                 />

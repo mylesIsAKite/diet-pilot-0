@@ -35,7 +35,8 @@ export type Aisle =
   | "Produce"
   | "Grains & Bakery"
   | "Sauces & Pantry"
-  | "Healthy Desserts";
+  | "Healthy Desserts"
+  | "On-the-Go Snacks";
 
 export interface UserProfile {
   weightLbs: number;
@@ -51,7 +52,9 @@ export interface UserProfile {
   mealsPerWeek: number;
   budgetMode: boolean;
   pantryStaplesOwned: boolean;
-  gymAnxietyMode: boolean;
+  beginnerMode: boolean;
+  includeWeeklyDessert: boolean;
+  includeOnTheGoSnacks: boolean;
   preferredProvider: DeliveryProvider;
   activeTier: TierId;
 }
@@ -134,7 +137,8 @@ export interface WeeklyPlanResult {
   filteredFormatVariations: number;
   basketSummary: BasketSummary;
   meals: GeneratedMeal[];
-  weeklyDessert: WeeklyDessert;
+  weeklyDessert: WeeklyDessert | null;
+  weeklySnacks: WeeklySnack[];
   warnings: string[];
 }
 
@@ -191,6 +195,25 @@ export interface InstacartCartStub {
 export interface WeeklyDessert {
   id: string;
   name: string;
+  description: string;
+  servingLabel: string;
+  calories: number;
+  proteinG: number;
+  carbsG: number;
+  fatG: number;
+  estimatedCostPerServingUsd: number;
+  allergens: Allergy[];
+  diets: DietStyle[];
+  groceryItemName: string;
+  gramsPerServing: number;
+}
+
+export type SnackKind = "grab_and_go" | "make_and_take";
+
+export interface WeeklySnack {
+  id: string;
+  name: string;
+  kind: SnackKind;
   description: string;
   servingLabel: string;
   calories: number;
@@ -270,7 +293,7 @@ export interface ExerciseOption {
   name: string;
   equipment: string;
   setsReps: string;
-  anxietyFriendly: boolean;
+  beginnerFriendly: boolean;
   mobilityFriendly: boolean;
   formCues: string[];
   videoDuration: string;

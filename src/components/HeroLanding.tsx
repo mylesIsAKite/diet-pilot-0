@@ -70,7 +70,7 @@ export function HeroLanding({
               </div>
               <div className="stat-cell">
                 <div className="stat-value">9 ZONES</div>
-                <div className="stat-label">ANXIETY-FREE MAP</div>
+                <div className="stat-label">BEGINNER MUSCLE MAP</div>
               </div>
             </div>
             <div

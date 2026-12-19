@@ -33,6 +33,7 @@ const AISLES: Aisle[] = [
   "Grains & Bakery",
   "Sauces & Pantry",
   "Healthy Desserts",
+  "On-the-Go Snacks",
 ];
 
 export function GroceryCartView({

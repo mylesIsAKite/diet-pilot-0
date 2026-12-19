@@ -18,7 +18,9 @@ const BASE_PROFILE: UserProfile = {
   mealsPerWeek: 10,
   budgetMode: true,
   pantryStaplesOwned: true,
-  gymAnxietyMode: true,
+  beginnerMode: true,
+  includeWeeklyDessert: true,
+  includeOnTheGoSnacks: true,
   preferredProvider: "instacart",
   activeTier: "pro",
 };
@@ -118,7 +120,7 @@ describe("Grocery list aggregator & cart stubs", () => {
   it("rotates a Weekly Healthy Dessert and includes it in the grocery list respecting allergies", () => {
     const week1 = generateWeeklyPlan(BASE_PROFILE, 0);
     const week2 = generateWeeklyPlan(BASE_PROFILE, 1);
-    expect(week1.weeklyDessert.name).not.toBe(week2.weeklyDessert.name);
+    expect(week1.weeklyDessert?.name).not.toBe(week2.weeklyDessert?.name);
 
     const list = buildGroceryList(week1, BASE_PROFILE);
     expect(list.byAisle["Healthy Desserts"]).toHaveLength(1);
@@ -128,8 +130,46 @@ describe("Grocery list aggregator & cart stubs", () => {
       { ...BASE_PROFILE, allergies: ["dairy", "nuts"] },
       0
     );
-    expect(dairyNutFree.weeklyDessert.allergens).not.toContain("dairy");
-    expect(dairyNutFree.weeklyDessert.allergens).not.toContain("nuts");
+    expect(dairyNutFree.weeklyDessert?.allergens).not.toContain("dairy");
+    expect(dairyNutFree.weeklyDessert?.allergens).not.toContain("nuts");
+  });
+
+  it("rotates Grab-and-Go and Make-and-Take On-the-Go Snacks and supports optional ON/OFF toggles", () => {
+    const week1 = generateWeeklyPlan(BASE_PROFILE, 0);
+    const week2 = generateWeeklyPlan(BASE_PROFILE, 1);
+
+    expect(week1.weeklySnacks).toHaveLength(2);
+    expect(week1.weeklySnacks.some((s) => s.kind === "grab_and_go")).toBe(true);
+    expect(week1.weeklySnacks.some((s) => s.kind === "make_and_take")).toBe(true);
+    expect(week1.weeklySnacks[0].id).not.toBe(week2.weeklySnacks[0].id);
+
+    const listOn = buildGroceryList(week1, BASE_PROFILE);
+    expect(listOn.byAisle["On-the-Go Snacks"]).toHaveLength(2);
+    expect(listOn.byAisle["Healthy Desserts"]).toHaveLength(1);
+
+    // Toggle both OFF -> excluded from plan and automatic grocery order
+    const mealsOnlyProfile: UserProfile = {
+      ...BASE_PROFILE,
+      includeWeeklyDessert: false,
+      includeOnTheGoSnacks: false,
+    };
+    const mealsOnlyPlan = generateWeeklyPlan(mealsOnlyProfile, 0);
+    expect(mealsOnlyPlan.weeklyDessert).toBeNull();
+    expect(mealsOnlyPlan.weeklySnacks).toHaveLength(0);
+
+    const listOff = buildGroceryList(mealsOnlyPlan, mealsOnlyProfile);
+    expect(listOff.byAisle["Healthy Desserts"]).toHaveLength(0);
+    expect(listOff.byAisle["On-the-Go Snacks"]).toHaveLength(0);
+    expect(listOff.estimatedTotalUsd).toBeLessThan(listOn.estimatedTotalUsd);
+
+    const nutDairyFree = generateWeeklyPlan(
+      { ...BASE_PROFILE, allergies: ["nuts", "dairy"] },
+      0
+    );
+    for (const snack of nutDairyFree.weeklySnacks) {
+      expect(snack.allergens).not.toContain("nuts");
+      expect(snack.allergens).not.toContain("dairy");
+    }
   });
 
   it("builds typed Instacart and DoorDash automatic weekly delivery stubs", () => {

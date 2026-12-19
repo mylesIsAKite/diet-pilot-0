@@ -4,15 +4,15 @@ import { MUSCLE_GROUPS } from "../data/muscles";
 import type { Goal, MuscleGroupId } from "../lib/types";
 
 interface MuscleExplorerProps {
-  gymAnxietyMode: boolean;
+  beginnerMode: boolean;
   goal: Goal;
-  onToggleGymAnxiety: () => void;
+  onToggleBeginnerMode: () => void;
 }
 
 export function MuscleExplorer({
-  gymAnxietyMode,
+  beginnerMode,
   goal,
-  onToggleGymAnxiety,
+  onToggleBeginnerMode,
 }: MuscleExplorerProps) {
   const [selectedId, setSelectedId] = useState<MuscleGroupId>("chest");
   const selected =
@@ -24,8 +24,8 @@ export function MuscleExplorer({
     if (isMobilityTrack) {
       return Number(b.mobilityFriendly) - Number(a.mobilityFriendly);
     }
-    if (gymAnxietyMode) {
-      return Number(b.anxietyFriendly) - Number(a.anxietyFriendly);
+    if (beginnerMode) {
+      return Number(b.beginnerFriendly) - Number(a.beginnerFriendly);
     }
     return 0;
   });
@@ -39,11 +39,11 @@ export function MuscleExplorer({
         </div>
         <button
           type="button"
-          className={`btn btn-sm ${gymAnxietyMode ? "btn-primary" : "btn-secondary"}`}
-          onClick={onToggleGymAnxiety}
+          className={`btn btn-sm ${beginnerMode ? "btn-primary" : "btn-secondary"}`}
+          onClick={onToggleBeginnerMode}
         >
           <Shield size={13} />
-          {gymAnxietyMode ? "GYM-ANXIETY MODE: ON" : "GYM-ANXIETY MODE: OFF"}
+          {beginnerMode ? "BEGINNER: ON" : "BEGINNER: OFF"}
         </button>
       </div>
 
@@ -90,7 +90,7 @@ export function MuscleExplorer({
               <span className="badge">
                 {isMobilityTrack
                   ? "MOBILITY / INJURY-SAFE PRIORITY"
-                  : gymAnxietyMode
+                  : beginnerMode
                     ? "GUIDED MACHINE PRIORITY"
                     : "FULL GYM TRACK"}
               </span>
@@ -120,8 +120,8 @@ export function MuscleExplorer({
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  {ex.anxietyFriendly && (
-                    <span className="badge badge-solid">LOW-ANXIETY</span>
+                  {ex.beginnerFriendly && (
+                    <span className="badge badge-solid">BEGINNER-FRIENDLY</span>
                   )}
                   {ex.mobilityFriendly && (
                     <span className="badge">JOINT-SAFE</span>
