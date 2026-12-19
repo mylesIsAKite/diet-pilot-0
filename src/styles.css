@@ -747,7 +747,7 @@ select {
   text-decoration: line-through;
 }
 
-/* Code / Stub Preview */
+/* Code box */
 .code-box {
   background: #030303;
   border: 1px solid var(--line);
@@ -2811,4 +2811,38 @@ input[type="number"] {
 .slot-swap-btn.locked:hover {
   border-color: #2A2A2A;
   background: #111111;
+}
+
+/* Automatic Weekly Delivery details (consumer view) */
+.delivery-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.delivery-detail {
+  border: 1px solid #2A2A2A;
+  background: #111111;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.delivery-detail span {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #B8B8B8;
+}
+
+.delivery-detail strong {
+  font-size: 0.86rem;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  .delivery-detail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

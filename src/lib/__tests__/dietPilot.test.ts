@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildDoorDashCartStub, buildGroceryList, buildInstacartCartStub } from "../groceryCart";
+import { buildDoorDashWeeklyDelivery, buildGroceryList, buildInstacartWeeklyDelivery } from "../groceryCart";
 import { calculateMacroTargets, filterLibrary, generateWeeklyPlan } from "../mealGenerator";
 import { evaluateTierAccess, PRO_MEAL_LIMIT } from "../tiers";
 import type { UserProfile } from "../types";
@@ -91,7 +91,7 @@ describe("Meal variation library & generator", () => {
   });
 });
 
-describe("Grocery list aggregator & cart stubs", () => {
+describe("Grocery list aggregator & weekly delivery orders", () => {
   it("scales quantities by household size and respects pantry staples toggle", () => {
     const singlePlan = generateWeeklyPlan({ ...BASE_PROFILE, mealsPerWeek: 7, budgetMode: false });
     const singleList = buildGroceryList(singlePlan, {
@@ -172,18 +172,18 @@ describe("Grocery list aggregator & cart stubs", () => {
     }
   });
 
-  it("builds typed Instacart and DoorDash automatic weekly delivery stubs", () => {
+  it("builds typed Instacart and DoorDash automatic weekly delivery orders", () => {
     const plan = generateWeeklyPlan(BASE_PROFILE);
     const list = buildGroceryList(plan, BASE_PROFILE);
 
-    const instacart = buildInstacartCartStub(list, BASE_PROFILE);
-    expect(instacart.stubStatus).toBe("READY_FOR_PARTNER_API_KEY");
+    const instacart = buildInstacartWeeklyDelivery(list, BASE_PROFILE);
+    expect(instacart.provider).toBe("instacart");
     expect(instacart.endpoint).toContain("/idp/v1/products/products_link");
     expect(instacart.payload.link_type).toBe("shopping_list");
     expect(instacart.payload.line_items.length).toBe(list.activeItemCount);
 
-    const doorDash = buildDoorDashCartStub(list, BASE_PROFILE);
-    expect(doorDash.stubStatus).toBe("READY_FOR_PARTNER_API_KEY");
+    const doorDash = buildDoorDashWeeklyDelivery(list, BASE_PROFILE);
+    expect(doorDash.provider).toBe("doordash");
     expect(doorDash.provider).toBe("doordash");
     expect(doorDash.payload.deliveryCadence).toBe("AUTOMATIC_WEEKLY");
     expect(doorDash.payload.autoOrderEnabled).toBe(true);

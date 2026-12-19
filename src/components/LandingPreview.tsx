@@ -164,7 +164,7 @@ export function LandingPreview({
             {/* Live Hero Telemetry Card */}
             <div className="telemetry-box">
               <div className="telemetry-header">
-                <span>LIVE TELEMETRY // SHUFFLED MEAL PREVIEW</span>
+                <span>LIVE TELEMETRY // SHUFFLED MEAL</span>
                 <span className="badge badge-solid">ACTIVE</span>
               </div>
 
@@ -177,7 +177,7 @@ export function LandingPreview({
                 }}
               >
                 <div className="mono" style={{ fontSize: "0.7rem", color: "#d4d4d8", marginBottom: 6 }}>
-                  MACRO-SCALED COMBO PREVIEW
+                  MACRO-SCALED COMBO
                 </div>
                 <div className="display" style={{ fontSize: "1.12rem", fontWeight: 700 }}>
                   {slotSauce.name.split(" / ")[0]} {slotProtein.name.split(" / ")[0]} Bowl
@@ -462,7 +462,7 @@ export function LandingPreview({
 
           {/* Rotating 5-Day Sample */}
           <div className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8", marginBottom: 10 }}>
-            ROTATING 5-DAY SAMPLE FROM YOUR ACTIVE PLAN:
+            YOUR ROTATING 5-DAY MENU FROM YOUR ACTIVE PLAN:
           </div>
           <div className="lp-5day-grid">
             {sample5Days.map((m, idx) => (
@@ -700,7 +700,7 @@ export function LandingPreview({
               <div className="lp-section-num">SECTION 04 // MEMBERSHIP</div>
               <h2 className="lp-section-title">Plans &amp; Pricing</h2>
             </div>
-            <span className="badge">4 LIVE SANDBOX TIERS</span>
+            <span className="badge">4 MEMBERSHIP PLANS</span>
           </div>
 
           <div className="pricing-strip" style={{ marginTop: 0 }}>
@@ -741,7 +741,7 @@ export function LandingPreview({
                         onOpenSection("cart");
                       }}
                     >
-                      {isCurrent ? "ACTIVE IN SANDBOX" : `TEST ${tier.name.toUpperCase()}`}
+                      {isCurrent ? "CURRENT PLAN" : `CHOOSE ${tier.name.toUpperCase()}`}
                     </button>
                   </div>
                 </div>
