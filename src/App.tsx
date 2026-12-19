@@ -1,7 +1,7 @@
 import {
   Activity,
+  Home,
   PhoneCall,
-  RotateCcw,
   ShoppingCart,
   Sparkles,
   Utensils,
@@ -10,18 +10,16 @@ import { useMemo, useState } from "react";
 import { CoachingPanel } from "./components/CoachingPanel";
 import { CustomizationPanel } from "./components/CustomizationPanel";
 import { GroceryCartView } from "./components/GroceryCartView";
-import { HeroLanding } from "./components/HeroLanding";
+import { LandingPreview } from "./components/LandingPreview";
 import { MealPlanView } from "./components/MealPlanView";
 import { MuscleExplorer } from "./components/MuscleExplorer";
 import { OnboardingQuiz } from "./components/OnboardingQuiz";
 import { buildGroceryList } from "./lib/groceryCart";
 import { generateWeeklyPlan } from "./lib/mealGenerator";
-import type { OnboardingAnswers, WellnessProfile } from "./lib/onboarding";
 import { evaluateTierAccess, TIER_ORDER, TIERS } from "./lib/tiers";
 import type { TierId, UserProfile } from "./lib/types";
 
-type ActiveTab = "meals" | "cart" | "muscles" | "tiers";
-type ViewMode = "quiz" | "dashboard";
+type AppView = "landing" | "quiz" | "meals" | "cart" | "muscles" | "tiers";
 
 const INITIAL_PROFILE: UserProfile = {
   weightLbs: 175,
@@ -47,12 +45,7 @@ const INITIAL_PROFILE: UserProfile = {
 export function App() {
   const [profile, setProfile] = useState<UserProfile>(INITIAL_PROFILE);
   const [rotationOffset, setRotationOffset] = useState(0);
-  const [activeTab, setActiveTab] = useState<ActiveTab>("meals");
-  const [viewMode, setViewMode] = useState<ViewMode>("quiz");
-  const [adoptedQuiz, setAdoptedQuiz] = useState<{
-    answers: OnboardingAnswers;
-    wellness: WellnessProfile;
-  } | null>(null);
+  const [activeView, setActiveView] = useState<AppView>("landing");
 
   const plan = useMemo(
     () => generateWeeklyPlan(profile, rotationOffset),
@@ -73,234 +66,195 @@ export function App() {
     setProfile((prev) => ({ ...prev, activeTier: tier }));
   };
 
-  const jumpToWorkspace = () => {
-    setViewMode("dashboard");
-    window.setTimeout(() => {
-      const el = document.getElementById("pilot-workspace");
-      el?.scrollIntoView({ behavior: "smooth" });
-    }, 40);
+  const openView = (view: AppView) => {
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <div>
-      {/* Sticky Monochrome HUD Navbar with Quiz Toggle & Live Tier Switcher */}
+      {/* Sticky Monochrome HUD Navbar */}
       <header className="hud-nav">
         <div className="container hud-nav-inner">
-          <a
-            href="#"
+          <button
+            type="button"
             className="brand-mark"
-            onClick={(e) => {
-              e.preventDefault();
-              setViewMode("dashboard");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            style={{ background: "none", border: "none", cursor: "pointer" }}
+            onClick={() => openView("landing")}
           >
             <span className="brand-zero">0</span>
             <span>DIET PILOT 0</span>
-          </a>
+          </button>
 
-          <div className="hud-nav-controls">
+          <nav className="nav-links" aria-label="Primary Navigation">
             <button
               type="button"
-              className={`tier-pill ${viewMode === "quiz" ? "active" : ""}`}
-              onClick={() => {
-                setViewMode(viewMode === "quiz" ? "dashboard" : "quiz");
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
+              className={`tier-pill ${activeView === "landing" ? "active" : ""}`}
+              onClick={() => openView("landing")}
             >
-              {viewMode === "quiz" ? "OPEN DASHBOARD" : "RE-RUN QUIZ"}
+              <Home size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              HOME
             </button>
+            <button
+              type="button"
+              className={`tier-pill ${activeView === "quiz" ? "active" : ""}`}
+              onClick={() => openView("quiz")}
+            >
+              <Sparkles size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              QUIZ
+            </button>
+            <button
+              type="button"
+              className={`tier-pill ${activeView === "meals" ? "active" : ""}`}
+              onClick={() => openView("meals")}
+            >
+              <Utensils size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              MEALS ({plan.meals.length})
+            </button>
+            <button
+              type="button"
+              className={`tier-pill ${activeView === "cart" ? "active" : ""}`}
+              onClick={() => openView("cart")}
+            >
+              <ShoppingCart size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              CART (${groceryList.estimatedTotalUsd.toFixed(0)})
+            </button>
+            <button
+              type="button"
+              className={`tier-pill ${activeView === "muscles" ? "active" : ""}`}
+              onClick={() => openView("muscles")}
+            >
+              <Activity size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              MUSCLE MAP
+            </button>
+            <button
+              type="button"
+              className={`tier-pill ${activeView === "tiers" ? "active" : ""}`}
+              onClick={() => openView("tiers")}
+            >
+              <PhoneCall size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              COACHING
+            </button>
+          </nav>
 
-            <div className="tier-switcher" role="group" aria-label="Live Tier Switcher">
-              <span className="tier-switcher-label">SANDBOX TIER:</span>
-              {TIER_ORDER.map((id) => {
-                const t = TIERS[id];
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    className={`tier-pill ${profile.activeTier === id ? "active" : ""}`}
-                    onClick={() => handleSelectTier(id)}
-                  >
-                    {t.name.toUpperCase()} {t.priceLabel}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="tier-switcher" role="group" aria-label="Live Tier Switcher">
+            <span className="tier-switcher-label">TIER:</span>
+            {TIER_ORDER.map((id) => {
+              const t = TIERS[id];
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className={`tier-pill ${profile.activeTier === id ? "active" : ""}`}
+                  onClick={() => handleSelectTier(id)}
+                >
+                  {t.name.toUpperCase()}
+                </button>
+              );
+            })}
           </div>
         </div>
       </header>
 
-      {/* Focused BetterMe-style Interactive Onboarding Quiz */}
-      {viewMode === "quiz" && (
+      {/* Default Home View: Exact Monochrome Landing Page Preview */}
+      {activeView === "landing" && (
+        <LandingPreview
+          profile={profile}
+          plan={plan}
+          onChangeProfile={setProfile}
+          onRotateMenu={() => setRotationOffset((n) => n + 1)}
+          onSelectTier={handleSelectTier}
+          onOpenSection={(section) => openView(section)}
+        />
+      )}
+
+      {/* Interactive Onboarding Quiz View */}
+      {activeView === "quiz" && (
         <OnboardingQuiz
           profile={profile}
-          onSkipToDashboard={() => {
-            setViewMode("dashboard");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          onAdoptPlan={(nextProfile, answers, wellness) => {
+          onSkipToDashboard={() => openView("meals")}
+          onAdoptPlan={(nextProfile) => {
             setProfile(nextProfile);
-            setAdoptedQuiz({ answers, wellness });
-            setActiveTab("meals");
-            setViewMode("dashboard");
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            openView("meals");
           }}
         />
       )}
 
-      {/* Full Interactive Dashboard */}
-      {viewMode === "dashboard" && (
-        <>
-          {/* Adopted Protocol Summary Banner after Quiz Completion */}
-          {adoptedQuiz && (
-            <div className="container" style={{ paddingTop: 20 }}>
-              <div className="adopted-banner">
-                <div className="adopted-banner-left">
-                  <div className="badge badge-solid">
-                    <Sparkles size={11} />
-                    <span>PROTOCOL CALIBRATED</span>
-                  </div>
-                  <div className="adopted-banner-text">
-                    <strong>
-                      {adoptedQuiz.answers.bodyLook.replace("_", " ").toUpperCase()} ·{" "}
-                      {adoptedQuiz.answers.pace.toUpperCase()} PACE
-                    </strong>
-                    <span className="mono">
-                      {adoptedQuiz.wellness.workoutSummary} ·{" "}
-                      {profile.preferredProvider.toUpperCase()} AUTO-DELIVERY ({profile.mealsPerWeek} MEALS/WK)
-                    </span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => {
-                    setViewMode("quiz");
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                >
-                  <RotateCcw size={13} />
-                  RE-RUN QUIZ
-                </button>
+      {/* Full Interactive App Workspace Views */}
+      {(activeView === "meals" ||
+        activeView === "cart" ||
+        activeView === "muscles" ||
+        activeView === "tiers") && (
+        <main id="pilot-workspace" className="workspace">
+          <div className="container">
+            <div className="workspace-layout">
+              <CustomizationPanel profile={profile} onChange={setProfile} />
+
+              <div>
+                {activeView === "meals" && (
+                  <MealPlanView
+                    plan={plan}
+                    profile={profile}
+                    includeWeeklyDessert={profile.includeWeeklyDessert}
+                    includeOnTheGoSnacks={profile.includeOnTheGoSnacks}
+                    onToggleDessert={() =>
+                      setProfile((prev) => ({
+                        ...prev,
+                        includeWeeklyDessert: !prev.includeWeeklyDessert,
+                      }))
+                    }
+                    onToggleSnacks={() =>
+                      setProfile((prev) => ({
+                        ...prev,
+                        includeOnTheGoSnacks: !prev.includeOnTheGoSnacks,
+                      }))
+                    }
+                    onRotateMenu={() => setRotationOffset((n) => n + 1)}
+                    onOpenCart={() => openView("cart")}
+                  />
+                )}
+
+                {activeView === "cart" && (
+                  <GroceryCartView
+                    groceryList={groceryList}
+                    profile={profile}
+                    tierAccess={tierAccess}
+                    onSelectTier={handleSelectTier}
+                    onChangeProvider={(preferredProvider) =>
+                      setProfile((prev) => ({ ...prev, preferredProvider }))
+                    }
+                  />
+                )}
+
+                {activeView === "muscles" && (
+                  <MuscleExplorer
+                    beginnerMode={profile.beginnerMode}
+                    goal={profile.goal}
+                    onToggleBeginnerMode={() =>
+                      setProfile((prev) => ({
+                        ...prev,
+                        beginnerMode: !prev.beginnerMode,
+                      }))
+                    }
+                  />
+                )}
+
+                {activeView === "tiers" && (
+                  <CoachingPanel
+                    tierAccess={tierAccess}
+                    onSelectTier={handleSelectTier}
+                  />
+                )}
               </div>
             </div>
-          )}
-
-          {/* Hero & Pricing Showcase */}
-          <HeroLanding
-            activeTier={profile.activeTier}
-            onSelectTier={handleSelectTier}
-            onJumpToWorkspace={jumpToWorkspace}
-          />
-
-          {/* Main Interactive Workspace */}
-          <main id="pilot-workspace" className="workspace">
-            <div className="container">
-              <nav className="workspace-tabs" aria-label="Workspace Sections">
-                <button
-                  type="button"
-                  className={`tab-btn ${activeTab === "meals" ? "active" : ""}`}
-                  onClick={() => setActiveTab("meals")}
-                >
-                  <Utensils size={14} />
-                  MEAL PLANNER ({plan.meals.length})
-                </button>
-                <button
-                  type="button"
-                  className={`tab-btn ${activeTab === "cart" ? "active" : ""}`}
-                  onClick={() => setActiveTab("cart")}
-                >
-                  <ShoppingCart size={14} />
-                  AUTO-DELIVERY CART (${groceryList.estimatedTotalUsd.toFixed(0)})
-                </button>
-                <button
-                  type="button"
-                  className={`tab-btn ${activeTab === "muscles" ? "active" : ""}`}
-                  onClick={() => setActiveTab("muscles")}
-                >
-                  <Activity size={14} />
-                  MUSCLE MAP
-                </button>
-                <button
-                  type="button"
-                  className={`tab-btn ${activeTab === "tiers" ? "active" : ""}`}
-                  onClick={() => setActiveTab("tiers")}
-                >
-                  <PhoneCall size={14} />
-                  TIERS &amp; COACHING
-                </button>
-              </nav>
-
-              <div className="workspace-layout">
-                <CustomizationPanel profile={profile} onChange={setProfile} />
-
-                <div>
-                  {activeTab === "meals" && (
-                    <MealPlanView
-                      plan={plan}
-                      profile={profile}
-                      includeWeeklyDessert={profile.includeWeeklyDessert}
-                      includeOnTheGoSnacks={profile.includeOnTheGoSnacks}
-                      onToggleDessert={() =>
-                        setProfile((prev) => ({
-                          ...prev,
-                          includeWeeklyDessert: !prev.includeWeeklyDessert,
-                        }))
-                      }
-                      onToggleSnacks={() =>
-                        setProfile((prev) => ({
-                          ...prev,
-                          includeOnTheGoSnacks: !prev.includeOnTheGoSnacks,
-                        }))
-                      }
-                      onRotateMenu={() => setRotationOffset((n) => n + 1)}
-                      onOpenCart={() => setActiveTab("cart")}
-                    />
-                  )}
-
-                  {activeTab === "cart" && (
-                    <GroceryCartView
-                      groceryList={groceryList}
-                      profile={profile}
-                      tierAccess={tierAccess}
-                      onSelectTier={handleSelectTier}
-                      onChangeProvider={(preferredProvider) =>
-                        setProfile((prev) => ({ ...prev, preferredProvider }))
-                      }
-                    />
-                  )}
-
-                  {activeTab === "muscles" && (
-                    <MuscleExplorer
-                      beginnerMode={profile.beginnerMode}
-                      goal={profile.goal}
-                      onToggleBeginnerMode={() =>
-                        setProfile((prev) => ({
-                          ...prev,
-                          beginnerMode: !prev.beginnerMode,
-                        }))
-                      }
-                    />
-                  )}
-
-                  {activeTab === "tiers" && (
-                    <CoachingPanel
-                      tierAccess={tierAccess}
-                      onSelectTier={handleSelectTier}
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
-          </main>
-
-          <footer className="container footer">
-            <span>DIET PILOT 0 // PURE MONOCHROME NUTRITION &amp; TRAINING ENGINE</span>
-            <span>LOCAL SELF-HOSTABLE BUILD · AUTOMATIC WEEKLY INSTACART &amp; DOORDASH STUBS READY FOR API KEYS</span>
-          </footer>
-        </>
+          </div>
+        </main>
       )}
+
+      <footer className="container footer">
+        <span>DIET PILOT 0 // PURE MONOCHROME NUTRITION &amp; TRAINING ENGINE</span>
+        <span>AUTOMATIC WEEKLY INSTACART &amp; DOORDASH DELIVERY STUBS READY FOR API KEYS</span>
+      </footer>
     </div>
   );
 }
