@@ -136,7 +136,7 @@ export function CustomizationPanel({
       {/* Meals Per Week */}
       <div className="field-group">
         <div className="field-label">
-          <span>Meals / Week</span>
+          <span>Weekly Volume Calibrator</span>
           <span className="field-value">
             {profile.mealsPerWeek} meals{" "}
             {profile.mealsPerWeek > PRO_MEAL_LIMIT ? "(BULK)" : "(PRO)"}
@@ -162,7 +162,7 @@ export function CustomizationPanel({
           }}
         >
           <span>3</span>
-          <span>15 (PRO CAP)</span>
+          <span>15 PRO ($14.99) → 16+ BULK ($24.99)</span>
           <span>21 (FULL WK)</span>
         </div>
       </div>

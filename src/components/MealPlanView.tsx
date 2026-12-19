@@ -1,8 +1,25 @@
-import { AlertTriangle, Clock, RefreshCw, Utensils } from "lucide-react";
-import type { WeeklyPlanResult } from "../lib/types";
+import {
+  AlertTriangle,
+  Clock,
+  RefreshCw,
+  Shuffle,
+  Utensils,
+} from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  CARBS,
+  KETO_FALLBACK_CARB,
+  MEAL_FORMATS,
+  PROTEINS,
+  SAUCES,
+  VEGGIES,
+} from "../data/ingredients";
+import { filterLibrary } from "../lib/mealGenerator";
+import type { UserProfile, WeeklyPlanResult } from "../lib/types";
 
 interface MealPlanViewProps {
   plan: WeeklyPlanResult;
+  profile: UserProfile;
   includeWeeklyDessert: boolean;
   includeOnTheGoSnacks: boolean;
   onToggleDessert: () => void;
@@ -13,6 +30,7 @@ interface MealPlanViewProps {
 
 export function MealPlanView({
   plan,
+  profile,
   includeWeeklyDessert,
   includeOnTheGoSnacks,
   onToggleDessert,
@@ -22,28 +40,87 @@ export function MealPlanView({
 }: MealPlanViewProps) {
   const { macros, basketSummary, weeklyDessert, weeklySnacks } = plan;
 
+  const filtered = useMemo(() => filterLibrary(profile), [profile]);
+  const proteins = filtered.proteins.length > 0 ? filtered.proteins : PROTEINS;
+  const veggies = filtered.veggies.length > 0 ? filtered.veggies : VEGGIES;
+  const carbs =
+    profile.dietStyle === "keto"
+      ? [KETO_FALLBACK_CARB]
+      : filtered.carbs.length > 0
+      ? filtered.carbs
+      : CARBS;
+  const sauces = filtered.sauces.length > 0 ? filtered.sauces : SAUCES;
+
+  const [slotIdx, setSlotIdx] = useState({
+    protein: 0,
+    veggie: 0,
+    carb: 0,
+    sauce: 0,
+    format: 0,
+  });
+
+  const activeProtein = proteins[slotIdx.protein % proteins.length];
+  const activeVeggie = veggies[slotIdx.veggie % veggies.length];
+  const activeCarb = carbs[slotIdx.carb % carbs.length];
+  const activeSauce = sauces[slotIdx.sauce % sauces.length];
+  const activeFormat = MEAL_FORMATS[slotIdx.format % MEAL_FORMATS.length];
+
+  const handleShuffleMeal = () => {
+    setSlotIdx((prev) => ({
+      protein:
+        proteins.length > 1
+          ? (prev.protein + 1 + Math.floor(Math.random() * (proteins.length - 1))) %
+            proteins.length
+          : 0,
+      veggie:
+        veggies.length > 1
+          ? (prev.veggie + 1 + Math.floor(Math.random() * (veggies.length - 1))) %
+            veggies.length
+          : 0,
+      carb:
+        carbs.length > 1
+          ? (prev.carb + 1 + Math.floor(Math.random() * (carbs.length - 1))) %
+            carbs.length
+          : 0,
+      sauce:
+        sauces.length > 1
+          ? (prev.sauce + 1 + Math.floor(Math.random() * (sauces.length - 1))) %
+            sauces.length
+          : 0,
+      format: (prev.format + 1) % MEAL_FORMATS.length,
+    }));
+  };
+
   return (
     <div className="panel">
       <div className="panel-header">
         <div className="panel-title">
           <Utensils size={16} />
-          <span>ROTATING MEAL PLAN GENERATOR</span>
+          <span>EATING SYSTEM // ROTATING MEAL PLAN</span>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={handleShuffleMeal}
+          >
+            <Shuffle size={13} />
+            SHUFFLE MEAL
+          </button>
           <button
             type="button"
             className="btn btn-secondary btn-sm"
             onClick={onRotateMenu}
           >
             <RefreshCw size={13} />
-            ROTATE MENU
+            ROTATE WEEK
           </button>
           <button
             type="button"
-            className="btn btn-primary btn-sm"
+            className="btn btn-secondary btn-sm"
             onClick={onOpenCart}
           >
-            OPEN GROCERY CART
+            AUTO-DELIVERY CART
           </button>
         </div>
       </div>
@@ -68,43 +145,94 @@ export function MealPlanView({
         </div>
       </div>
 
-      {/* Variation & Smart Basket Telemetry */}
-      <div
-        style={{
-          border: "1px solid var(--line)",
-          background: "#000000",
-          padding: 14,
-          marginBottom: 18,
-          display: "flex",
-          flexDirection: "column",
-          gap: 10,
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: 8,
-            alignItems: "center",
-          }}
-        >
-          <span className="mono" style={{ fontSize: "0.75rem", color: "#e4e4e7" }}>
-            LIBRARY MATRIX: {plan.filteredBaseVariations.toLocaleString()} BASE MEALS /{" "}
-            {plan.filteredFormatVariations.toLocaleString()} FORMAT VARIATIONS ACTIVE
+      {/* Interactive Eating System Slot Swapper (1,920+ base / 5,760 format variations) */}
+      <div className="eating-system-card">
+        <div className="eating-system-top">
+          <div>
+            <div className="mono" style={{ fontSize: "0.72rem", color: "#B8B8B8" }}>
+              EATING SYSTEM // TAP ANY SLOT TO SWAP LIVE ·{" "}
+              {plan.filteredBaseVariations.toLocaleString()} BASE /{" "}
+              {plan.filteredFormatVariations.toLocaleString()} FORMAT VARIATIONS
+            </div>
+            <h3 className="display" style={{ fontSize: "1.08rem", marginTop: 4 }}>
+              {activeSauce.name} {activeProtein.name} {activeFormat.label}
+            </h3>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={handleShuffleMeal}
+          >
+            <Shuffle size={13} />
+            SHUFFLE MEAL
+          </button>
+        </div>
+
+        <div className="slot-swapper-grid">
+          <button
+            type="button"
+            className="slot-swap-btn"
+            onClick={() =>
+              setSlotIdx((prev) => ({
+                ...prev,
+                protein: (prev.protein + 1) % proteins.length,
+              }))
+            }
+          >
+            <span className="slot-swap-kicker">PROTEIN · TAP TO SWAP</span>
+            <span className="slot-swap-val">{activeProtein.name}</span>
+          </button>
+          <button
+            type="button"
+            className="slot-swap-btn"
+            onClick={() =>
+              setSlotIdx((prev) => ({
+                ...prev,
+                veggie: (prev.veggie + 1) % veggies.length,
+              }))
+            }
+          >
+            <span className="slot-swap-kicker">VEGGIE · TAP TO SWAP</span>
+            <span className="slot-swap-val">{activeVeggie.name}</span>
+          </button>
+          <button
+            type="button"
+            className="slot-swap-btn"
+            onClick={() =>
+              setSlotIdx((prev) => ({
+                ...prev,
+                carb: (prev.carb + 1) % carbs.length,
+              }))
+            }
+          >
+            <span className="slot-swap-kicker">CARB · TAP TO SWAP</span>
+            <span className="slot-swap-val">{activeCarb.name}</span>
+          </button>
+          <button
+            type="button"
+            className="slot-swap-btn"
+            onClick={() =>
+              setSlotIdx((prev) => ({
+                ...prev,
+                sauce: (prev.sauce + 1) % sauces.length,
+              }))
+            }
+          >
+            <span className="slot-swap-kicker">SAUCE · TAP TO SWAP</span>
+            <span className="slot-swap-val">{activeSauce.name}</span>
+          </button>
+        </div>
+
+        <div className="eating-system-foot mono">
+          <span>
+            TARGET PER MEAL: {macros.perMealCalories} KCAL · P {macros.perMealProteinG}G · C{" "}
+            {macros.perMealCarbsG}G · F {macros.perMealFatG}G
           </span>
           <span className="badge">
             {basketSummary.mode === "budget"
               ? `SMART BUDGET BASKET · ${basketSummary.uniqueIngredientCount} ITEMS`
               : `VARIETY MODE · ${basketSummary.uniqueIngredientCount} ITEMS`}
           </span>
-        </div>
-
-        <div className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
-          PROTEINS ({basketSummary.proteinsUsed.length}): {basketSummary.proteinsUsed.join(", ")} ·{" "}
-          VEGGIES ({basketSummary.veggiesUsed.length}): {basketSummary.veggiesUsed.join(", ")} ·{" "}
-          CARBS ({basketSummary.carbsUsed.length}): {basketSummary.carbsUsed.join(", ")} ·{" "}
-          SAUCES ({basketSummary.saucesUsed.length}): {basketSummary.saucesUsed.join(", ")}
         </div>
       </div>
 
@@ -121,10 +249,9 @@ export function MealPlanView({
       <div
         style={{
           border: includeWeeklyDessert ? "1px solid var(--fg)" : "1px solid var(--line)",
-          background: "#000000",
+          background: "#0A0A0A",
           padding: 16,
           marginBottom: 14,
-          boxShadow: includeWeeklyDessert ? "var(--glow-soft)" : "none",
         }}
       >
         <div
@@ -141,7 +268,7 @@ export function MealPlanView({
               WEEKLY HEALTHY DESSERT: {includeWeeklyDessert ? "ON" : "OFF"}
             </span>
             {includeWeeklyDessert && weeklyDessert && (
-              <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#D4D4D4" }}>
                 {weeklyDessert.servingLabel} · ${weeklyDessert.estimatedCostPerServingUsd.toFixed(2)}
               </span>
             )}
@@ -170,7 +297,7 @@ export function MealPlanView({
               <h3 className="display" style={{ fontSize: "1.06rem" }}>
                 {weeklyDessert.name}
               </h3>
-              <p style={{ fontSize: "0.84rem", color: "#e4e4e7", marginTop: 4 }}>
+              <p style={{ fontSize: "0.84rem", color: "#D4D4D4", marginTop: 4 }}>
                 {weeklyDessert.description} Auto-included in your weekly Instacart &amp; DoorDash order.
               </p>
             </div>
@@ -182,7 +309,7 @@ export function MealPlanView({
                 fontSize: "0.76rem",
                 border: "1px solid var(--line-strong)",
                 padding: "8px 12px",
-                background: "#09090b",
+                background: "#111111",
               }}
             >
               <span>{weeklyDessert.calories} kcal</span>
@@ -192,7 +319,7 @@ export function MealPlanView({
             </div>
           </div>
         ) : (
-          <p className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8", marginTop: 10 }}>
+          <p className="mono" style={{ fontSize: "0.74rem", color: "#B8B8B8", marginTop: 10 }}>
             EXCLUDED FROM THIS WEEK&apos;S PLAN &amp; AUTOMATIC GROCERY ORDER — MEALS ONLY.
           </p>
         )}
@@ -202,7 +329,7 @@ export function MealPlanView({
       <div
         style={{
           border: includeOnTheGoSnacks ? "1px solid var(--line-strong)" : "1px solid var(--line)",
-          background: "#000000",
+          background: "#0A0A0A",
           padding: 16,
           marginBottom: 18,
         }}
@@ -221,7 +348,7 @@ export function MealPlanView({
               ON-THE-GO SNACKS: {includeOnTheGoSnacks ? "ON" : "OFF"}
             </span>
             {includeOnTheGoSnacks && (
-              <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#D4D4D4" }}>
                 GRAB-AND-GO + QUICK MAKE-AND-TAKE · ROTATING WEEKLY
               </span>
             )}
@@ -249,7 +376,7 @@ export function MealPlanView({
                 key={snack.id}
                 style={{
                   border: "1px solid var(--line)",
-                  background: "#09090b",
+                  background: "#111111",
                   padding: 14,
                   display: "flex",
                   flexDirection: "column",
@@ -260,14 +387,14 @@ export function MealPlanView({
                   <span className="badge">
                     {snack.kind === "grab_and_go" ? "GRAB-AND-GO" : "QUICK MAKE-AND-TAKE"}
                   </span>
-                  <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+                  <span className="mono" style={{ fontSize: "0.72rem", color: "#D4D4D4" }}>
                     {snack.servingLabel} · ${snack.estimatedCostPerServingUsd.toFixed(2)}
                   </span>
                 </div>
                 <div className="display" style={{ fontSize: "0.96rem", fontWeight: 600 }}>
                   {snack.name}
                 </div>
-                <p style={{ fontSize: "0.8rem", color: "#e4e4e7" }}>{snack.description}</p>
+                <p style={{ fontSize: "0.8rem", color: "#D4D4D4" }}>{snack.description}</p>
                 <div className="meal-macros" style={{ borderTop: "1px solid var(--line)", paddingTop: 8 }}>
                   <span>{snack.calories} kcal</span>
                   <span>P {snack.proteinG}g</span>
@@ -278,7 +405,7 @@ export function MealPlanView({
             ))}
           </div>
         ) : (
-          <p className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8", marginTop: 10 }}>
+          <p className="mono" style={{ fontSize: "0.74rem", color: "#B8B8B8", marginTop: 10 }}>
             EXCLUDED FROM THIS WEEK&apos;S PLAN &amp; AUTOMATIC GROCERY ORDER — MEALS ONLY.
           </p>
         )}
