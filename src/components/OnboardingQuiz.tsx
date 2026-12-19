@@ -13,7 +13,7 @@ import {
   createInitialOnboardingAnswers,
   feetInchesToCm,
   getSectionProgress,
-  kgToLbs,
+
   lbsToKg,
   mapOnboardingToProfile,
   QUIZ_SECTIONS,
@@ -27,6 +27,15 @@ import {
   type WorkoutStyle,
 } from "../lib/onboarding";
 import { PRO_MEAL_LIMIT } from "../lib/tiers";
+import {
+  applyDraftsToAnswers,
+  draftsFromAnswers,
+  getMetricRule,
+  sanitizeMetricInput,
+  validateBodyMetrics,
+  type MetricDrafts,
+  type MetricField,
+} from "../lib/bodyMetrics";
 import type {
   Allergy,
   CookingSkill,
@@ -378,6 +387,10 @@ export function OnboardingQuiz({
     createInitialOnboardingAnswers(profile)
   );
   const [customDislike, setCustomDislike] = useState("");
+  const [metricDrafts, setMetricDrafts] = useState<MetricDrafts>(() =>
+    draftsFromAnswers(createInitialOnboardingAnswers(profile))
+  );
+  const [metricsAttempted, setMetricsAttempted] = useState(false);
   const [loaderPct, setLoaderPct] = useState(0);
 
   const autoAdvanceTimer = useRef<number | null>(null);
@@ -387,6 +400,16 @@ export function OnboardingQuiz({
     () => calculateWellnessProfile(answers, profile),
     [answers, profile]
   );
+
+  // Refresh typed drafts from committed answers each time the Body Metrics step opens
+  // (e.g. after picking a target look that pre-fills a goal weight).
+  useEffect(() => {
+    if (step === 6) {
+      setMetricDrafts(draftsFromAnswers(answers));
+      setMetricsAttempted(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
 
   const mappedProfile = useMemo(
     () => mapOnboardingToProfile(profile, answers),
@@ -434,7 +457,20 @@ export function OnboardingQuiz({
     return () => window.clearInterval(interval);
   }, [step, mappedProfile, answers, wellness, onAdoptPlan]);
 
+  const metricsValidation = validateBodyMetrics(metricDrafts, {
+    heightUnit: answers.heightUnit,
+    weightUnit: answers.weightUnit,
+  });
+
   const goNext = () => {
+    if (step === 6) {
+      if (!metricsValidation.valid) {
+        setMetricsAttempted(true);
+        return;
+      }
+      setAnswers((prev) => applyDraftsToAnswers(prev, metricDrafts));
+      setMetricsAttempted(false);
+    }
     if (autoAdvanceTimer.current !== null) {
       window.clearTimeout(autoAdvanceTimer.current);
       autoAdvanceTimer.current = null;
@@ -499,6 +535,75 @@ export function OnboardingQuiz({
       }));
     }
     setCustomDislike("");
+  };
+
+  const handleMetricChange = (field: MetricField, raw: string) => {
+    const rule = getMetricRule(field, {
+      heightUnit: answers.heightUnit,
+      weightUnit: answers.weightUnit,
+    });
+    const cleaned = sanitizeMetricInput(raw, rule.allowDecimal);
+    setMetricDrafts((prev) => ({ ...prev, [field]: cleaned }));
+  };
+
+  const switchHeightUnit = (unit: "imperial" | "metric") => {
+    if (unit === answers.heightUnit) return;
+    const committed = applyDraftsToAnswers(answers, metricDrafts);
+    let next: OnboardingAnswers;
+    if (unit === "metric") {
+      next = {
+        ...committed,
+        heightUnit: "metric",
+        heightCm: feetInchesToCm(committed.heightFeet, committed.heightInches),
+      };
+    } else {
+      const conv = cmToFeetInches(committed.heightCm);
+      next = {
+        ...committed,
+        heightUnit: "imperial",
+        heightFeet: conv.feet,
+        heightInches: conv.inches,
+      };
+    }
+    setAnswers(next);
+    setMetricDrafts(draftsFromAnswers(next));
+  };
+
+  const switchWeightUnit = (unit: "lbs" | "kg") => {
+    if (unit === answers.weightUnit) return;
+    const committed = applyDraftsToAnswers(answers, metricDrafts);
+    const next: OnboardingAnswers = { ...committed, weightUnit: unit };
+    setAnswers(next);
+    setMetricDrafts(draftsFromAnswers(next));
+  };
+
+  const metricInputProps = (field: MetricField) => {
+    const rule = getMetricRule(field, {
+      heightUnit: answers.heightUnit,
+      weightUnit: answers.weightUnit,
+    });
+    const check = metricsValidation.checks[field];
+    const invalid = metricsAttempted && !!check && !check.valid;
+    return {
+      type: "text" as const,
+      inputMode: rule.allowDecimal ? ("decimal" as const) : ("numeric" as const),
+      autoComplete: "off",
+      className: invalid ? "metric-invalid" : undefined,
+      "aria-invalid": invalid,
+      value: metricDrafts[field],
+      onChange: (e: { target: { value: string } }) =>
+        handleMetricChange(field, e.target.value),
+    };
+  };
+
+  const metricHint = (field: MetricField) => {
+    const check = metricsValidation.checks[field];
+    if (!metricsAttempted || !check || check.valid) return null;
+    return (
+      <span className="metric-hint" role="alert">
+        {check.message}
+      </span>
+    );
   };
 
   const needsStickyCta =
@@ -930,7 +1035,7 @@ export function OnboardingQuiz({
               </div>
               <h1 className="quiz-heading">ENTER YOUR BODY METRICS</h1>
               <p className="quiz-subhead">
-                Used strictly to calculate your daily calories, protein grams, and 12-week trajectory.
+                Type each value directly — used strictly to calculate your daily calories, protein grams, and 12-week trajectory.
               </p>
 
               {/* Height */}
@@ -941,32 +1046,14 @@ export function OnboardingQuiz({
                     <button
                       type="button"
                       className={answers.heightUnit === "imperial" ? "active" : ""}
-                      onClick={() => {
-                        const conv = cmToFeetInches(answers.heightCm);
-                        setAnswers((prev) => ({
-                          ...prev,
-                          heightUnit: "imperial",
-                          heightFeet: conv.feet,
-                          heightInches: conv.inches,
-                        }));
-                      }}
+                      onClick={() => switchHeightUnit("imperial")}
                     >
                       FT / IN
                     </button>
                     <button
                       type="button"
                       className={answers.heightUnit === "metric" ? "active" : ""}
-                      onClick={() => {
-                        const cm = feetInchesToCm(
-                          answers.heightFeet,
-                          answers.heightInches
-                        );
-                        setAnswers((prev) => ({
-                          ...prev,
-                          heightUnit: "metric",
-                          heightCm: cm,
-                        }));
-                      }}
+                      onClick={() => switchHeightUnit("metric")}
                     >
                       CM
                     </button>
@@ -977,58 +1064,20 @@ export function OnboardingQuiz({
                   <div className="quiz-metric-pair">
                     <label className="quiz-number-field">
                       <span>FEET</span>
-                      <input
-                        type="number"
-                        min={4}
-                        max={7}
-                        value={answers.heightFeet}
-                        onChange={(e) => {
-                          const ft = Math.max(4, Math.min(7, Number(e.target.value) || 5));
-                          setAnswers((prev) => ({
-                            ...prev,
-                            heightFeet: ft,
-                            heightCm: feetInchesToCm(ft, prev.heightInches),
-                          }));
-                        }}
-                      />
+                      <input {...metricInputProps("heightFeet")} />
+                      {metricHint("heightFeet")}
                     </label>
                     <label className="quiz-number-field">
                       <span>INCHES</span>
-                      <input
-                        type="number"
-                        min={0}
-                        max={11}
-                        value={answers.heightInches}
-                        onChange={(e) => {
-                          const inch = Math.max(0, Math.min(11, Number(e.target.value) || 0));
-                          setAnswers((prev) => ({
-                            ...prev,
-                            heightInches: inch,
-                            heightCm: feetInchesToCm(prev.heightFeet, inch),
-                          }));
-                        }}
-                      />
+                      <input {...metricInputProps("heightInches")} />
+                      {metricHint("heightInches")}
                     </label>
                   </div>
                 ) : (
                   <label className="quiz-number-field">
                     <span>CENTIMETERS (CM)</span>
-                    <input
-                      type="number"
-                      min={122}
-                      max={229}
-                      value={answers.heightCm}
-                      onChange={(e) => {
-                        const cm = Math.max(122, Math.min(229, Number(e.target.value) || 175));
-                        const conv = cmToFeetInches(cm);
-                        setAnswers((prev) => ({
-                          ...prev,
-                          heightCm: cm,
-                          heightFeet: conv.feet,
-                          heightInches: conv.inches,
-                        }));
-                      }}
-                    />
+                    <input {...metricInputProps("heightCm")} />
+                      {metricHint("heightCm")}
                   </label>
                 )}
               </div>
@@ -1041,14 +1090,14 @@ export function OnboardingQuiz({
                     <button
                       type="button"
                       className={answers.weightUnit === "lbs" ? "active" : ""}
-                      onClick={() => update("weightUnit", "lbs")}
+                      onClick={() => switchWeightUnit("lbs")}
                     >
                       LBS
                     </button>
                     <button
                       type="button"
                       className={answers.weightUnit === "kg" ? "active" : ""}
-                      onClick={() => update("weightUnit", "kg")}
+                      onClick={() => switchWeightUnit("kg")}
                     >
                       KG
                     </button>
@@ -1058,47 +1107,13 @@ export function OnboardingQuiz({
                 <div className="quiz-metric-pair">
                   <label className="quiz-number-field">
                     <span>CURRENT ({answers.weightUnit.toUpperCase()})</span>
-                    <input
-                      type="number"
-                      min={answers.weightUnit === "lbs" ? 90 : 41}
-                      max={answers.weightUnit === "lbs" ? 400 : 181}
-                      value={
-                        answers.weightUnit === "lbs"
-                          ? answers.currentWeightLbs
-                          : Math.round(lbsToKg(answers.currentWeightLbs))
-                      }
-                      onChange={(e) => {
-                        const val = Number(e.target.value) || 0;
-                        const lbs =
-                          answers.weightUnit === "lbs" ? val : kgToLbs(val);
-                        update(
-                          "currentWeightLbs",
-                          Math.max(90, Math.min(400, lbs))
-                        );
-                      }}
-                    />
+                    <input {...metricInputProps("currentWeight")} />
+                      {metricHint("currentWeight")}
                   </label>
                   <label className="quiz-number-field">
                     <span>GOAL ({answers.weightUnit.toUpperCase()})</span>
-                    <input
-                      type="number"
-                      min={answers.weightUnit === "lbs" ? 90 : 41}
-                      max={answers.weightUnit === "lbs" ? 400 : 181}
-                      value={
-                        answers.weightUnit === "lbs"
-                          ? answers.goalWeightLbs
-                          : Math.round(lbsToKg(answers.goalWeightLbs))
-                      }
-                      onChange={(e) => {
-                        const val = Number(e.target.value) || 0;
-                        const lbs =
-                          answers.weightUnit === "lbs" ? val : kgToLbs(val);
-                        update(
-                          "goalWeightLbs",
-                          Math.max(90, Math.min(400, lbs))
-                        );
-                      }}
-                    />
+                    <input {...metricInputProps("goalWeight")} />
+                      {metricHint("goalWeight")}
                   </label>
                 </div>
               </div>
@@ -1107,20 +1122,16 @@ export function OnboardingQuiz({
               <div className="quiz-control-block">
                 <label className="quiz-number-field">
                   <span>AGE (YEARS)</span>
-                  <input
-                    type="number"
-                    min={16}
-                    max={95}
-                    value={answers.age}
-                    onChange={(e) =>
-                      update(
-                        "age",
-                        Math.max(16, Math.min(95, Number(e.target.value) || 26))
-                      )
-                    }
-                  />
+                  <input {...metricInputProps("age")} />
+                      {metricHint("age")}
                 </label>
               </div>
+              {metricsAttempted && !metricsValidation.valid && (
+                <div className="metric-summary-hint" role="alert">
+                  CHECK YOUR BODY METRICS BEFORE CONTINUING:{" "}
+                  {metricsValidation.messages.join(" ")}
+                </div>
+              )}
             </div>
           )}
 

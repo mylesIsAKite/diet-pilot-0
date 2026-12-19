@@ -2710,3 +2710,105 @@ select {
     animation: launch-reduced-fade 320ms ease-out both !important;
   }
 }
+
+/* ==========================================================================
+   BODY METRICS — DIRECT TYPING ONLY (no spinner arrows)
+   ========================================================================== */
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.quiz-number-field input.metric-invalid {
+  border-color: #FFFFFF;
+  border-style: dashed;
+  box-shadow: inset 0 0 0 1px #FFFFFF;
+}
+
+.metric-hint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+
+.metric-summary-hint {
+  border: 1px dashed #FFFFFF;
+  background: #161616;
+  color: #FFFFFF;
+  padding: 11px 13px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   MEAL PLAN — LOCK PLAN
+   ========================================================================== */
+
+.lock-plan-btn {
+  padding: 9px 16px;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  border-width: 1px;
+}
+
+.lock-plan-btn.btn-primary {
+  border: 2px solid #FFFFFF;
+}
+
+.plan-locked-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid #FFFFFF;
+  background: #111111;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.plan-locked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  color: #000000;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.plan-locked-text {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+}
+
+.plan-locked-time {
+  margin-left: auto;
+  font-size: 0.66rem;
+  color: #B8B8B8;
+}
+
+.slot-swap-btn.locked,
+.slot-swap-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.slot-swap-btn.locked:hover {
+  border-color: #2A2A2A;
+  background: #111111;
+}

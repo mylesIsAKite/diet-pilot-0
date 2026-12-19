@@ -2,10 +2,17 @@ import {
   AlertTriangle,
   Clock,
   RefreshCw,
+  Lock,
+  LockOpen,
   Shuffle,
   Utensils,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import {
+  canModifyPlan,
+  type PlanLockState,
+  type SlotSelection,
+} from "../lib/planLock";
 import {
   CARBS,
   KETO_FALLBACK_CARB,
@@ -26,6 +33,9 @@ interface MealPlanViewProps {
   onToggleSnacks: () => void;
   onRotateMenu: () => void;
   onOpenCart: () => void;
+  planLock: PlanLockState;
+  onLockPlan: (slots: SlotSelection) => void;
+  onUnlockPlan: () => void;
 }
 
 export function MealPlanView({
@@ -37,7 +47,12 @@ export function MealPlanView({
   onToggleSnacks,
   onRotateMenu,
   onOpenCart,
+  planLock,
+  onLockPlan,
+  onUnlockPlan,
 }: MealPlanViewProps) {
+  const locked = planLock.locked;
+  const editable = canModifyPlan(planLock);
   const { macros, basketSummary, weeklyDessert, weeklySnacks } = plan;
 
   const filtered = useMemo(() => filterLibrary(profile), [profile]);
@@ -51,13 +66,12 @@ export function MealPlanView({
       : CARBS;
   const sauces = filtered.sauces.length > 0 ? filtered.sauces : SAUCES;
 
-  const [slotIdx, setSlotIdx] = useState({
-    protein: 0,
-    veggie: 0,
-    carb: 0,
-    sauce: 0,
-    format: 0,
-  });
+  const [slotIdx, setSlotIdx] = useState<SlotSelection>(() => ({ ...planLock.slots }));
+
+  const swapSlot = (slot: keyof SlotSelection, length: number) => {
+    if (!editable) return;
+    setSlotIdx((prev) => ({ ...prev, [slot]: (prev[slot] + 1) % length }));
+  };
 
   const activeProtein = proteins[slotIdx.protein % proteins.length];
   const activeVeggie = veggies[slotIdx.veggie % veggies.length];
@@ -66,6 +80,7 @@ export function MealPlanView({
   const activeFormat = MEAL_FORMATS[slotIdx.format % MEAL_FORMATS.length];
 
   const handleShuffleMeal = () => {
+    if (!editable) return;
     setSlotIdx((prev) => ({
       protein:
         proteins.length > 1
@@ -103,6 +118,8 @@ export function MealPlanView({
             type="button"
             className="btn btn-primary btn-sm"
             onClick={handleShuffleMeal}
+            disabled={locked}
+            title={locked ? "Unlock plan to shuffle" : undefined}
           >
             <Shuffle size={13} />
             SHUFFLE MEAL
@@ -110,7 +127,9 @@ export function MealPlanView({
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            onClick={onRotateMenu}
+            onClick={() => editable && onRotateMenu()}
+            disabled={locked}
+            title={locked ? "Unlock plan to rotate" : undefined}
           >
             <RefreshCw size={13} />
             ROTATE WEEK
@@ -122,8 +141,49 @@ export function MealPlanView({
           >
             AUTO-DELIVERY CART
           </button>
+          {locked ? (
+            <button
+              type="button"
+              className="btn btn-secondary lock-plan-btn"
+              onClick={onUnlockPlan}
+            >
+              <LockOpen size={14} />
+              UNLOCK PLAN
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-primary lock-plan-btn"
+              onClick={() => onLockPlan(slotIdx)}
+            >
+              <Lock size={14} />
+              LOCK PLAN
+            </button>
+          )}
         </div>
       </div>
+
+      {locked && (
+        <div className="plan-locked-strip" role="status">
+          <span className="plan-locked-pill">
+            <Lock size={13} />
+            PLAN LOCKED
+          </span>
+          <span className="plan-locked-text">
+            WEEKLY MENU LOCKED — READY FOR AUTOMATIC WEEKLY DELIVERY
+          </span>
+          {planLock.lockedAtIso && (
+            <span className="mono plan-locked-time">
+              LOCKED {new Date(planLock.lockedAtIso).toLocaleString("en-US", {
+                month: "short",
+                day: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+              })}
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Macro Telemetry */}
       <div className="macro-strip">
@@ -162,63 +222,53 @@ export function MealPlanView({
             type="button"
             className="btn btn-primary btn-sm"
             onClick={handleShuffleMeal}
+            disabled={locked}
+            title={locked ? "Unlock plan to shuffle" : undefined}
           >
-            <Shuffle size={13} />
-            SHUFFLE MEAL
+            {locked ? <Lock size={13} /> : <Shuffle size={13} />}
+            {locked ? "PLAN LOCKED" : "SHUFFLE MEAL"}
           </button>
         </div>
 
         <div className="slot-swapper-grid">
           <button
             type="button"
-            className="slot-swap-btn"
-            onClick={() =>
-              setSlotIdx((prev) => ({
-                ...prev,
-                protein: (prev.protein + 1) % proteins.length,
-              }))
-            }
+            className={"slot-swap-btn" + (locked ? " locked" : "")}
+            onClick={() => swapSlot("protein", proteins.length)}
+            disabled={locked}
+            aria-disabled={locked}
           >
-            <span className="slot-swap-kicker">PROTEIN · TAP TO SWAP</span>
+            <span className="slot-swap-kicker">{locked ? "PROTEIN · LOCKED" : "PROTEIN · TAP TO SWAP"}</span>
             <span className="slot-swap-val">{activeProtein.name}</span>
           </button>
           <button
             type="button"
-            className="slot-swap-btn"
-            onClick={() =>
-              setSlotIdx((prev) => ({
-                ...prev,
-                veggie: (prev.veggie + 1) % veggies.length,
-              }))
-            }
+            className={"slot-swap-btn" + (locked ? " locked" : "")}
+            onClick={() => swapSlot("veggie", veggies.length)}
+            disabled={locked}
+            aria-disabled={locked}
           >
-            <span className="slot-swap-kicker">VEGGIE · TAP TO SWAP</span>
+            <span className="slot-swap-kicker">{locked ? "VEGGIE · LOCKED" : "VEGGIE · TAP TO SWAP"}</span>
             <span className="slot-swap-val">{activeVeggie.name}</span>
           </button>
           <button
             type="button"
-            className="slot-swap-btn"
-            onClick={() =>
-              setSlotIdx((prev) => ({
-                ...prev,
-                carb: (prev.carb + 1) % carbs.length,
-              }))
-            }
+            className={"slot-swap-btn" + (locked ? " locked" : "")}
+            onClick={() => swapSlot("carb", carbs.length)}
+            disabled={locked}
+            aria-disabled={locked}
           >
-            <span className="slot-swap-kicker">CARB · TAP TO SWAP</span>
+            <span className="slot-swap-kicker">{locked ? "CARB · LOCKED" : "CARB · TAP TO SWAP"}</span>
             <span className="slot-swap-val">{activeCarb.name}</span>
           </button>
           <button
             type="button"
-            className="slot-swap-btn"
-            onClick={() =>
-              setSlotIdx((prev) => ({
-                ...prev,
-                sauce: (prev.sauce + 1) % sauces.length,
-              }))
-            }
+            className={"slot-swap-btn" + (locked ? " locked" : "")}
+            onClick={() => swapSlot("sauce", sauces.length)}
+            disabled={locked}
+            aria-disabled={locked}
           >
-            <span className="slot-swap-kicker">SAUCE · TAP TO SWAP</span>
+            <span className="slot-swap-kicker">{locked ? "SAUCE · LOCKED" : "SAUCE · TAP TO SWAP"}</span>
             <span className="slot-swap-val">{activeSauce.name}</span>
           </button>
         </div>
