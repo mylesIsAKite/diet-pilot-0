@@ -63,8 +63,11 @@ describe("Body Metrics typed input parsing & validation", () => {
     const weight = getMetricRule("currentWeight", LBS_IMPERIAL);
     expect(validateMetric("182", weight).valid).toBe(true);
     expect(validateMetric("182.5", weight).valid).toBe(true);
-    expect(validateMetric("40", weight).valid).toBe(false);
-    expect(validateMetric("500", weight).message).toMatch(/90–400/);
+    expect(validateMetric("100", weight).valid).toBe(true);
+    expect(validateMetric("500", weight).valid).toBe(true);
+    expect(validateMetric("99", weight).valid).toBe(false);
+    expect(validateMetric("501", weight).valid).toBe(false);
+    expect(validateMetric("501", weight).message).toMatch(/100–500/);
 
     const inches = getMetricRule("heightInches", LBS_IMPERIAL);
     expect(validateMetric("0", inches).valid).toBe(true);
@@ -76,7 +79,10 @@ describe("Body Metrics typed input parsing & validation", () => {
 
     const kg = getMetricRule("goalWeight", { heightUnit: "metric", weightUnit: "kg" });
     expect(validateMetric("80", kg).valid).toBe(true);
-    expect(validateMetric("30", kg).valid).toBe(false);
+    expect(validateMetric("45", kg).valid).toBe(true);
+    expect(validateMetric("227", kg).valid).toBe(true);
+    expect(validateMetric("44", kg).valid).toBe(false);
+    expect(validateMetric("228", kg).valid).toBe(false);
   });
 
   it("validates the whole Body Metrics step and applies typed drafts", () => {

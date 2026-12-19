@@ -240,8 +240,14 @@ export function App() {
         activeView === "tiers") && (
         <main id="pilot-workspace" className="workspace">
           <div className="container">
-            <div className="workspace-layout">
-              <CustomizationPanel profile={profile} onChange={setProfile} />
+            <div
+              className={`workspace-layout ${
+                activeView === "cart" ? "with-sidebar" : "full-width"
+              }`}
+            >
+              {activeView === "cart" && (
+                <CustomizationPanel profile={profile} onChange={setProfile} />
+              )}
 
               <div>
                 {activeView === "meals" && (

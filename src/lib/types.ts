@@ -282,25 +282,38 @@ export type MuscleGroupId =
   | "shoulders"
   | "biceps"
   | "triceps"
-  | "abs"
   | "quads"
   | "hamstrings"
-  | "glutes";
+  | "glutes"
+  | "calves"
+  | "abs"
+  | "forearms";
 
-export interface ExerciseOption {
+export type ExerciseEquipment =
+  | "Barbell"
+  | "Dumbbell"
+  | "Cable"
+  | "Machine"
+  | "Bodyweight";
+
+export type ExerciseDifficulty = "Beginner" | "Intermediate" | "Advanced";
+
+export interface LibraryExercise {
+  id: string;
   name: string;
-  equipment: string;
-  setsReps: string;
-  beginnerFriendly: boolean;
-  mobilityFriendly: boolean;
-  formCues: string[];
-  videoDuration: string;
+  muscleGroup: MuscleGroupId;
+  equipment: ExerciseEquipment;
+  difficulty: ExerciseDifficulty;
+  defaultSets: number;
+  defaultReps: string;
+  formCue: string;
+  beginnerNote?: string;
 }
 
 export interface MuscleGroupData {
   id: MuscleGroupId;
   label: string;
-  region: "Upper Push" | "Upper Pull" | "Core" | "Lower Body";
+  region: "Upper Push" | "Upper Pull" | "Arms" | "Lower Body" | "Core";
   beginnerNote: string;
-  exercises: ExerciseOption[];
+  exercises: LibraryExercise[];
 }

@@ -26,7 +26,7 @@ const SPICE_RANK: Record<SpiceTolerance, number> = {
 };
 
 export function calculateMacroTargets(profile: UserProfile): MacroTargets {
-  const weight = Math.max(90, Math.min(400, profile.weightLbs || 175));
+  const weight = Math.max(100, Math.min(500, profile.weightLbs || 175));
   const maintenance = weight * 14.5;
 
   const paceOffset =
