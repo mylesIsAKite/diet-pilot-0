@@ -162,7 +162,7 @@ export function CustomizationPanel({
             display: "flex",
             justifyContent: "space-between",
             fontSize: "0.66rem",
-            color: "rgba(255,255,255,0.45)",
+            color: "#4A4A4A",
             marginTop: 4,
           }}
         >

@@ -118,6 +118,12 @@ const WORKOUT_STYLE_OPTIONS: {
     tag: "COMPOUND",
   },
   {
+    id: "bodybuilding",
+    title: "Bodybuilding",
+    subtitle: "Hypertrophy split, symmetry & lean mass focus.",
+    tag: "HYPERTROPHY",
+  },
+  {
     id: "low_impact_safe",
     title: "Low-Impact / Injury-Safe",
     subtitle: "Joint-safe movements tailored for mobility, pain, or disability.",
@@ -302,8 +308,8 @@ function TrajectoryChart({
     >
       <defs>
         <linearGradient id="dp0-chart-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.01" />
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.01" />
         </linearGradient>
       </defs>
 
@@ -316,7 +322,7 @@ function TrajectoryChart({
             y1={y}
             x2={width - padX}
             y2={y}
-            stroke="#262626"
+            stroke="#E0E0E0"
             strokeWidth="1"
             strokeDasharray="3 4"
           />
@@ -327,7 +333,7 @@ function TrajectoryChart({
       <path
         d={linePath}
         fill="none"
-        stroke="#FFFFFF"
+        stroke="#000000"
         strokeWidth="2.2"
         strokeLinejoin="round"
       />
@@ -341,8 +347,8 @@ function TrajectoryChart({
               cx={c.x}
               cy={c.y}
               r={isEndpoint ? 5 : 3}
-              fill={isEndpoint ? "#FFFFFF" : "#000000"}
-              stroke="#FFFFFF"
+              fill={isEndpoint ? "#000000" : "#FFFFFF"}
+              stroke="#000000"
               strokeWidth="1.8"
             />
             {isEndpoint && (
@@ -350,7 +356,7 @@ function TrajectoryChart({
                 x={c.x}
                 y={c.y - 11}
                 textAnchor={i === 0 ? "start" : "end"}
-                fill="#FFFFFF"
+                fill="#000000"
                 fontSize="11"
                 fontFamily="JetBrains Mono, monospace"
                 fontWeight="600"
@@ -363,7 +369,7 @@ function TrajectoryChart({
                 x={c.x}
                 y={height - 10}
                 textAnchor="middle"
-                fill="#B8B8B8"
+                fill="#3A3A3A"
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -645,6 +651,16 @@ export function OnboardingQuiz({
         statA: { val: "LOW-IMP", label: "JOINT-SAFE EXERCISES" },
         statB: { val: "AUTO-WK", label: "INSTACART & DOORDASH" },
         statC: { val: "100%", label: "PACE-PROTECTED" },
+      };
+    }
+    if (answers.workoutStyle === "bodybuilding") {
+      return {
+        eyebrow: "HYPERTROPHY PROTOCOL LOCKED",
+        headline: "BUILD LEAN MASS WITH A PLAN THAT FEEDS THE WORK.",
+        body: "Your Bodybuilding track pairs a hypertrophy split focused on symmetry and lean mass with a controlled calorie surplus, high-protein macro targets, and macro-matched groceries delivered automatically every week.",
+        statA: { val: "1.0G/LB", label: "PROTEIN TARGET" },
+        statB: { val: "SURPLUS", label: "CONTROLLED LEAN GAIN" },
+        statC: { val: "AUTO-WK", label: "AUTOPILOT DELIVERY" },
       };
     }
     return {
@@ -1616,7 +1632,7 @@ export function OnboardingQuiz({
                     cy="75"
                     r={radius}
                     fill="none"
-                    stroke="#242424"
+                    stroke="#E0E0E0"
                     strokeWidth="6"
                   />
                   <circle
@@ -1624,7 +1640,7 @@ export function OnboardingQuiz({
                     cy="75"
                     r={radius}
                     fill="none"
-                    stroke="#FFFFFF"
+                    stroke="#000000"
                     strokeWidth="6"
                     strokeDasharray={circumference}
                     strokeDashoffset={strokeOffset}

@@ -80,7 +80,7 @@ export function HeroLanding({
                 alignItems: "center",
                 gap: 8,
                 fontSize: "0.78rem",
-                color: "rgba(255,255,255,0.65)",
+                color: "#3A3A3A",
               }}
             >
               <ShieldCheck size={15} />

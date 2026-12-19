@@ -375,7 +375,7 @@ export function CommunityView() {
                 </button>
               )}
 
-              <span className="mono" style={{ fontSize: "0.68rem", color: "#B8B8B8" }}>
+              <span className="mono" style={{ fontSize: "0.68rem", color: "#3A3A3A" }}>
                 PHOTO POSTS REQUIRE SIGNED MEDIA RELEASE ({MEDIA_RELEASE_VERSION})
               </span>
             </div>
@@ -388,7 +388,7 @@ export function CommunityView() {
                   className="community-photo-preview"
                 />
                 <div className="community-photo-preview-info">
-                  <div className="mono" style={{ fontSize: "0.74rem", color: "#FFFFFF" }}>
+                  <div className="mono" style={{ fontSize: "0.74rem", color: "#000000" }}>
                     ATTACHED: {photoFileName || "progress-photo.jpg"}
                   </div>
                   {releaseStatus.valid && mediaRelease ? (
@@ -465,7 +465,7 @@ export function CommunityView() {
         )}
 
         <div className="community-composer-footer">
-          <span className="mono" style={{ fontSize: "0.7rem", color: "#B8B8B8" }}>
+          <span className="mono" style={{ fontSize: "0.7rem", color: "#3A3A3A" }}>
             {photoBlockedByRelease
               ? "PUBLISHING LOCKED UNTIL MEDIA RELEASE IS SIGNED"
               : "POSTS, REPLIES & RELEASE STATUS SAVE LOCALLY"}
@@ -635,7 +635,7 @@ export function CommunityView() {
           <div className="modal-card">
             <div className="modal-header">
               <div>
-                <div className="mono" style={{ fontSize: "0.68rem", color: "#B8B8B8" }}>
+                <div className="mono" style={{ fontSize: "0.68rem", color: "#3A3A3A" }}>
                   AGREEMENT // {MEDIA_RELEASE_VERSION}
                 </div>
                 <h2 id="media-release-title" className="display" style={{ fontSize: "1.2rem", marginTop: 4 }}>
@@ -663,7 +663,7 @@ export function CommunityView() {
             )}
 
             <div className="release-summary-box">
-              <div className="mono" style={{ fontSize: "0.7rem", color: "#FFFFFF", marginBottom: 6 }}>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#000000", marginBottom: 6 }}>
                 PLAIN-LANGUAGE SUMMARY
               </div>
               <ul>
