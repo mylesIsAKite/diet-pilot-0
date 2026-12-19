@@ -13,6 +13,7 @@ import { CommunityView } from "./components/CommunityView";
 import { CustomizationPanel } from "./components/CustomizationPanel";
 import { GroceryCartView } from "./components/GroceryCartView";
 import { LandingPreview } from "./components/LandingPreview";
+import { LaunchIntro } from "./components/LaunchIntro";
 import { MealPlanView } from "./components/MealPlanView";
 import { MuscleExplorer } from "./components/MuscleExplorer";
 import { OnboardingQuiz } from "./components/OnboardingQuiz";
@@ -48,6 +49,7 @@ export function App() {
   const [profile, setProfile] = useState<UserProfile>(INITIAL_PROFILE);
   const [rotationOffset, setRotationOffset] = useState(0);
   const [activeView, setActiveView] = useState<AppView>("landing");
+  const [showLaunchIntro, setShowLaunchIntro] = useState(true);
 
   const plan = useMemo(
     () => generateWeeklyPlan(profile, rotationOffset),
@@ -75,6 +77,11 @@ export function App() {
 
   return (
     <div>
+      {/* Launch unlock animation — plays on fresh load */}
+      {showLaunchIntro && (
+        <LaunchIntro onComplete={() => setShowLaunchIntro(false)} />
+      )}
+
       {/* Sticky Monochrome HUD Navbar */}
       <header className="hud-nav">
         <div className="container hud-nav-inner">
