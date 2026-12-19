@@ -124,6 +124,17 @@ export function WorkoutStyleIcon({
           <rect x="30" y="12" width="4" height="16" />
         </svg>
       );
+    case "bodybuilding":
+      return (
+        <svg {...common} aria-hidden="true">
+          <circle cx="20" cy="7" r="3.2" />
+          <path d="M10 13 L30 13 L26 24 L14 24 Z" />
+          <path d="M10 13 L5 17 L8 22 M30 13 L35 17 L32 22" />
+          <path d="M14 24 L13 35 M26 24 L27 35" />
+          <path d="M20 13 L20 24" strokeDasharray="2 2" />
+          <path d="M16 18 L24 18" />
+        </svg>
+      );
     case "low_impact_safe":
       return (
         <svg {...common} aria-hidden="true">

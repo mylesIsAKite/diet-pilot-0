@@ -63,7 +63,7 @@ export function GroceryCartView({
                   ? "15-MEAL PRO CUTOFF REACHED → BULK DEAL REQUIRED"
                   : "GROCERY CART ORDERING LOCKED ON FREE TIER"}
               </div>
-              <div style={{ fontSize: "0.86rem", color: "#e4e4e7", marginTop: 4 }}>
+              <div style={{ fontSize: "0.86rem", color: "#1F1F1F", marginTop: 4 }}>
                 {tierAccess.upsellReason}
               </div>
             </div>
@@ -106,7 +106,7 @@ export function GroceryCartView({
       <div
         style={{
           border: "1px solid var(--line-strong)",
-          background: "#000000",
+          background: "#FFFFFF",
           padding: 16,
           marginBottom: 20,
         }}
@@ -142,7 +142,7 @@ export function GroceryCartView({
           </span>
         </div>
 
-        <div style={{ fontSize: "0.88rem", color: "#D4D4D4", marginBottom: 14, lineHeight: 1.5 }}>
+        <div style={{ fontSize: "0.88rem", color: "#2E2E2E", marginBottom: 14, lineHeight: 1.5 }}>
           {tierAccess.canOrderSelectedMeals
             ? `Your macro-matched weekly basket is delivered automatically every week by ${profile.preferredProvider === "instacart" ? "Instacart" : "DoorDash"}. Link your card once — groceries arrive on autopilot with no weekly clicking.`
             : "Upgrade to unlock automatic weekly Instacart & DoorDash grocery delivery for your macro-matched basket."}
@@ -211,7 +211,7 @@ export function GroceryCartView({
                     </span>
                   )}
                 </div>
-                <span className="mono" style={{ fontSize: "0.8rem", color: "#d4d4d8" }}>
+                <span className="mono" style={{ fontSize: "0.8rem", color: "#2E2E2E" }}>
                   {item.displayQuantity}
                 </span>
                 <span className="mono" style={{ fontSize: "0.82rem", fontWeight: 600 }}>

@@ -92,8 +92,8 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
         >
           <defs>
             <linearGradient id="launch-slash-trail" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
-              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.55" />
+              <stop offset="0%" stopColor="#000000" stopOpacity="0" />
+              <stop offset="100%" stopColor="#000000" stopOpacity="0.55" />
             </linearGradient>
             <clipPath id="launch-slash-clip">
               <rect x="0" y="0" width="240" height="240" />
@@ -101,7 +101,7 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
           </defs>
 
           {/* Corner reticle ticks */}
-          <g className="launch-reticle" stroke="#FFFFFF" strokeWidth="1">
+          <g className="launch-reticle" stroke="#000000" strokeWidth="1">
             <path d="M28 44 V28 H44" />
             <path d="M196 28 H212 V44" />
             <path d="M212 196 V212 H196" />
@@ -109,8 +109,8 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
           </g>
 
           {/* Shockwave rings */}
-          <circle className="launch-shock launch-shock-1" cx="120" cy="120" r="58" stroke="#FFFFFF" strokeWidth="1" />
-          <circle className="launch-shock launch-shock-2" cx="120" cy="120" r="58" stroke="#FFFFFF" strokeWidth="1" />
+          <circle className="launch-shock launch-shock-1" cx="120" cy="120" r="58" stroke="#000000" strokeWidth="1" />
+          <circle className="launch-shock launch-shock-2" cx="120" cy="120" r="58" stroke="#000000" strokeWidth="1" />
 
           {/* The 0 — geometric tall oval */}
           <ellipse
@@ -119,7 +119,7 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
             cy="120"
             rx="46"
             ry="64"
-            stroke="#FFFFFF"
+            stroke="#000000"
             strokeWidth="7"
             pathLength={1}
           />
@@ -142,7 +142,7 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
                 y1="186"
                 x2="170"
                 y2="54"
-                stroke="#FFFFFF"
+                stroke="#000000"
                 strokeWidth="7"
                 strokeLinecap="butt"
               />

@@ -29,7 +29,7 @@ export function CoachingPanel({
             <div className="mono" style={{ fontSize: "0.78rem", fontWeight: 600 }}>
               PREMIUM 1-ON-1 COACHING ACTIVE
             </div>
-            <div style={{ fontSize: "0.88rem", color: "#e4e4e7", marginTop: 4 }}>
+            <div style={{ fontSize: "0.88rem", color: "#1F1F1F", marginTop: 4 }}>
               Cadence: <strong>{tierAccess.coachingCadence}</strong>. Includes
               unlimited grocery cart ordering (up to 21 meals/wk) plus custom
               injury, macro, and beginner workout adjustments.
@@ -48,7 +48,7 @@ export function CoachingPanel({
               <div className="mono" style={{ fontSize: "0.78rem", fontWeight: 600 }}>
                 1-ON-1 HUMAN COACHING LOCKED ON {TIERS[tierAccess.activeTier].name.toUpperCase()}
               </div>
-              <div style={{ fontSize: "0.86rem", color: "#e4e4e7", marginTop: 4 }}>
+              <div style={{ fontSize: "0.86rem", color: "#1F1F1F", marginTop: 4 }}>
                 Premium ($79–$99/mo) pairs your weekly macro grocery cart with
                 weekly 1-on-1 calls in Month 1, stepping down to biweekly or
                 monthly check-ins after Month 1.

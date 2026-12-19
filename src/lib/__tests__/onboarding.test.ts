@@ -134,4 +134,30 @@ describe("Onboarding profile mapping & 12-week wellness projection", () => {
     expect(bulkWellness.requiresBulkDeal).toBe(true);
     expect(bulkWellness.recommendedTier).toBe("bulk");
   });
+
+  it("maps the Bodybuilding workout style to a muscle-gain hypertrophy profile", () => {
+    const baseAnswers = createInitialOnboardingAnswers(BASE_PROFILE);
+    const answers = {
+      ...baseAnswers,
+      bodyLook: "athletic" as const,
+      workoutStyle: "bodybuilding" as const,
+      beginnerMode: false,
+      pace: "steady" as const,
+      currentWeightLbs: 180,
+      goalWeightLbs: 190,
+    };
+    const mapped = mapOnboardingToProfile({ ...BASE_PROFILE, goal: "stay_active" }, answers);
+    expect(mapped.goal).toBe("muscle_gain");
+
+    const wellness = calculateWellnessProfile(answers, BASE_PROFILE);
+    expect(wellness.workoutSummary).toContain("Bodybuilding");
+    expect(wellness.weeklyWeightDeltaLbs).toBeGreaterThan(0);
+    // Hypertrophy surplus: calories above maintenance, high protein (~1g per lb)
+    const maintenance = calculateWellnessProfile(
+      { ...answers, workoutStyle: "stay_active", bodyLook: "active_mobile" },
+      BASE_PROFILE
+    );
+    expect(wellness.macros.dailyCalories).toBeGreaterThan(maintenance.macros.dailyCalories);
+    expect(wellness.macros.dailyProteinG).toBeGreaterThanOrEqual(180);
+  });
 });

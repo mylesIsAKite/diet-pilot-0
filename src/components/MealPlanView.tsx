@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  BookOpen,
   Clock,
   RefreshCw,
   Lock,
@@ -8,6 +9,15 @@ import {
   Utensils,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { RecipeModal } from "./RecipeModal";
+import {
+  buildDessertRecipe,
+  buildMealComponentsFromSlots,
+  buildMealRecipe,
+  buildSnackRecipe,
+  type RecipeGuide,
+} from "../lib/recipeGenerator";
+import type { GeneratedMeal } from "../lib/types";
 import {
   canModifyPlan,
   type PlanLockState,
@@ -67,6 +77,11 @@ export function MealPlanView({
   const sauces = filtered.sauces.length > 0 ? filtered.sauces : SAUCES;
 
   const [slotIdx, setSlotIdx] = useState<SlotSelection>(() => ({ ...planLock.slots }));
+  const [recipe, setRecipe] = useState<RecipeGuide | null>(null);
+  const household = Math.max(1, profile.householdSize || 1);
+
+  const openMealRecipe = (meal: GeneratedMeal) =>
+    setRecipe(buildMealRecipe(meal, profile));
 
   const swapSlot = (slot: keyof SlotSelection, length: number) => {
     if (!editable) return;
@@ -78,6 +93,21 @@ export function MealPlanView({
   const activeCarb = carbs[slotIdx.carb % carbs.length];
   const activeSauce = sauces[slotIdx.sauce % sauces.length];
   const activeFormat = MEAL_FORMATS[slotIdx.format % MEAL_FORMATS.length];
+
+  const openComboRecipe = () =>
+    setRecipe(
+      buildMealRecipe(
+        buildMealComponentsFromSlots(
+          activeProtein,
+          activeVeggie,
+          activeCarb,
+          activeSauce,
+          activeFormat,
+          macros
+        ),
+        profile
+      )
+    );
 
   const handleShuffleMeal = () => {
     if (!editable) return;
@@ -209,7 +239,7 @@ export function MealPlanView({
       <div className="eating-system-card">
         <div className="eating-system-top">
           <div>
-            <div className="mono" style={{ fontSize: "0.72rem", color: "#B8B8B8" }}>
+            <div className="mono" style={{ fontSize: "0.72rem", color: "#3A3A3A" }}>
               EATING SYSTEM // TAP ANY SLOT TO SWAP LIVE ·{" "}
               {plan.filteredBaseVariations.toLocaleString()} BASE /{" "}
               {plan.filteredFormatVariations.toLocaleString()} FORMAT VARIATIONS
@@ -218,16 +248,26 @@ export function MealPlanView({
               {activeSauce.name} {activeProtein.name} {activeFormat.label}
             </h3>
           </div>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={handleShuffleMeal}
-            disabled={locked}
-            title={locked ? "Unlock plan to shuffle" : undefined}
-          >
-            {locked ? <Lock size={13} /> : <Shuffle size={13} />}
-            {locked ? "PLAN LOCKED" : "SHUFFLE MEAL"}
-          </button>
+          <div className="recipe-btn-row">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm recipe-btn"
+              onClick={openComboRecipe}
+            >
+              <BookOpen size={13} />
+              RECIPE
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={handleShuffleMeal}
+              disabled={locked}
+              title={locked ? "Unlock plan to shuffle" : undefined}
+            >
+              {locked ? <Lock size={13} /> : <Shuffle size={13} />}
+              {locked ? "PLAN LOCKED" : "SHUFFLE MEAL"}
+            </button>
+          </div>
         </div>
 
         <div className="slot-swapper-grid">
@@ -299,7 +339,7 @@ export function MealPlanView({
       <div
         style={{
           border: includeWeeklyDessert ? "1px solid var(--fg)" : "1px solid var(--line)",
-          background: "#0A0A0A",
+          background: "#F7F7F7",
           padding: 16,
           marginBottom: 14,
         }}
@@ -318,7 +358,7 @@ export function MealPlanView({
               WEEKLY HEALTHY DESSERT: {includeWeeklyDessert ? "ON" : "OFF"}
             </span>
             {includeWeeklyDessert && weeklyDessert && (
-              <span className="mono" style={{ fontSize: "0.72rem", color: "#D4D4D4" }}>
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                 {weeklyDessert.servingLabel} · ${weeklyDessert.estimatedCostPerServingUsd.toFixed(2)}
               </span>
             )}
@@ -347,7 +387,7 @@ export function MealPlanView({
               <h3 className="display" style={{ fontSize: "1.06rem" }}>
                 {weeklyDessert.name}
               </h3>
-              <p style={{ fontSize: "0.84rem", color: "#D4D4D4", marginTop: 4 }}>
+              <p style={{ fontSize: "0.84rem", color: "#2E2E2E", marginTop: 4 }}>
                 {weeklyDessert.description} Auto-included in your weekly Instacart &amp; DoorDash order.
               </p>
             </div>
@@ -359,7 +399,7 @@ export function MealPlanView({
                 fontSize: "0.76rem",
                 border: "1px solid var(--line-strong)",
                 padding: "8px 12px",
-                background: "#111111",
+                background: "#F2F2F2",
               }}
             >
               <span>{weeklyDessert.calories} kcal</span>
@@ -367,9 +407,23 @@ export function MealPlanView({
               <span>C {weeklyDessert.carbsG}g</span>
               <span>F {weeklyDessert.fatG}g</span>
             </div>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm recipe-btn"
+              onClick={() =>
+                setRecipe(
+                  buildDessertRecipe(weeklyDessert, household, {
+                    beginnerMode: profile.beginnerMode,
+                  })
+                )
+              }
+            >
+              <BookOpen size={13} />
+              RECIPE
+            </button>
           </div>
         ) : (
-          <p className="mono" style={{ fontSize: "0.74rem", color: "#B8B8B8", marginTop: 10 }}>
+          <p className="mono" style={{ fontSize: "0.74rem", color: "#3A3A3A", marginTop: 10 }}>
             EXCLUDED FROM THIS WEEK&apos;S PLAN &amp; AUTOMATIC GROCERY ORDER — MEALS ONLY.
           </p>
         )}
@@ -379,7 +433,7 @@ export function MealPlanView({
       <div
         style={{
           border: includeOnTheGoSnacks ? "1px solid var(--line-strong)" : "1px solid var(--line)",
-          background: "#0A0A0A",
+          background: "#F7F7F7",
           padding: 16,
           marginBottom: 18,
         }}
@@ -398,7 +452,7 @@ export function MealPlanView({
               ON-THE-GO SNACKS: {includeOnTheGoSnacks ? "ON" : "OFF"}
             </span>
             {includeOnTheGoSnacks && (
-              <span className="mono" style={{ fontSize: "0.72rem", color: "#D4D4D4" }}>
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                 GRAB-AND-GO + QUICK MAKE-AND-TAKE · ROTATING WEEKLY
               </span>
             )}
@@ -426,7 +480,7 @@ export function MealPlanView({
                 key={snack.id}
                 style={{
                   border: "1px solid var(--line)",
-                  background: "#111111",
+                  background: "#F2F2F2",
                   padding: 14,
                   display: "flex",
                   flexDirection: "column",
@@ -437,25 +491,39 @@ export function MealPlanView({
                   <span className="badge">
                     {snack.kind === "grab_and_go" ? "GRAB-AND-GO" : "QUICK MAKE-AND-TAKE"}
                   </span>
-                  <span className="mono" style={{ fontSize: "0.72rem", color: "#D4D4D4" }}>
+                  <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                     {snack.servingLabel} · ${snack.estimatedCostPerServingUsd.toFixed(2)}
                   </span>
                 </div>
                 <div className="display" style={{ fontSize: "0.96rem", fontWeight: 600 }}>
                   {snack.name}
                 </div>
-                <p style={{ fontSize: "0.8rem", color: "#D4D4D4" }}>{snack.description}</p>
+                <p style={{ fontSize: "0.8rem", color: "#2E2E2E" }}>{snack.description}</p>
                 <div className="meal-macros" style={{ borderTop: "1px solid var(--line)", paddingTop: 8 }}>
                   <span>{snack.calories} kcal</span>
                   <span>P {snack.proteinG}g</span>
                   <span>C {snack.carbsG}g</span>
                   <span>F {snack.fatG}g</span>
                 </div>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm recipe-btn"
+                  onClick={() =>
+                    setRecipe(
+                      buildSnackRecipe(snack, household, {
+                        beginnerMode: profile.beginnerMode,
+                      })
+                    )
+                  }
+                >
+                  <BookOpen size={13} />
+                  RECIPE
+                </button>
               </div>
             ))}
           </div>
         ) : (
-          <p className="mono" style={{ fontSize: "0.74rem", color: "#B8B8B8", marginTop: 10 }}>
+          <p className="mono" style={{ fontSize: "0.74rem", color: "#3A3A3A", marginTop: 10 }}>
             EXCLUDED FROM THIS WEEK&apos;S PLAN &amp; AUTOMATIC GROCERY ORDER — MEALS ONLY.
           </p>
         )}
@@ -497,9 +565,19 @@ export function MealPlanView({
               <span>C {meal.totalCarbsG}g</span>
               <span>F {meal.totalFatG}g</span>
             </div>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm recipe-btn meal-recipe-btn"
+              onClick={() => openMealRecipe(meal)}
+            >
+              <BookOpen size={13} />
+              RECIPE
+            </button>
           </article>
         ))}
       </div>
+
+      <RecipeModal recipe={recipe} onClose={() => setRecipe(null)} />
     </div>
   );
 }

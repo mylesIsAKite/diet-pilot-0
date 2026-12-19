@@ -24,6 +24,7 @@ export type WorkoutStyle =
   | "beginner_gym"
   | "home_calisthenics"
   | "strength_power"
+  | "bodybuilding"
   | "low_impact_safe"
   | "stay_active";
 
@@ -196,6 +197,9 @@ export function mapOnboardingToProfile(
     answers.workoutStyle === "low_impact_safe"
   ) {
     goal = "frail_injured";
+  } else if (answers.workoutStyle === "bodybuilding") {
+    // Bodybuilding = hypertrophy split, symmetry & lean-mass focus
+    goal = "muscle_gain";
   } else if (answers.bodyLook === "lean") {
     goal = "weight_loss";
   } else if (answers.bodyLook === "muscular") {
@@ -325,6 +329,7 @@ export function calculateWellnessProfile(
     beginner_gym: "Beginner Gym",
     home_calisthenics: "Home Calisthenics",
     strength_power: "Strength / Powerlifting",
+    bodybuilding: "Bodybuilding",
     low_impact_safe: "Low-Impact / Recovery",
     stay_active: "Stay Active",
   };

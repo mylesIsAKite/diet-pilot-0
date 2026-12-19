@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  BookOpen,
   Check,
   RefreshCw,
   Shuffle,
@@ -8,6 +9,14 @@ import {
   Truck,
 } from "lucide-react";
 import { useState } from "react";
+import { RecipeModal } from "./RecipeModal";
+import {
+  buildDessertRecipe,
+  buildMealComponentsFromSlots,
+  buildMealRecipe,
+  buildSnackRecipe,
+  type RecipeGuide,
+} from "../lib/recipeGenerator";
 import { CARBS, PROTEINS, SAUCES, VEGGIES } from "../data/ingredients";
 import { PRO_MEAL_LIMIT, TIER_ORDER, TIERS } from "../lib/tiers";
 import type {
@@ -72,6 +81,8 @@ export function LandingPreview({
   const [vIdx, setVIdx] = useState(0);
   const [cIdx, setCIdx] = useState(0);
   const [sIdx, setSIdx] = useState(0);
+  const [recipe, setRecipe] = useState<RecipeGuide | null>(null);
+  const household = Math.max(1, profile.householdSize || 1);
 
   const slotProtein = PROTEINS[pIdx % PROTEINS.length];
   const slotVeggie = VEGGIES[vIdx % VEGGIES.length];
@@ -171,18 +182,18 @@ export function LandingPreview({
               <div
                 style={{
                   border: "1px solid var(--line-strong)",
-                  background: "#000000",
+                  background: "#FFFFFF",
                   padding: 16,
                   marginBottom: 14,
                 }}
               >
-                <div className="mono" style={{ fontSize: "0.7rem", color: "#d4d4d8", marginBottom: 6 }}>
+                <div className="mono" style={{ fontSize: "0.7rem", color: "#2E2E2E", marginBottom: 6 }}>
                   MACRO-SCALED COMBO
                 </div>
                 <div className="display" style={{ fontSize: "1.12rem", fontWeight: 700 }}>
                   {slotSauce.name.split(" / ")[0]} {slotProtein.name.split(" / ")[0]} Bowl
                 </div>
-                <div style={{ fontSize: "0.84rem", color: "#e4e4e7", marginTop: 6 }}>
+                <div style={{ fontSize: "0.84rem", color: "#1F1F1F", marginTop: 6 }}>
                   {slotProtein.name} · {slotVeggie.name} · {slotCarb.name} · {slotSauce.name}
                 </div>
                 <div
@@ -201,6 +212,29 @@ export function LandingPreview({
                   <span>C {plan.macros.perMealCarbsG}g</span>
                   <span>F {plan.macros.perMealFatG}g</span>
                 </div>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm recipe-btn"
+                  style={{ width: "100%", marginTop: 12 }}
+                  onClick={() =>
+                    setRecipe(
+                      buildMealRecipe(
+                        buildMealComponentsFromSlots(
+                          slotProtein,
+                          slotVeggie,
+                          slotCarb,
+                          slotSauce,
+                          { id: "bowl", label: "Macro Bowl" },
+                          plan.macros
+                        ),
+                        profile
+                      )
+                    )
+                  }
+                >
+                  <BookOpen size={13} />
+                  RECIPE
+                </button>
               </div>
 
               <div className="stat-row">
@@ -391,7 +425,7 @@ export function LandingPreview({
           </div>
 
           {/* Interactive 4-slot tap-to-swap builder */}
-          <div className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8", marginBottom: 10 }}>
+          <div className="mono" style={{ fontSize: "0.74rem", color: "#2E2E2E", marginBottom: 10 }}>
             TAP ANY SLOT BELOW TO SWAP INGREDIENTS LIVE (5 PROTEINS × 8 VEGGIES × 6 CARBS × 8 SAUCES = 1,920 BASE MEALS):
           </div>
           <div className="lp-slot-grid">
@@ -400,13 +434,13 @@ export function LandingPreview({
               className="lp-slot-btn"
               onClick={() => setPIdx((n) => (n + 1) % PROTEINS.length)}
             >
-              <span className="mono" style={{ fontSize: "0.68rem", color: "#d4d4d8" }}>
+              <span className="mono" style={{ fontSize: "0.68rem", color: "#2E2E2E" }}>
                 01 // PROTEIN (TAP TO SWAP)
               </span>
               <span className="display" style={{ fontSize: "1rem", fontWeight: 700 }}>
                 {slotProtein.name}
               </span>
-              <span className="mono" style={{ fontSize: "0.72rem", color: "#e4e4e7" }}>
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#1F1F1F" }}>
                 {slotProtein.proteinPer100g}g P / 100g
               </span>
             </button>
@@ -416,13 +450,13 @@ export function LandingPreview({
               className="lp-slot-btn"
               onClick={() => setVIdx((n) => (n + 1) % VEGGIES.length)}
             >
-              <span className="mono" style={{ fontSize: "0.68rem", color: "#d4d4d8" }}>
+              <span className="mono" style={{ fontSize: "0.68rem", color: "#2E2E2E" }}>
                 02 // VEGGIE (TAP TO SWAP)
               </span>
               <span className="display" style={{ fontSize: "1rem", fontWeight: 700 }}>
                 {slotVeggie.name}
               </span>
-              <span className="mono" style={{ fontSize: "0.72rem", color: "#e4e4e7" }}>
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#1F1F1F" }}>
                 {slotVeggie.kcalPer100g} kcal / 100g
               </span>
             </button>
@@ -432,13 +466,13 @@ export function LandingPreview({
               className="lp-slot-btn"
               onClick={() => setCIdx((n) => (n + 1) % CARBS.length)}
             >
-              <span className="mono" style={{ fontSize: "0.68rem", color: "#d4d4d8" }}>
+              <span className="mono" style={{ fontSize: "0.68rem", color: "#2E2E2E" }}>
                 03 // CARB BASE (TAP TO SWAP)
               </span>
               <span className="display" style={{ fontSize: "1rem", fontWeight: 700 }}>
                 {slotCarb.name}
               </span>
-              <span className="mono" style={{ fontSize: "0.72rem", color: "#e4e4e7" }}>
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#1F1F1F" }}>
                 {slotCarb.carbsPer100g}g C / 100g
               </span>
             </button>
@@ -448,20 +482,20 @@ export function LandingPreview({
               className="lp-slot-btn"
               onClick={() => setSIdx((n) => (n + 1) % SAUCES.length)}
             >
-              <span className="mono" style={{ fontSize: "0.68rem", color: "#d4d4d8" }}>
+              <span className="mono" style={{ fontSize: "0.68rem", color: "#2E2E2E" }}>
                 04 // SAUCE (TAP TO SWAP)
               </span>
               <span className="display" style={{ fontSize: "1rem", fontWeight: 700 }}>
                 {slotSauce.name}
               </span>
-              <span className="mono" style={{ fontSize: "0.72rem", color: "#e4e4e7" }}>
+              <span className="mono" style={{ fontSize: "0.72rem", color: "#1F1F1F" }}>
                 {slotSauce.kcalPer100g} kcal / 100g
               </span>
             </button>
           </div>
 
           {/* Rotating 5-Day Sample */}
-          <div className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8", marginBottom: 10 }}>
+          <div className="mono" style={{ fontSize: "0.74rem", color: "#2E2E2E", marginBottom: 10 }}>
             YOUR ROTATING 5-DAY MENU FROM YOUR ACTIVE PLAN:
           </div>
           <div className="lp-5day-grid">
@@ -472,7 +506,7 @@ export function LandingPreview({
                   <span>{m.prepMinutes}m</span>
                 </div>
                 <div className="meal-title">{m.title}</div>
-                <div style={{ fontSize: "0.78rem", color: "#d4d4d8" }}>
+                <div style={{ fontSize: "0.78rem", color: "#2E2E2E" }}>
                   {m.protein.item.name.split(" / ")[0]} · {m.veggie.item.name} ·{" "}
                   {m.carb.item.name.split(" / ")[0]}
                 </div>
@@ -480,6 +514,14 @@ export function LandingPreview({
                   <span>{m.totalCalories} kcal</span>
                   <span>P {m.totalProteinG}g</span>
                 </div>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm recipe-btn"
+                  onClick={() => setRecipe(buildMealRecipe(m, profile))}
+                >
+                  <BookOpen size={13} />
+                  RECIPE
+                </button>
               </div>
             ))}
           </div>
@@ -513,7 +555,7 @@ export function LandingPreview({
                       key={snack.id}
                       style={{
                         border: "1px solid var(--line)",
-                        background: "#000000",
+                        background: "#FFFFFF",
                         padding: 12,
                       }}
                     >
@@ -521,18 +563,33 @@ export function LandingPreview({
                         <span className="badge">
                           {snack.kind === "grab_and_go" ? "GRAB-AND-GO" : "QUICK MAKE-AND-TAKE"}
                         </span>
-                        <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+                        <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                           {snack.calories} kcal · P {snack.proteinG}g
                         </span>
                       </div>
                       <div className="display" style={{ fontWeight: 600, marginTop: 6 }}>
                         {snack.name}
                       </div>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm recipe-btn"
+                        style={{ marginTop: 8 }}
+                        onClick={() =>
+                          setRecipe(
+                            buildSnackRecipe(snack, household, {
+                              beginnerMode: profile.beginnerMode,
+                            })
+                          )
+                        }
+                      >
+                        <BookOpen size={13} />
+                        RECIPE
+                      </button>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="mono" style={{ fontSize: "0.75rem", color: "#d4d4d8" }}>
+                <p className="mono" style={{ fontSize: "0.75rem", color: "#2E2E2E" }}>
                   OFF — Excluded from your weekly plan and automatic grocery order.
                 </p>
               )}
@@ -555,25 +612,41 @@ export function LandingPreview({
                 <div
                   style={{
                     border: "1px solid var(--line)",
-                    background: "#000000",
+                    background: "#FFFFFF",
                     padding: 14,
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                     <span className="badge badge-solid">1 / WEEK INCLUDED</span>
-                    <span className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+                    <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                       {plan.weeklyDessert.calories} kcal · P {plan.weeklyDessert.proteinG}g
                     </span>
                   </div>
                   <div className="display" style={{ fontWeight: 700, fontSize: "1.02rem", marginTop: 8 }}>
                     {plan.weeklyDessert.name}
                   </div>
-                  <p style={{ fontSize: "0.82rem", color: "#e4e4e7", marginTop: 4 }}>
+                  <p style={{ fontSize: "0.82rem", color: "#1F1F1F", marginTop: 4 }}>
                     {plan.weeklyDessert.description}
                   </p>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm recipe-btn"
+                    style={{ marginTop: 10 }}
+                    onClick={() =>
+                      plan.weeklyDessert &&
+                      setRecipe(
+                        buildDessertRecipe(plan.weeklyDessert, household, {
+                          beginnerMode: profile.beginnerMode,
+                        })
+                      )
+                    }
+                  >
+                    <BookOpen size={13} />
+                    RECIPE
+                  </button>
                 </div>
               ) : (
-                <p className="mono" style={{ fontSize: "0.75rem", color: "#d4d4d8" }}>
+                <p className="mono" style={{ fontSize: "0.75rem", color: "#2E2E2E" }}>
                   OFF — Excluded from your weekly plan and automatic grocery order.
                 </p>
               )}
@@ -588,7 +661,7 @@ export function LandingPreview({
                 <div className="mono" style={{ fontSize: "0.76rem", fontWeight: 600 }}>
                   SMART CART OVERLAP · {plan.basketSummary.uniqueIngredientCount} OVERLAPPING GROCERY ITEMS
                 </div>
-                <div style={{ fontSize: "0.86rem", color: "#e4e4e7", marginTop: 2 }}>
+                <div style={{ fontSize: "0.86rem", color: "#1F1F1F", marginTop: 2 }}>
                   Ordered automatically via Instacart or DoorDash — link your card once, groceries arrive every week with zero clicking.
                 </div>
               </div>
@@ -630,7 +703,7 @@ export function LandingPreview({
               }}
             >
               <div>
-                <div className="mono" style={{ fontSize: "0.74rem", color: "#d4d4d8" }}>
+                <div className="mono" style={{ fontSize: "0.74rem", color: "#2E2E2E" }}>
                   PLANNED MEALS PER WEEK
                 </div>
                 <div className="display" style={{ fontSize: "2rem", fontWeight: 700 }}>
@@ -639,13 +712,13 @@ export function LandingPreview({
               </div>
 
               <div style={{ textAlign: "right" }}>
-                <div className="mono" style={{ fontSize: "0.72rem", color: "#d4d4d8" }}>
+                <div className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                   AUTO-MATCHED PLAN
                 </div>
                 <div className="display" style={{ fontSize: "1.4rem", fontWeight: 700 }}>
                   {calibratorDef.name.toUpperCase()} — {calibratorDef.priceLabel}
                 </div>
-                <div className="mono" style={{ fontSize: "0.72rem", color: "#e4e4e7" }}>
+                <div className="mono" style={{ fontSize: "0.72rem", color: "#1F1F1F" }}>
                   {profile.mealsPerWeek > PRO_MEAL_LIMIT
                     ? "16+ meals/week unlocks Bulk Deal full-week automatic delivery"
                     : "Up to 15 meals/week covered by Pro automatic delivery"}
@@ -680,7 +753,7 @@ export function LandingPreview({
                 display: "flex",
                 justifyContent: "space-between",
                 fontSize: "0.72rem",
-                color: "#d4d4d8",
+                color: "#2E2E2E",
                 marginTop: 8,
               }}
             >
@@ -750,6 +823,7 @@ export function LandingPreview({
           </div>
         </div>
       </section>
+      <RecipeModal recipe={recipe} onClose={() => setRecipe(null)} />
     </div>
   );
 }
