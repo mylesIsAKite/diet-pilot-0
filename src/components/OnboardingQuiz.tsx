@@ -103,37 +103,37 @@ const WORKOUT_STYLE_OPTIONS: {
     id: "beginner_gym",
     title: "Beginner Gym",
     subtitle: "Guided machines & low-attention stations — zero intimidation.",
-    tag: "BEGINNER-FRIENDLY",
+    tag: "Beginner-friendly",
   },
   {
     id: "home_calisthenics",
     title: "Home Calisthenics",
     subtitle: "Bodyweight progressions from your floor, zero equipment stress.",
-    tag: "ANYWHERE",
+    tag: "Anywhere",
   },
   {
     id: "strength_power",
     title: "Strength / Powerlifting",
     subtitle: "Structured barbell & dumbbell progression for max output.",
-    tag: "COMPOUND",
+    tag: "Compound",
   },
   {
     id: "bodybuilding",
     title: "Bodybuilding",
     subtitle: "Hypertrophy split, symmetry & lean mass focus.",
-    tag: "HYPERTROPHY",
+    tag: "Hypertrophy",
   },
   {
     id: "low_impact_safe",
     title: "Low-Impact / Injury-Safe",
     subtitle: "Joint-safe movements tailored for mobility, pain, or disability.",
-    tag: "JOINT-SAFE",
+    tag: "Joint-safe",
   },
   {
     id: "stay_active",
     title: "Stay Active",
     subtitle: "Simple daily movement, walks & light resistance on autopilot.",
-    tag: "CONSISTENT",
+    tag: "Consistent",
   },
 ];
 
@@ -233,25 +233,25 @@ const COOKING_OPTIONS: {
     id: "no_cook",
     title: "No-Cook / Microwave",
     subtitle: "Zero stove time — pre-cooked proteins & instant bowls.",
-    badge: "5 MIN",
+    badge: "5 Min",
   },
   {
     id: "under_15",
     title: "Under 15 Minutes",
     subtitle: "Fast pan-sear or assembly meals for busy schedules.",
-    badge: "15 MIN",
+    badge: "15 Min",
   },
   {
     id: "under_30",
     title: "Under 30 Minutes",
     subtitle: "Simple sheet-pan & skillet meals with crisp flavor.",
-    badge: "30 MIN",
+    badge: "30 Min",
   },
   {
     id: "batch_prep",
     title: "Batch Meal Prep",
     subtitle: "Cook once or twice a week, grab & reheat on autopilot.",
-    badge: "BATCH",
+    badge: "Batch",
   },
 ];
 
@@ -259,7 +259,7 @@ const LOADER_TASKS = [
   "Calculating personalized daily macro & calorie targets",
   "Filtering 1,920+ Eating System slot combinations",
   "Configuring automatic weekly Instacart & DoorDash basket",
-  "Calibrating beginner-safe muscle map & form cues",
+  "Setting up your beginner-safe muscle map & form cues",
 ];
 
 function TrajectoryChart({
@@ -623,53 +623,53 @@ export function OnboardingQuiz({
 
   const stickyCtaLabel =
     step === 3
-      ? "CONTINUE TO PACE"
+      ? "Continue to Pace"
       : step === 8
       ? answers.allergies.length === 0 && answers.dislikes.length === 0
-        ? "NO RESTRICTIONS — CONTINUE"
-        : "SAVE RESTRICTIONS & CONTINUE"
+        ? "No Restrictions — Continue"
+        : "Save Restrictions & Continue"
       : step === 11
-      ? "CALIBRATE MY PROTOCOL"
-      : "CONTINUE";
+      ? "Build my plan"
+      : "Continue";
 
   const reassuranceCopy = (() => {
     if (answers.beginnerMode || answers.experience === "brand_new") {
       return {
-        eyebrow: "ZERO-JUDGMENT PROTOCOL ACTIVE",
-        headline: "YOU DON'T NEED TO KNOW A SINGLE MACHINE TO START.",
+        eyebrow: "Zero-judgment plan active",
+        headline: "You don't need to know a single machine to start.",
         body: "Diet Pilot 0 filters out crowded ego-lift stations and hands you step-by-step form videos plus macro-matched groceries delivered automatically every week. You just show up — we handle the math and the meal prep.",
-        statA: { val: "9 ZONES", label: "BEGINNER MUSCLE MAP" },
-        statB: { val: "0 CLICK", label: "AUTO WEEKLY GROCERIES" },
-        statC: { val: "1,920+", label: "MACRO MEAL SLOTS" },
+        statA: { val: "9 Zones", label: "Beginner Muscle Map" },
+        statB: { val: "0 Click", label: "Auto Weekly Groceries" },
+        statC: { val: "1,920+", label: "Macro Meal Slots" },
       };
     }
     if (answers.bodyLook === "gentle_recovery" || answers.workoutStyle === "low_impact_safe") {
       return {
-        eyebrow: "JOINT-SAFE RECOVERY TRACK",
-        headline: "PROGRESS WITHOUT PAIN OR BURNOUT.",
+        eyebrow: "Joint-safe Recovery Track",
+        headline: "Progress Without Pain or Burnout.",
         body: "Your plan prioritizes low-impact movement, steady anti-fatigue protein targets, and simple groceries delivered automatically so recovery stays effortless.",
-        statA: { val: "LOW-IMP", label: "JOINT-SAFE EXERCISES" },
-        statB: { val: "AUTO-WK", label: "INSTACART & DOORDASH" },
-        statC: { val: "100%", label: "PACE-PROTECTED" },
+        statA: { val: "Low-imp", label: "Joint-safe Exercises" },
+        statB: { val: "Auto weekly", label: "Instacart & DoorDash" },
+        statC: { val: "100%", label: "Pace-protected" },
       };
     }
     if (answers.workoutStyle === "bodybuilding") {
       return {
-        eyebrow: "HYPERTROPHY PROTOCOL LOCKED",
-        headline: "BUILD LEAN MASS WITH A PLAN THAT FEEDS THE WORK.",
+        eyebrow: "Muscle-building plan ready",
+        headline: "Build Lean Mass with a Plan That Feeds the Work.",
         body: "Your Bodybuilding track pairs a hypertrophy split focused on symmetry and lean mass with a controlled calorie surplus, high-protein macro targets, and macro-matched groceries delivered automatically every week.",
-        statA: { val: "1.0G/LB", label: "PROTEIN TARGET" },
-        statB: { val: "SURPLUS", label: "CONTROLLED LEAN GAIN" },
-        statC: { val: "AUTO-WK", label: "AUTOPILOT DELIVERY" },
+        statA: { val: "1.0G/LB", label: "Protein Target" },
+        statB: { val: "Surplus", label: "Controlled Lean Gain" },
+        statC: { val: "Auto weekly", label: "Autopilot Delivery" },
       };
     }
     return {
-      eyebrow: "CONSISTENCY ENGINE LOCKED",
-      headline: "YOU ALREADY HAVE THE DRIVE — WE PUT THE FUEL ON AUTOPILOT.",
+      eyebrow: "Consistency plan ready",
+      headline: "You Already Have the Drive — We Put the Fuel on Autopilot.",
       body: "No more macro spreadsheets or Sunday grocery runs. Diet Pilot 0 locks your exact daily protein, rotates 1,920+ meal combinations, and orders your weekly Instacart or DoorDash basket automatically.",
-      statA: { val: "5,760", label: "FORMAT VARIATIONS" },
-      statB: { val: "AUTO-WK", label: "AUTOPILOT DELIVERY" },
-      statC: { val: "15 / WK", label: "PRO → BULK CUTOFF" },
+      statA: { val: "5,760", label: "Format Variations" },
+      statB: { val: "Auto weekly", label: "Autopilot Delivery" },
+      statC: { val: "15 / WK", label: "Pro → Bulk Cutoff" },
     };
   })();
 
@@ -698,11 +698,11 @@ export function OnboardingQuiz({
               aria-label="Previous step"
             >
               <ChevronLeft size={16} />
-              <span>BACK</span>
+              <span>Back</span>
             </button>
 
             <span className="mono quiz-step-counter">
-              STEP {String(step + 1).padStart(2, "0")} / {String(TOTAL_QUIZ_STEPS).padStart(2, "0")}
+              Step {String(step + 1).padStart(2, "0")} / {String(TOTAL_QUIZ_STEPS).padStart(2, "0")}
             </span>
 
             <button
@@ -710,7 +710,7 @@ export function OnboardingQuiz({
               className="quiz-skip-btn"
               onClick={onSkipToDashboard}
             >
-              SKIP TO DASHBOARD
+              Skip to Dashboard
               <ArrowRight size={13} />
             </button>
           </div>
@@ -748,10 +748,10 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Sparkles size={12} />
-                <span>01 // PROFILE CALIBRATION</span>
+                <span>Step 1 · Your goal</span>
               </div>
               <h1 className="quiz-heading">
-                WHAT TARGET BODY LOOK ARE YOU BUILDING TOWARD?
+                What Target Body Look Are You Building Toward?
               </h1>
               <p className="quiz-subhead">
                 Tap your target — we&apos;ll calibrate your calorie delta, protein ratio, and workout track automatically.
@@ -801,9 +801,9 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Zap size={12} />
-                <span>01 // TRAINING ENVIRONMENT</span>
+                <span>Step 1 · Where you train</span>
               </div>
-              <h1 className="quiz-heading">HOW DO YOU WANT TO WORK OUT?</h1>
+              <h1 className="quiz-heading">How Do You Want to Work Out?</h1>
               <p className="quiz-subhead">
                 Configures your interactive 9-zone muscle map and beginner form videos.
               </p>
@@ -850,10 +850,10 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <ShieldCheck size={12} />
-                <span>01 // STARTING POINT &amp; COMFORT</span>
+                <span>Step 1 · Starting point &amp; comfort</span>
               </div>
               <h1 className="quiz-heading">
-                WHAT&apos;S YOUR TRAINING EXPERIENCE?
+                What&apos;s your training experience?
               </h1>
               <p className="quiz-subhead">
                 Be honest — Diet Pilot 0 is built from the ground up to feel judgment-free.
@@ -890,9 +890,9 @@ export function OnboardingQuiz({
               >
                 <div>
                   <div className="quiz-row-top">
-                    <span className="quiz-visual-title">BEGINNER: ON / OFF</span>
+                    <span className="quiz-visual-title">Beginner: On / Off</span>
                     <span className="quiz-mini-tag">
-                      {answers.beginnerMode ? "ENABLED" : "OFF"}
+                      {answers.beginnerMode ? "Enabled" : "Off"}
                     </span>
                   </div>
                   <div className="quiz-visual-desc">
@@ -932,7 +932,7 @@ export function OnboardingQuiz({
               </div>
 
               <div className="quiz-quote-box">
-                <span className="mono">PROTOCOL PRINCIPLE // 00</span>
+                <span className="mono">Our promise</span>
                 <p>
                   Consistency beats intensity. Next, we&apos;ll lock in your weekly pace, schedule, and body metrics so your macros match your real life.
                 </p>
@@ -945,9 +945,9 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Zap size={12} />
-                <span>02 // PACE SELECTOR</span>
+                <span>Step 2 · Pick your pace</span>
               </div>
-              <h1 className="quiz-heading">CHOOSE YOUR WEEKLY PACE</h1>
+              <h1 className="quiz-heading">Choose Your Weekly Pace</h1>
               <p className="quiz-subhead">
                 Sets your daily calorie delta and projected 12-week timeline. You can adjust this anytime.
               </p>
@@ -987,10 +987,10 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Zap size={12} />
-                <span>02 // WEEKLY SCHEDULE</span>
+                <span>Step 2 · Weekly schedule</span>
               </div>
               <h1 className="quiz-heading">
-                HOW OFTEN &amp; HOW LONG DO YOU WANT TO TRAIN?
+                How often &amp; how long do you want to train?
               </h1>
               <p className="quiz-subhead">
                 Pick a cadence you can actually keep on your busiest week.
@@ -998,7 +998,7 @@ export function OnboardingQuiz({
 
               <div className="quiz-control-block">
                 <div className="quiz-control-label">
-                  <span>WORKOUT DAYS PER WEEK</span>
+                  <span>Workout Days per Week</span>
                   <span className="mono">{answers.trainingDaysPerWeek} DAYS / WK</span>
                 </div>
                 <div className="quiz-pill-row">
@@ -1020,7 +1020,7 @@ export function OnboardingQuiz({
 
               <div className="quiz-control-block">
                 <div className="quiz-control-label">
-                  <span>SESSION LENGTH</span>
+                  <span>Session Length</span>
                   <span className="mono">{answers.sessionMinutes} MIN</span>
                 </div>
                 <div className="quiz-pill-row">
@@ -1047,9 +1047,9 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Sparkles size={12} />
-                <span>02 // BODY TELEMETRY</span>
+                <span>Step 2 · Your body stats</span>
               </div>
-              <h1 className="quiz-heading">ENTER YOUR BODY METRICS</h1>
+              <h1 className="quiz-heading">Enter Your Body Metrics</h1>
               <p className="quiz-subhead">
                 Type each value directly — used strictly to calculate your daily calories, protein grams, and 12-week trajectory.
               </p>
@@ -1057,14 +1057,14 @@ export function OnboardingQuiz({
               {/* Height */}
               <div className="quiz-control-block">
                 <div className="quiz-control-label">
-                  <span>HEIGHT</span>
+                  <span>Height</span>
                   <div className="quiz-unit-toggle">
                     <button
                       type="button"
                       className={answers.heightUnit === "imperial" ? "active" : ""}
                       onClick={() => switchHeightUnit("imperial")}
                     >
-                      FT / IN
+                      Ft / in
                     </button>
                     <button
                       type="button"
@@ -1079,19 +1079,19 @@ export function OnboardingQuiz({
                 {answers.heightUnit === "imperial" ? (
                   <div className="quiz-metric-pair">
                     <label className="quiz-number-field">
-                      <span>FEET</span>
+                      <span>Feet</span>
                       <input {...metricInputProps("heightFeet")} />
                       {metricHint("heightFeet")}
                     </label>
                     <label className="quiz-number-field">
-                      <span>INCHES</span>
+                      <span>Inches</span>
                       <input {...metricInputProps("heightInches")} />
                       {metricHint("heightInches")}
                     </label>
                   </div>
                 ) : (
                   <label className="quiz-number-field">
-                    <span>CENTIMETERS (CM)</span>
+                    <span>Centimeters (CM)</span>
                     <input {...metricInputProps("heightCm")} />
                       {metricHint("heightCm")}
                   </label>
@@ -1101,14 +1101,14 @@ export function OnboardingQuiz({
               {/* Weight & Goal Weight */}
               <div className="quiz-control-block">
                 <div className="quiz-control-label">
-                  <span>CURRENT &amp; GOAL WEIGHT</span>
+                  <span>Current &amp; goal weight</span>
                   <div className="quiz-unit-toggle">
                     <button
                       type="button"
                       className={answers.weightUnit === "lbs" ? "active" : ""}
                       onClick={() => switchWeightUnit("lbs")}
                     >
-                      LBS
+                      lbs
                     </button>
                     <button
                       type="button"
@@ -1122,12 +1122,12 @@ export function OnboardingQuiz({
 
                 <div className="quiz-metric-pair">
                   <label className="quiz-number-field">
-                    <span>CURRENT ({answers.weightUnit.toUpperCase()})</span>
+                    <span>Current ({answers.weightUnit})</span>
                     <input {...metricInputProps("currentWeight")} />
                       {metricHint("currentWeight")}
                   </label>
                   <label className="quiz-number-field">
-                    <span>GOAL ({answers.weightUnit.toUpperCase()})</span>
+                    <span>Goal ({answers.weightUnit})</span>
                     <input {...metricInputProps("goalWeight")} />
                       {metricHint("goalWeight")}
                   </label>
@@ -1137,14 +1137,14 @@ export function OnboardingQuiz({
               {/* Age */}
               <div className="quiz-control-block">
                 <label className="quiz-number-field">
-                  <span>AGE (YEARS)</span>
+                  <span>Age (Years)</span>
                   <input {...metricInputProps("age")} />
                       {metricHint("age")}
                 </label>
               </div>
               {metricsAttempted && !metricsValidation.valid && (
                 <div className="metric-summary-hint" role="alert">
-                  CHECK YOUR BODY METRICS BEFORE CONTINUING:{" "}
+                  Check Your Body Metrics Before Continuing:{" "}
                   {metricsValidation.messages.join(" ")}
                 </div>
               )}
@@ -1156,9 +1156,9 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Sparkles size={12} />
-                <span>03 // EATING SYSTEM FILTER</span>
+                <span>Step 3 · How you like to eat</span>
               </div>
-              <h1 className="quiz-heading">CHOOSE YOUR DIET STYLE</h1>
+              <h1 className="quiz-heading">Choose Your Diet Style</h1>
               <p className="quiz-subhead">
                 Instantly filters our 1,920+ meal slot library to match how you eat.
               </p>
@@ -1196,16 +1196,16 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <ShieldCheck size={12} />
-                <span>03 // HARD EXCLUSIONS</span>
+                <span>Step 3 · Foods to skip</span>
               </div>
-              <h1 className="quiz-heading">ANY ALLERGIES OR DISLIKES?</h1>
+              <h1 className="quiz-heading">Any Allergies or Dislikes?</h1>
               <p className="quiz-subhead">
                 Select anything you never want in your meals, snacks, desserts, or automatic grocery orders.
               </p>
 
               <div className="quiz-control-block">
                 <div className="quiz-control-label">
-                  <span>ALLERGIES (STRICT FILTER)</span>
+                  <span>Allergies (Strict Filter)</span>
                   <span className="mono">{answers.allergies.length} SELECTED</span>
                 </div>
                 <div className="quiz-chip-grid">
@@ -1229,7 +1229,7 @@ export function OnboardingQuiz({
 
               <div className="quiz-control-block">
                 <div className="quiz-control-label">
-                  <span>COMMON DISLIKES</span>
+                  <span>Common Dislikes</span>
                   <span className="mono">{answers.dislikes.length} EXCLUDED</span>
                 </div>
                 <div className="quiz-chip-grid">
@@ -1269,7 +1269,7 @@ export function OnboardingQuiz({
                     className="btn btn-secondary btn-sm"
                     onClick={addCustomDislike}
                   >
-                    ADD
+                    Add
                   </button>
                 </div>
               </div>
@@ -1281,10 +1281,10 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Zap size={12} />
-                <span>03 // WEEKLY VOLUME CALIBRATOR</span>
+                <span>Step 3 · Weekly meals</span>
               </div>
               <h1 className="quiz-heading">
-                CALIBRATE YOUR WEEKLY MEALS &amp; AUTOPILOT DELIVERY
+                Pick your weekly meals &amp; automatic delivery
               </h1>
               <p className="quiz-subhead">
                 Link your card once — Diet Pilot 0 orders your macro-matched groceries automatically every week via Instacart or DoorDash.
@@ -1293,11 +1293,11 @@ export function OnboardingQuiz({
               {/* Weekly Volume Calibrator Slider with 15-meal Pro-to-Bulk cutoff */}
               <div className="quiz-control-block quiz-calibrator-card">
                 <div className="quiz-control-label">
-                  <span>WEEKLY VOLUME CALIBRATOR</span>
+                  <span>Weekly meals</span>
                   <span className="badge badge-solid">
-                    {answers.mealsPerWeek} MEALS / WK ·{" "}
+                    {answers.mealsPerWeek} meals / wk ·{" "}
                     {answers.mealsPerWeek > PRO_MEAL_LIMIT
-                      ? "BULK DEAL ($24.99/MO)"
+                      ? "Bulk Deal ($24.99/mo)"
                       : "PRO ($14.99/MO)"}
                   </span>
                 </div>
@@ -1318,15 +1318,15 @@ export function OnboardingQuiz({
                       answers.mealsPerWeek <= PRO_MEAL_LIMIT ? "active" : ""
                     }
                   >
-                    5–15 MEALS · PRO ($14.99/MO)
+                    5–15 meals · Pro ($14.99/mo)
                   </span>
-                  <span className="quiz-cutoff-marker">15 CUTOFF</span>
+                  <span className="quiz-cutoff-marker">15 Cutoff</span>
                   <span
                     className={
                       answers.mealsPerWeek > PRO_MEAL_LIMIT ? "active" : ""
                     }
                   >
-                    16–21 MEALS · BULK DEAL ($24.99/MO)
+                    16–21 meals · Bulk Deal ($24.99/mo)
                   </span>
                 </div>
               </div>
@@ -1334,7 +1334,7 @@ export function OnboardingQuiz({
               {/* Weekly Budget Cap */}
               <div className="quiz-control-block">
                 <div className="quiz-control-label">
-                  <span>WEEKLY GROCERY BUDGET CAP</span>
+                  <span>Weekly Grocery Budget Cap</span>
                   <span className="mono">${answers.weeklyBudgetUsd} / WEEK</span>
                 </div>
                 <input
@@ -1354,8 +1354,8 @@ export function OnboardingQuiz({
               {/* Automatic Weekly Delivery Platform (Instacart / DoorDash) */}
               <div className="quiz-control-block">
                 <div className="quiz-control-label">
-                  <span>AUTOMATIC WEEKLY DELIVERY PLATFORM</span>
-                  <span className="mono">CARD LINKED · AUTOPILOT</span>
+                  <span>Automatic Weekly Delivery Platform</span>
+                  <span className="mono">Card Linked · Autopilot</span>
                 </div>
                 <div className="quiz-pill-row">
                   {(["instacart", "doordash"] as DeliveryProvider[]).map(
@@ -1369,7 +1369,7 @@ export function OnboardingQuiz({
                         }`}
                         onClick={() => update("preferredProvider", prov)}
                       >
-                        {prov === "instacart" ? "INSTACART" : "DOORDASH"}
+                        {prov === "instacart" ? "Instacart" : "DoorDash"}
                       </button>
                     )
                   )}
@@ -1387,10 +1387,10 @@ export function OnboardingQuiz({
                   <div>
                     <div className="quiz-row-top">
                       <span className="quiz-visual-title">
-                        SMART BUDGET-MODE BASKET
+                        Smart Budget-mode Basket
                       </span>
                       <span className="quiz-mini-tag">
-                        {answers.budgetMode ? "ON" : "OFF"}
+                        {answers.budgetMode ? "On" : "Off"}
                       </span>
                     </div>
                     <div className="quiz-visual-desc">
@@ -1415,10 +1415,10 @@ export function OnboardingQuiz({
                   <div>
                     <div className="quiz-row-top">
                       <span className="quiz-visual-title">
-                        WEEKLY HEALTHY DESSERT
+                        Weekly Healthy Dessert
                       </span>
                       <span className="quiz-mini-tag">
-                        {answers.includeWeeklyDessert ? "ON" : "OFF"}
+                        {answers.includeWeeklyDessert ? "On" : "Off"}
                       </span>
                     </div>
                     <div className="quiz-visual-desc">
@@ -1444,9 +1444,9 @@ export function OnboardingQuiz({
                 >
                   <div>
                     <div className="quiz-row-top">
-                      <span className="quiz-visual-title">ON-THE-GO SNACKS</span>
+                      <span className="quiz-visual-title">On-the-go Snacks</span>
                       <span className="quiz-mini-tag">
-                        {answers.includeOnTheGoSnacks ? "ON" : "OFF"}
+                        {answers.includeOnTheGoSnacks ? "On" : "Off"}
                       </span>
                     </div>
                     <div className="quiz-visual-desc">
@@ -1468,9 +1468,9 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Sparkles size={12} />
-                <span>03 // KITCHEN BANDWIDTH</span>
+                <span>Step 3 · Time to cook</span>
               </div>
-              <h1 className="quiz-heading">HOW MUCH TIME DO YOU WANT TO COOK?</h1>
+              <h1 className="quiz-heading">How Much Time Do You Want to Cook?</h1>
               <p className="quiz-subhead">
                 We only schedule meals that fit your prep window.
               </p>
@@ -1508,10 +1508,10 @@ export function OnboardingQuiz({
             <div className="quiz-screen">
               <div className="quiz-kicker">
                 <Sparkles size={12} />
-                <span>04 // YOUR WELLNESS &amp; MACRO PROFILE</span>
+                <span>Step 4 · Your wellness &amp; macro profile</span>
               </div>
               <h1 className="quiz-heading">
-                YOUR PROJECTED 12-WEEK DIET PILOT 0 TRAJECTORY
+                Your Projected 12-Week Diet Pilot 0 Trajectory
               </h1>
               <p className="quiz-subhead">
                 Calculated from your metrics, {answers.pace} pace ({wellness.paceRateLabel}), and {answers.dietStyle.replace("_", " ")} Eating System.
@@ -1520,12 +1520,12 @@ export function OnboardingQuiz({
               {/* 12-Week Monochrome SVG Line Chart */}
               <div className="quiz-chart-card">
                 <div className="quiz-chart-header">
-                  <span>12-WEEK WEIGHT PROJECTION</span>
+                  <span>12-Week Weight Projection</span>
                   <span className="badge badge-solid">
-                    NOW → WK 12:{" "}
+                    Now → Wk 12:{" "}
                     {answers.weightUnit === "kg"
                       ? `${lbsToKg(wellness.projected12WeekWeightLbs)} KG`
-                      : `${wellness.projected12WeekWeightLbs} LBS`}
+                      : `${wellness.projected12WeekWeightLbs} lbs`}
                   </span>
                 </div>
                 <TrajectoryChart
@@ -1534,14 +1534,14 @@ export function OnboardingQuiz({
                 />
                 <div className="quiz-chart-footer mono">
                   <span>
-                    BMI: {wellness.bmi} ({wellness.bmiCategory.toUpperCase()})
+                    BMI: {wellness.bmi} ({wellness.bmiCategory})
                   </span>
                   <span>
-                    PROTOCOL READINESS: {wellness.readinessScore}/100
+                    Protocol Readiness: {wellness.readinessScore}/100
                   </span>
                   <span>
                     {wellness.estimatedWeeksToGoal
-                      ? `EST. GOAL: ~${wellness.estimatedWeeksToGoal} WKS`
+                      ? `Est. Goal: ~${wellness.estimatedWeeksToGoal} Wks`
                       : "MAINTENANCE / RECOMP"}
                   </span>
                 </div>
@@ -1553,53 +1553,53 @@ export function OnboardingQuiz({
                   <div className="quiz-macro-val">
                     {wellness.macros.dailyCalories}
                   </div>
-                  <div className="quiz-macro-lbl">DAILY KCAL</div>
+                  <div className="quiz-macro-lbl">Daily Kcal</div>
                 </div>
                 <div className="quiz-macro-tile">
                   <div className="quiz-macro-val">
                     {wellness.macros.dailyProteinG}g
                   </div>
-                  <div className="quiz-macro-lbl">PROTEIN</div>
+                  <div className="quiz-macro-lbl">Protein</div>
                 </div>
                 <div className="quiz-macro-tile">
                   <div className="quiz-macro-val">
                     {wellness.macros.dailyCarbsG}g
                   </div>
-                  <div className="quiz-macro-lbl">CARBS</div>
+                  <div className="quiz-macro-lbl">Carbs</div>
                 </div>
                 <div className="quiz-macro-tile">
                   <div className="quiz-macro-val">
                     {wellness.macros.dailyFatG}g
                   </div>
-                  <div className="quiz-macro-lbl">FATS</div>
+                  <div className="quiz-macro-lbl">Fats</div>
                 </div>
               </div>
 
               {/* Protocol Summary */}
               <div className="quiz-summary-list">
                 <div className="quiz-summary-row">
-                  <span>WORKOUT TRACK</span>
+                  <span>Workout Track</span>
                   <strong>{wellness.workoutSummary}</strong>
                 </div>
                 <div className="quiz-summary-row">
-                  <span>AUTOMATIC WEEKLY DELIVERY</span>
+                  <span>Automatic Weekly Delivery</span>
                   <strong>
-                    {answers.preferredProvider.toUpperCase()} · {answers.mealsPerWeek} MEALS/WK · ${answers.weeklyBudgetUsd} CAP
+                    {answers.preferredProvider} · {answers.mealsPerWeek} meals/wk · ${answers.weeklyBudgetUsd} Cap
                   </strong>
                 </div>
                 <div className="quiz-summary-row">
-                  <span>OPTIONAL ADD-ONS</span>
+                  <span>Optional Add-ons</span>
                   <strong>
-                    DESSERT: {answers.includeWeeklyDessert ? "ON" : "OFF"} · SNACKS:{" "}
-                    {answers.includeOnTheGoSnacks ? "ON" : "OFF"}
+                    Dessert: {answers.includeWeeklyDessert ? "On" : "Off"} · SNACKS:{" "}
+                    {answers.includeOnTheGoSnacks ? "On" : "Off"}
                   </strong>
                 </div>
                 <div className="quiz-summary-row">
-                  <span>RECOMMENDED TIER</span>
+                  <span>Recommended Tier</span>
                   <strong>
                     {wellness.requiresBulkDeal
-                      ? "BULK DEAL ($24.99/MO · 16+ MEALS)"
-                      : "PRO ($14.99/MO · UP TO 15 MEALS)"}
+                      ? "Bulk Deal ($24.99/mo · 16+ meals)"
+                      : "Pro ($14.99/mo · up to 15 meals)"}
                   </strong>
                 </div>
               </div>
@@ -1611,10 +1611,10 @@ export function OnboardingQuiz({
             <div className="quiz-screen quiz-loader-screen">
               <div className="quiz-kicker">
                 <Zap size={12} />
-                <span>04 // INITIALIZING DIET PILOT 0</span>
+                <span>Step 4 · Building your plan</span>
               </div>
               <h1 className="quiz-heading" style={{ textAlign: "center" }}>
-                CALIBRATING YOUR DIET PILOT 0 PROTOCOL...
+                Calibrating Your Diet Pilot 0 Protocol...
               </h1>
 
               <div className="quiz-loader-ring-wrap">
@@ -1676,7 +1676,7 @@ export function OnboardingQuiz({
                   }
                 }}
               >
-                OPEN MY PLAN NOW
+                Open My Plan Now
                 <ArrowRight size={13} />
               </button>
             </div>

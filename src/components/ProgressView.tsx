@@ -135,7 +135,7 @@ function WeightTrendChart({
         fontWeight="700"
         fill="#000000"
       >
-        GOAL {formatAxis(goalWeightLbs)}
+        Goal {formatAxis(goalWeightLbs)}
       </text>
 
       {/* Weight line */}
@@ -311,7 +311,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
     <div className="progress-shell">
       <div className="progress-header">
         <div>
-          <div className="eyebrow">PRIVATE TELEMETRY // ON-DEVICE ONLY</div>
+          <div className="eyebrow">Private · stays on this device</div>
           <h2 className="workout-hub-title">PROGRESS &amp; STREAK TRACKER</h2>
           <p className="muted">
             Log daily consistency, track weight trend against your goal, and keep private
@@ -320,7 +320,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
         </div>
         <span className="private-device-badge">
           <Lock size={13} />
-          PRIVATE — ONLY ON THIS DEVICE
+          Private — Only on This Device
         </span>
       </div>
 
@@ -336,11 +336,11 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
               <span className="streak-stat-num">
                 <Flame size={15} /> {streaks.currentStreak}
               </span>
-              <span className="streak-stat-label">CURRENT STREAK</span>
+              <span className="streak-stat-label">Current Streak</span>
             </div>
             <div className="streak-stat-box">
               <span className="streak-stat-num">{streaks.bestStreak}</span>
-              <span className="streak-stat-label">BEST STREAK</span>
+              <span className="streak-stat-label">Best Streak</span>
             </div>
           </div>
         </div>
@@ -357,7 +357,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
               {todayEntry.mealsHit && <Check size={16} />}
             </span>
             <div>
-              <div className="checkin-big-title">MEALS HIT</div>
+              <div className="checkin-big-title">Meals Hit</div>
               <div className="checkin-big-sub">
                 {todayEntry.mealsHit
                   ? "Macros & meal plan completed today"
@@ -377,7 +377,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
               {todayEntry.workoutDone && <Check size={16} />}
             </span>
             <div>
-              <div className="checkin-big-title">WORKOUT DONE</div>
+              <div className="checkin-big-title">Workout Done</div>
               <div className="checkin-big-sub">
                 {todayEntry.workoutDone
                   ? "Training session logged today"
@@ -389,7 +389,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
 
         {/* 14-Day Monochrome Grid */}
         <div className="streak-grid-wrap">
-          <div className="eyebrow">14-DAY CHECK-IN GRID</div>
+          <div className="eyebrow">14-Day Check-in Grid</div>
           <div className="streak-14-grid">
             {last14.map((key) => {
               const c = state.checkIns[key];
@@ -413,9 +413,9 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
             })}
           </div>
           <div className="streak-legend mono">
-            <span>■ SOLID = MEALS + WORKOUT</span>
-            <span>◧ OUTLINED = 1 OF 2</span>
-            <span>□ EMPTY = NOT LOGGED</span>
+            <span>■ Solid = Meals + Workout</span>
+            <span>◧ Outlined = 1 of 2</span>
+            <span>□ Empty = Not Logged</span>
           </div>
         </div>
       </section>
@@ -424,7 +424,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
       <section className="progress-panel">
         <div className="progress-panel-head">
           <div>
-            <div className="eyebrow">BODY WEIGHT TELEMETRY</div>
+            <div className="eyebrow">Body weight trend</div>
             <h3>WEIGHT LOG &amp; TREND CHART</h3>
           </div>
           <div className="unit-toggle-group">
@@ -433,7 +433,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
               className={`equip-chip ${state.weightUnit === "lbs" ? "active" : ""}`}
               onClick={() => setState((prev) => ({ ...prev, weightUnit: "lbs" }))}
             >
-              LBS
+              lbs
             </button>
             <button
               type="button"
@@ -448,19 +448,19 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
         {/* Summary Callouts */}
         <div className="weight-summary-grid">
           <div className="weight-stat-card">
-            <span className="weight-stat-label">STARTING</span>
+            <span className="weight-stat-label">Starting</span>
             <span className="weight-stat-val">
               {formatWeightDisplay(summary.startLbs, state.weightUnit)}
             </span>
           </div>
           <div className="weight-stat-card">
-            <span className="weight-stat-label">CURRENT</span>
+            <span className="weight-stat-label">Current</span>
             <span className="weight-stat-val">
               {formatWeightDisplay(summary.currentLbs, state.weightUnit)}
             </span>
           </div>
           <div className="weight-stat-card">
-            <span className="weight-stat-label">CHANGE</span>
+            <span className="weight-stat-label">Change</span>
             <span className="weight-stat-val">
               {summary.deltaLbs <= 0 ? (
                 <TrendingDown size={15} />
@@ -471,7 +471,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
             </span>
           </div>
           <div className="weight-stat-card">
-            <span className="weight-stat-label">GOAL TARGET</span>
+            <span className="weight-stat-label">Goal Target</span>
             <span className="weight-stat-val">
               {formatWeightDisplay(goalWeightLbs, state.weightUnit)}
             </span>
@@ -506,7 +506,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
           />
           <button type="submit" className="btn-primary-mono">
             <Plus size={14} />
-            LOG WEIGHT
+            Log Weight
           </button>
         </form>
         {weightError && <div className="tpl-error-hint">{weightError}</div>}
@@ -555,11 +555,11 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
       <section className="progress-panel">
         <div className="progress-panel-head">
           <div>
-            <div className="eyebrow">PRIVATE PHOTO VAULT // STORED LOCALLY</div>
-            <h3>PROGRESS PHOTOS</h3>
+            <div className="eyebrow">Private photo vault · stored on this device</div>
+            <h3>Progress Photos</h3>
           </div>
           <span className="mono-tag">
-            <Lock size={11} /> PRIVATE — ONLY ON THIS DEVICE
+            <Lock size={11} /> Private — Only on This Device
           </span>
         </div>
 
@@ -575,7 +575,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
             />
             <label htmlFor="private-progress-photo-input" className="btn-outline-mono">
               <Camera size={14} />
-              {photoFileName ? `SELECTED: ${photoFileName}` : "CHOOSE PHOTO"}
+              {photoFileName ? `Selected: ${photoFileName}` : "Choose Photo"}
             </label>
             <input
               type="text"
@@ -598,7 +598,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
               onChange={(e) => setPhotoCaption(e.target.value)}
             />
             <button type="submit" className="btn-primary-mono">
-              SAVE PRIVATE PHOTO
+              Save Private Photo
             </button>
           </div>
 
@@ -624,7 +624,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
                 <div className="private-photo-img-wrap">
                   <img src={photo.photoDataUrl} alt={photo.caption} />
                   <span className="private-photo-pill">
-                    <Lock size={10} /> PRIVATE
+                    <Lock size={10} /> Private
                   </span>
                 </div>
                 <div className="private-photo-meta mono">
@@ -641,7 +641,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
                     onClick={() => handleShareMilestone(photo)}
                   >
                     <Share2 size={12} />
-                    SHARE TO COMMUNITY
+                    Share to Community
                   </button>
                   <button
                     type="button"

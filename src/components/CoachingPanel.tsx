@@ -16,10 +16,10 @@ export function CoachingPanel({
       <div className="panel-header">
         <div className="panel-title">
           <PhoneCall size={16} />
-          <span>SUBSCRIPTION TIERS & 1-ON-1 COACHING</span>
+          <span>Subscription Tiers & 1-On-1 Coaching</span>
         </div>
         <span className="badge badge-solid">
-          ACTIVE: {TIERS[tierAccess.activeTier].name.toUpperCase()} ({TIERS[tierAccess.activeTier].priceLabel})
+          Active: {TIERS[tierAccess.activeTier].name} ({TIERS[tierAccess.activeTier].priceLabel})
         </span>
       </div>
 
@@ -27,7 +27,7 @@ export function CoachingPanel({
         <div className="banner">
           <div>
             <div className="mono" style={{ fontSize: "0.78rem", fontWeight: 600 }}>
-              PREMIUM 1-ON-1 COACHING ACTIVE
+              Premium 1-On-1 Coaching Active
             </div>
             <div style={{ fontSize: "0.88rem", color: "#1F1F1F", marginTop: 4 }}>
               Cadence: <strong>{tierAccess.coachingCadence}</strong>. Includes
@@ -37,7 +37,7 @@ export function CoachingPanel({
           </div>
           <span className="badge badge-solid">
             <Calendar size={12} />
-            MONTH 1: 4 WEEKLY CALLS
+            Month 1: 4 Weekly Calls
           </span>
         </div>
       ) : (
@@ -46,7 +46,7 @@ export function CoachingPanel({
             <Lock size={18} style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
               <div className="mono" style={{ fontSize: "0.78rem", fontWeight: 600 }}>
-                1-ON-1 HUMAN COACHING LOCKED ON {TIERS[tierAccess.activeTier].name.toUpperCase()}
+                1-On-1 Human Coaching Locked on {TIERS[tierAccess.activeTier].name}
               </div>
               <div style={{ fontSize: "0.86rem", color: "#1F1F1F", marginTop: 4 }}>
                 Premium ($79–$99/mo) pairs your weekly macro grocery cart with
@@ -60,7 +60,7 @@ export function CoachingPanel({
             className="btn btn-primary btn-sm"
             onClick={() => onSelectTier("premium")}
           >
-            UPGRADE TO PREMIUM
+            Upgrade to Premium
           </button>
         </div>
       )}
@@ -93,7 +93,7 @@ export function CoachingPanel({
                 className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
                 onClick={() => onSelectTier(id)}
               >
-                {active ? "ACTIVE TIER" : `SWITCH TO ${t.name.toUpperCase()}`}
+                {active ? "Active Tier" : `Switch to ${t.name}`}
               </button>
             </div>
           );

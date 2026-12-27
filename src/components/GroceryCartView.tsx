@@ -35,6 +35,17 @@ import type {
   UserProfile,
 } from "../lib/types";
 
+
+const DAY_NAMES: Record<string, string> = {
+  SUN: "Sun",
+  MON: "Mon",
+  TUE: "Tue",
+  WED: "Wed",
+  THU: "Thu",
+  FRI: "Fri",
+  SAT: "Sat",
+};
+
 interface GroceryCartViewProps {
   groceryList: GroceryListResult;
   profile: UserProfile;
@@ -92,10 +103,10 @@ export function GroceryCartView({
       <div className="panel-header">
         <div className="panel-title">
           <ShoppingCart size={16} />
-          <span>AUTOMATIC WEEKLY GROCERY DELIVERY (INSTACART &amp; DOORDASH)</span>
+          <span>Automatic weekly grocery delivery (Instacart &amp; DoorDash)</span>
         </div>
         <span className="badge">
-          {adjusted.activeItemCount} ITEMS · {groceryList.totalServings} SERVINGS
+          {adjusted.activeItemCount} {adjusted.activeItemCount === 1 ? 'item' : 'items'} · {groceryList.totalServings} servings
         </span>
       </div>
 
@@ -106,8 +117,8 @@ export function GroceryCartView({
             <div>
               <div className="mono" style={{ fontSize: "0.78rem", fontWeight: 700 }}>
                 {tierAccess.requiresBulkUpgrade
-                  ? "15-MEAL PRO CUTOFF REACHED → BULK DEAL REQUIRED"
-                  : "GROCERY CART ORDERING LOCKED ON FREE TIER"}
+                  ? "15-Meal Pro Cutoff Reached → Bulk Deal Required"
+                  : "Grocery Cart Ordering Locked on Free Tier"}
               </div>
               <div style={{ fontSize: "0.86rem", color: "#1F1F1F", marginTop: 4 }}>
                 {tierAccess.upsellReason}
@@ -119,7 +130,7 @@ export function GroceryCartView({
             className="btn btn-primary btn-sm"
             onClick={() => onSelectTier(tierAccess.recommendedTier)}
           >
-            UNLOCK {tierAccess.recommendedTier.toUpperCase()}
+            Unlock {tierAccess.recommendedTier}
           </button>
         </div>
       )}
@@ -127,25 +138,25 @@ export function GroceryCartView({
       <div className="macro-strip">
         <div className="macro-card">
           <div className="macro-val">${adjusted.adjustedTotalUsd.toFixed(2)}</div>
-          <div className="macro-sub">EST. WEEKLY CART</div>
+          <div className="macro-sub">Est. Weekly Cart</div>
         </div>
         <div className="macro-card">
           <div className="macro-val">${adjusted.adjustedCostPerMealUsd.toFixed(2)}</div>
-          <div className="macro-sub">COST PER SERVING</div>
+          <div className="macro-sub">Cost per Serving</div>
         </div>
         <div className="macro-card">
           <div className="macro-val">
             {adjusted.withinBudget
-              ? "ON CAP"
+              ? "On Cap"
               : `+$${adjusted.overBudgetByUsd.toFixed(2)}`}
           </div>
-          <div className="macro-sub">BUDGET CAP (${groceryList.weeklyBudgetUsd})</div>
+          <div className="macro-sub">Budget Cap (${groceryList.weeklyBudgetUsd})</div>
         </div>
         <div className="macro-card">
           <div className="macro-val">
             {groceryList.skippedPantryCount + adjusted.skippedThisWeekCount}
           </div>
-          <div className="macro-sub">ITEMS SKIPPED</div>
+          <div className="macro-sub">Items Skipped</div>
         </div>
       </div>
 
@@ -153,12 +164,12 @@ export function GroceryCartView({
         <div className="delivery-schedule-head">
           <div>
             <div className="eyebrow">
-              <Calendar size={12} /> AUTOMATIC DELIVERY SCHEDULE
+              <Calendar size={12} /> Automatic Delivery Schedule
             </div>
             <div className="delivery-schedule-summary">
               {schedule.pausedThisWeek
-                ? `DELIVERY PAUSED FOR THIS WEEK — RESUMES ${nextDateLabel.toUpperCase()} (${schedule.window})`
-                : `NEXT AUTOMATIC ORDER: ${nextDateLabel.toUpperCase()} · ${schedule.window}`}
+                ? `Delivery Paused for This Week — Resumes ${nextDateLabel} (${schedule.window})`
+                : `Next Automatic Order: ${nextDateLabel} · ${schedule.window}`}
             </div>
           </div>
 
@@ -170,12 +181,12 @@ export function GroceryCartView({
             {schedule.pausedThisWeek ? (
               <>
                 <PlayCircle size={14} />
-                RESUME DELIVERY
+                Resume Delivery
               </>
             ) : (
               <>
                 <PauseCircle size={14} />
-                PAUSE THIS WEEK
+                Pause This Week
               </>
             )}
           </button>
@@ -183,9 +194,9 @@ export function GroceryCartView({
 
         {schedule.pausedThisWeek && (
           <div className="delivery-paused-strip" role="status">
-            <span className="plan-locked-pill">PAUSED</span>
+            <span className="plan-locked-pill">Paused</span>
             <span>
-              DELIVERY PAUSED FOR THIS WEEK — NO CARD CHARGE UNTIL {nextDateLabel.toUpperCase()} (
+              Delivery Paused for This Week — No Card Charge Until {nextDateLabel} (
               {schedule.window}).
             </span>
           </div>
@@ -193,7 +204,7 @@ export function GroceryCartView({
 
         <div className="schedule-controls-grid">
           <div className="schedule-control-block">
-            <div className="schedule-control-label">DELIVERY DAY</div>
+            <div className="schedule-control-label">Delivery Day</div>
             <div className="schedule-day-row">
               {DELIVERY_DAYS.map((day) => (
                 <button
@@ -202,7 +213,7 @@ export function GroceryCartView({
                   className={`equip-chip ${schedule.day === day ? "active" : ""}`}
                   onClick={() => setSchedule((prev) => setDeliveryDay(prev, day))}
                 >
-                  {day}
+                  {DAY_NAMES[day] ?? day}
                 </button>
               ))}
             </div>
@@ -210,7 +221,7 @@ export function GroceryCartView({
 
           <div className="schedule-control-block">
             <div className="schedule-control-label">
-              <Clock size={11} /> TIME WINDOW
+              <Clock size={11} /> Time Window
             </div>
             <div className="schedule-window-row">
               {DELIVERY_WINDOWS.map((win) => (
@@ -252,23 +263,23 @@ export function GroceryCartView({
               className={`chip ${profile.preferredProvider === "instacart" ? "selected" : ""}`}
               onClick={() => onChangeProvider("instacart")}
             >
-              INSTACART
+              Instacart
             </button>
             <button
               type="button"
               className={`chip ${profile.preferredProvider === "doordash" ? "selected" : ""}`}
               onClick={() => onChangeProvider("doordash")}
             >
-              DOORDASH
+              DoorDash
             </button>
           </div>
           <span className="badge badge-solid">
-            {schedule.pausedThisWeek ? "PAUSED THIS WEEK" : "AUTOMATIC WEEKLY DELIVERY"}
+            {schedule.pausedThisWeek ? "Paused This Week" : "Automatic Weekly Delivery"}
           </span>
         </div>
 
         <div style={{ fontSize: "0.88rem", color: "#2E2E2E", marginBottom: 14, lineHeight: 1.5 }}>
-          Your macro-matched weekly basket is delivered automatically every {schedule.day} (
+          Your macro-matched weekly basket is delivered automatically every {DAY_NAMES[schedule.day] ?? schedule.day} (
           {schedule.window}) by{" "}
           <strong>
             {profile.preferredProvider === "instacart" ? "Instacart" : "DoorDash"}
@@ -278,21 +289,21 @@ export function GroceryCartView({
 
         <div className="delivery-summary-grid">
           <div className="delivery-summary-cell">
-            <span className="delivery-summary-label">DELIVERY PARTNER</span>
+            <span className="delivery-summary-label">Delivery Partner</span>
             <span className="delivery-summary-val">
               {profile.preferredProvider === "instacart" ? "Instacart" : "DoorDash"}
             </span>
           </div>
           <div className="delivery-summary-cell">
-            <span className="delivery-summary-label">SCHEDULE</span>
+            <span className="delivery-summary-label">Schedule</span>
             <span className="delivery-summary-val">
               {schedule.pausedThisWeek
                 ? `Paused · Next ${nextDateLabel}`
-                : `Every ${schedule.day} · ${schedule.window}`}
+                : `Every ${DAY_NAMES[schedule.day] ?? schedule.day} · ${schedule.window}`}
             </span>
           </div>
           <div className="delivery-summary-cell">
-            <span className="delivery-summary-label">WEEKLY BASKET</span>
+            <span className="delivery-summary-label">Weekly Basket</span>
             <span className="delivery-summary-val">
               {profile.mealsPerWeek} meals
               {profile.includeWeeklyDessert ? " + healthy dessert" : ""}
@@ -300,7 +311,7 @@ export function GroceryCartView({
             </span>
           </div>
           <div className="delivery-summary-cell">
-            <span className="delivery-summary-label">HOUSEHOLD</span>
+            <span className="delivery-summary-label">Household</span>
             <span className="delivery-summary-val">
               {profile.householdSize} {profile.householdSize === 1 ? "person" : "people"}
             </span>
@@ -314,7 +325,7 @@ export function GroceryCartView({
             rel="noreferrer"
             className="btn btn-secondary btn-sm"
           >
-            BROWSE {profile.preferredProvider === "instacart" ? "INSTACART" : "DOORDASH"}
+            Browse {profile.preferredProvider === "instacart" ? "Instacart" : "DoorDash"}
             <ExternalLink size={13} />
           </a>
           {adjusted.skippedThisWeekCount > 0 && (
@@ -324,7 +335,7 @@ export function GroceryCartView({
               onClick={() => setSchedule((prev) => restoreAllSkippedItems(prev))}
             >
               <RotateCcw size={13} />
-              RESTORE {adjusted.skippedThisWeekCount} SKIPPED ITEM
+              Restore {adjusted.skippedThisWeekCount} Skipped Item
               {adjusted.skippedThisWeekCount === 1 ? "" : "S"}
             </button>
           )}
@@ -338,7 +349,7 @@ export function GroceryCartView({
           <div key={aisle} className="aisle-group">
             <div className="aisle-head">
               <span>{aisle}</span>
-              <span>{items.length} ITEMS</span>
+              <span>{items.length} {items.length === 1 ? "item" : "items"}</span>
             </div>
             {items.map((item) => {
               const skippedThisWeek =
@@ -354,12 +365,12 @@ export function GroceryCartView({
                     <span>{item.name}</span>
                     {item.skippedAsPantryStaple && (
                       <span className="badge" style={{ marginLeft: 8 }}>
-                        OWNED PANTRY
+                        Owned Pantry
                       </span>
                     )}
                     {skippedThisWeek && (
                       <span className="badge" style={{ marginLeft: 8 }}>
-                        SKIPPED THIS WEEK
+                        Skipped This Week
                       </span>
                     )}
                   </div>
@@ -382,7 +393,7 @@ export function GroceryCartView({
                           )
                         }
                       >
-                        {skippedThisWeek ? "RESTORE" : "SKIP THIS WEEK"}
+                        {skippedThisWeek ? "Restore" : "Skip This Week"}
                       </button>
                     )}
                   </div>

@@ -316,8 +316,8 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
     <div className="workout-hub">
       <div className="workout-hub-header">
         <div>
-          <div className="eyebrow">STRENGTH TRACKER &amp; EXERCISE LIBRARY</div>
-          <h2 className="workout-hub-title">WORKOUT COMMAND</h2>
+          <div className="eyebrow">Strength tracker &amp; exercise library</div>
+          <h2 className="workout-hub-title">Workout hub</h2>
           <p className="muted">
             Log live sets, build custom templates, and browse {EXERCISE_LIBRARY.length} exercises across{" "}
             {MUSCLE_GROUPS.length} muscle groups.
@@ -331,7 +331,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
             onClick={onToggleBeginnerMode}
           >
             <Sparkles size={13} />
-            BEGINNER CUES: {beginnerMode ? "ON" : "OFF"}
+            Beginner Cues: {beginnerMode ? "On" : "Off"}
           </button>
 
           <div className="workout-subtabs" role="tablist" aria-label="Workout sections">
@@ -343,7 +343,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
               onClick={() => setSubTab("workout")}
             >
               <Play size={14} />
-              WORKOUT
+              Workout
               {activeSession && <span className="live-dot" aria-label="Workout in progress" />}
             </button>
             <button
@@ -354,7 +354,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
               onClick={() => setSubTab("library")}
             >
               <Dumbbell size={14} />
-              MUSCLE LIBRARY ({EXERCISE_LIBRARY.length})
+              Muscle Library ({EXERCISE_LIBRARY.length})
             </button>
             <button
               type="button"
@@ -364,7 +364,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
               onClick={() => setSubTab("history")}
             >
               <History size={14} />
-              HISTORY ({tracker.history.length})
+              History ({tracker.history.length})
             </button>
           </div>
         </div>
@@ -385,7 +385,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
             className="btn-primary-mono compact"
             onClick={() => setSubTab("workout")}
           >
-            RESUME WORKOUT
+            Resume Workout
           </button>
         </div>
       )}
@@ -405,7 +405,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                 <div className="live-workout-title-block">
                   <div className="live-pill">
                     <span className="live-dot" />
-                    ACTIVE SESSION
+                    Active Session
                   </div>
                   <input
                     type="text"
@@ -431,10 +431,10 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                       <Clock size={13} /> {formatDuration(elapsedSeconds)}
                     </span>
                     <span>
-                      SETS: {activeStats?.completedSets ?? 0}/{activeStats?.totalSets ?? 0}
+                      Sets: {activeStats?.completedSets ?? 0}/{activeStats?.totalSets ?? 0}
                     </span>
                     <span>
-                      VOLUME: {(activeStats?.totalVolumeLbs ?? 0).toLocaleString()} LBS
+                      Volume: {(activeStats?.totalVolumeLbs ?? 0).toLocaleString()} lbs
                     </span>
                   </div>
                 </div>
@@ -446,14 +446,14 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                     onClick={handleFinishWorkout}
                   >
                     <Check size={15} />
-                    FINISH WORKOUT
+                    Finish Workout
                   </button>
                   <button
                     type="button"
                     className="btn-outline-mono"
                     onClick={handleCancelWorkout}
                   >
-                    CANCEL
+                    Cancel
                   </button>
                 </div>
               </div>
@@ -461,7 +461,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
               <div className="rest-timer-bar">
                 <div className="rest-timer-left">
                   <Timer size={15} />
-                  <span className="rest-timer-label">REST TIMER</span>
+                  <span className="rest-timer-label">Rest Timer</span>
                   {restSecondsLeft > 0 ? (
                     <span className="rest-timer-countdown">
                       {formatDuration(restSecondsLeft)}
@@ -487,7 +487,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                       className="rest-preset-btn"
                       onClick={() => setRestSecondsLeft(0)}
                     >
-                      STOP
+                      Stop
                     </button>
                   )}
                 </div>
@@ -496,7 +496,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
               {activeSession.exercises.length === 0 ? (
                 <div className="workout-empty-state">
                   <Dumbbell size={28} />
-                  <h3>NO EXERCISES YET</h3>
+                  <h3>No Exercises Yet</h3>
                   <p className="muted">
                     Tap below to pick from {EXERCISE_LIBRARY.length} exercises across{" "}
                     {MUSCLE_GROUPS.length} muscle groups.
@@ -507,7 +507,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                     onClick={() => setShowExercisePicker(true)}
                   >
                     <Plus size={15} />
-                    ADD EXERCISE
+                    Add Exercise
                   </button>
                 </div>
               ) : (
@@ -541,7 +541,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                                 onClick={() => setFormExercise(meta)}
                               >
                                 <Eye size={13} />
-                                FORM
+                                Form
                               </button>
                             )}
                             {meta && (
@@ -584,7 +584,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
 
                         {showCue && meta && (
                           <div className="live-form-cue">
-                            <strong>FORM CUE:</strong> {meta.formCue}
+                            <strong>Form Cue:</strong> {meta.formCue}
                             {beginnerMode && meta.beginnerNote && (
                               <div className="live-beginner-tip">
                                 <Sparkles size={12} /> {meta.beginnerNote}
@@ -595,10 +595,10 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
 
                         <div className="set-table">
                           <div className="set-table-header">
-                            <span>SET</span>
-                            <span>PREVIOUS</span>
-                            <span>LBS</span>
-                            <span>REPS</span>
+                            <span>Set</span>
+                            <span>Previous</span>
+                            <span>lbs</span>
+                            <span>Reps</span>
                             <span>✓</span>
                           </div>
                           {entry.sets.map((s, idx) => (
@@ -722,7 +722,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                           }
                         >
                           <Plus size={14} />
-                          ADD SET
+                          Add Set
                         </button>
                       </div>
                     );
@@ -737,7 +737,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                   onClick={() => setShowExercisePicker(true)}
                 >
                   <Plus size={15} />
-                  ADD EXERCISE
+                  Add Exercise
                 </button>
               </div>
             </div>
@@ -745,8 +745,8 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
             <div className="strong-hub">
               <div className="quick-start-card">
                 <div>
-                  <div className="eyebrow">QUICK START</div>
-                  <h3 className="quick-start-title">START A WORKOUT</h3>
+                  <div className="eyebrow">Quick Start</div>
+                  <h3 className="quick-start-title">Start a Workout</h3>
                   <p className="muted">
                     Launch an empty session on the fly or tap any template below to pre-load
                     your exercises and previous weights.
@@ -758,15 +758,15 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                   onClick={handleStartEmpty}
                 >
                   <Play size={16} />
-                  START EMPTY WORKOUT
+                  Start Empty Workout
                 </button>
               </div>
 
               <div className="templates-section">
                 <div className="section-row-head">
                   <div>
-                    <div className="eyebrow">CUSTOM ROUTINES</div>
-                    <h3>MY TEMPLATES ({tracker.templates.length})</h3>
+                    <div className="eyebrow">Custom Routines</div>
+                    <h3>My Templates ({tracker.templates.length})</h3>
                   </div>
                   <button
                     type="button"
@@ -774,7 +774,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                     onClick={() => openNewTemplateModal()}
                   >
                     <Plus size={14} />
-                    NEW TEMPLATE
+                    New Template
                   </button>
                 </div>
 
@@ -790,7 +790,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                       onClick={() => openNewTemplateModal()}
                     >
                       <Plus size={14} />
-                      CREATE FIRST TEMPLATE
+                      Create First Template
                     </button>
                   </div>
                 ) : (
@@ -866,7 +866,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                           onClick={() => handleStartFromTemplate(tpl)}
                         >
                           <Play size={14} />
-                          START WORKOUT
+                          Start Workout
                         </button>
                       </div>
                     ))}
@@ -877,8 +877,8 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
               <div className="templates-section">
                 <div className="section-row-head">
                   <div>
-                    <div className="eyebrow">READY-TO-RUN PROTOCOLS</div>
-                    <h3>STARTER TEMPLATES ({STARTER_TEMPLATES.length})</h3>
+                    <div className="eyebrow">Ready-to-go workout plans</div>
+                    <h3>Starter Templates ({STARTER_TEMPLATES.length})</h3>
                   </div>
                 </div>
 
@@ -915,7 +915,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                           onClick={() => handleStartFromTemplate(starter)}
                         >
                           <Play size={14} />
-                          START
+                          Start
                         </button>
                         <button
                           type="button"
@@ -923,7 +923,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                           onClick={() => handleSaveStarterAsMyTemplate(starter)}
                         >
                           <Copy size={13} />
-                          SAVE TO MINE
+                          Save to Mine
                         </button>
                       </div>
                     </div>
@@ -998,14 +998,14 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
           {selectedMuscleObj && (
             <div className="muscle-coaching-strip">
               <div className="muscle-coaching-label">
-                {selectedMuscleObj.label.toUpperCase()} · {selectedMuscleObj.region.toUpperCase()}
+                {selectedMuscleObj.label} · {selectedMuscleObj.region}
               </div>
               <p>{selectedMuscleObj.beginnerNote}</p>
             </div>
           )}
 
           <div className="library-results-count">
-            SHOWING {filteredLibraryExercises.length} OF {EXERCISE_LIBRARY.length} EXERCISES
+            Showing {filteredLibraryExercises.length} OF {EXERCISE_LIBRARY.length} Exercises
           </div>
 
           {filteredLibraryExercises.length === 0 ? (
@@ -1040,7 +1040,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                       onClick={() => handleAddExerciseToLive(ex.id)}
                     >
                       <Plus size={13} />
-                      {activeSession ? "ADD TO WORKOUT" : "START WITH THIS"}
+                      {activeSession ? "Add to Workout" : "Start with This"}
                     </button>
                     <button
                       type="button"
@@ -1048,14 +1048,14 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                       onClick={() => setFormExercise(ex)}
                     >
                       <Eye size={13} />
-                      FORM
+                      Form
                     </button>
                     <button
                       type="button"
                       className="btn-outline-mono compact"
                       onClick={() => openNewTemplateModal(ex)}
                     >
-                      + TEMPLATE
+                      + Template
                     </button>
                   </div>
                 </div>
@@ -1070,9 +1070,9 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
           {tracker.history.length === 0 ? (
             <div className="workout-empty-state">
               <History size={28} />
-              <h3>NO COMPLETED WORKOUTS YET</h3>
+              <h3>No Completed Workouts Yet</h3>
               <p className="muted">
-                Start a workout, check off your sets, and tap FINISH WORKOUT to log your
+                Start a workout, check off your sets, and tap Finish Workout to log your
                 session and unlock PREVIOUS weight tracking.
               </p>
               <button
@@ -1081,7 +1081,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                 onClick={handleStartEmpty}
               >
                 <Play size={14} />
-                START FIRST WORKOUT
+                Start First Workout
               </button>
             </div>
           ) : (
@@ -1099,7 +1099,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                       <span className="mono-tag">{formatDuration(item.durationSeconds)}</span>
                       <span className="mono-tag">{item.completedSets} SETS</span>
                       <span className="mono-tag">
-                        {item.totalVolumeLbs.toLocaleString()} LBS
+                        {item.totalVolumeLbs.toLocaleString()} lbs
                       </span>
                     </div>
                   </div>
@@ -1126,7 +1126,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
         <div className="mono-modal-backdrop" role="dialog" aria-modal="true" aria-label="Add exercise">
           <div className="mono-modal">
             <div className="mono-modal-head">
-              <h3>ADD EXERCISE</h3>
+              <h3>Add Exercise</h3>
               <button
                 type="button"
                 className="icon-btn-mono"
@@ -1216,7 +1216,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
         >
           <div className="mono-modal large">
             <div className="mono-modal-head">
-              <h3>{editingTemplateId ? "EDIT TEMPLATE" : "NEW WORKOUT TEMPLATE"}</h3>
+              <h3>{editingTemplateId ? "Edit Template" : "New Workout Template"}</h3>
               <button
                 type="button"
                 className="icon-btn-mono"
@@ -1229,7 +1229,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
 
             <div className="tpl-form-fields">
               <label className="tpl-field">
-                <span>TEMPLATE NAME</span>
+                <span>Template Name</span>
                 <input
                   type="text"
                   className="tpl-text-input"
@@ -1243,7 +1243,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
               </label>
 
               <label className="tpl-field">
-                <span>NOTES (OPTIONAL)</span>
+                <span>Notes (Optional)</span>
                 <input
                   type="text"
                   className="tpl-text-input"
@@ -1256,7 +1256,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
 
             <div className="tpl-selected-block">
               <div className="eyebrow">
-                SELECTED EXERCISES ({draftExercises.length})
+                Selected Exercises ({draftExercises.length})
               </div>
               {draftExercises.length === 0 ? (
                 <p className="muted">Pick exercises from the library below to build your template.</p>
@@ -1319,7 +1319,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
             </div>
 
             <div className="tpl-picker-block">
-              <div className="eyebrow">ADD EXERCISES FROM LIBRARY</div>
+              <div className="eyebrow">Add Exercises from Library</div>
               <div className="library-search-wrap">
                 <Search size={14} />
                 <input
@@ -1387,7 +1387,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                 className="btn-outline-mono"
                 onClick={() => setShowTemplateModal(false)}
               >
-                CANCEL
+                Cancel
               </button>
               <button
                 type="button"
@@ -1395,7 +1395,7 @@ export const MuscleExplorer: React.FC<MuscleExplorerProps> = ({
                 onClick={handleSaveTemplate}
               >
                 <Check size={14} />
-                {editingTemplateId ? "SAVE CHANGES" : "SAVE TEMPLATE"}
+                {editingTemplateId ? "Save Changes" : "Save Template"}
               </button>
             </div>
           </div>

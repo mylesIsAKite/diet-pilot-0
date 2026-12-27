@@ -1,5 +1,7 @@
-import { Check, Flame, Link2, Pencil, Plus, RotateCcw, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Check, Flame, Link2, PackageCheck, Pencil, Plus, RotateCcw, Trash2, X } from "lucide-react";
+import { BarcodeScannerModal, FoodSearchBox } from "./FoodLookup";
+import { PilotMascot } from "./PilotMascot";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   addEntry,
   addPreset,
@@ -27,6 +29,13 @@ import {
   type MealSlot,
   type QuickAddPreset,
 } from "../lib/calorieTracker";
+import {
+  buildDeliveredMealsForDay,
+  deliveredMealsToast,
+  isDeliveredItemLogged,
+  logDeliveredItems,
+} from "../lib/deliveredMeals";
+import type { FoodLookupItem } from "../lib/foodLookup";
 import type { UserProfile, WeeklyPlanResult } from "../lib/types";
 
 interface CalorieTrackerViewProps {
@@ -57,6 +66,9 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
   const [goalMessage, setGoalMessage] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [lastAdded, setLastAdded] = useState<string | null>(null);
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const [deliveredToast, setDeliveredToast] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
     saveCalorieTrackerState(state);
@@ -100,6 +112,63 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
   const handlePreset = (preset: QuickAddPreset) => {
     setState((prev) => addPreset(prev, todayKey, preset));
     flashAdded(preset.name);
+  };
+
+
+  const deliveredItems = useMemo(
+    () => buildDeliveredMealsForDay(plan, profile),
+    [plan, profile]
+  );
+  const deliveredPending = deliveredItems.filter((item) => !isDeliveredItemLogged(state, todayKey, item));
+
+  const showDeliveredToast = (message: string) => {
+    setDeliveredToast(message);
+    window.setTimeout(() => setDeliveredToast((cur) => (cur === message ? null : cur)), 4200);
+  };
+
+  const handleLogAllDelivered = () => {
+    const result = logDeliveredItems(state, todayKey, deliveredItems);
+    setState(result.state);
+    showDeliveredToast(deliveredMealsToast(result));
+  };
+
+  const handleLogOneDelivered = (key: string) => {
+    const item = deliveredItems.find((i) => i.key === key);
+    if (!item) return;
+    const result = logDeliveredItems(state, todayKey, [item]);
+    setState(result.state);
+    showDeliveredToast(
+      result.added.length > 0
+        ? "Added " + item.name + " from your weekly box!"
+        : item.name + " is already in today's log."
+    );
+  };
+
+  const fillFromLookup = (item: FoodLookupItem) => {
+    setForm((prev) => ({
+      ...prev,
+      name: item.name.slice(0, 80),
+      calories: String(item.calories),
+      proteinG: String(item.proteinG),
+      carbsG: String(item.carbsG),
+      fatG: String(item.fatG),
+    }));
+    setFormMessage("Filled in " + item.name + " (" + item.servingLabel + "). Adjust the portion if you like, then tap Add to Today.");
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  const logFromLookup = (item: FoodLookupItem) => {
+    setState((prev) =>
+      addEntry(prev, todayKey, {
+        name: item.name.slice(0, 80),
+        calories: Math.round(item.calories),
+        proteinG: item.proteinG,
+        carbsG: item.carbsG,
+        fatG: item.fatG,
+        slot: form.slot,
+      })
+    );
+    flashAdded(item.name);
   };
 
   const handleDelete = (id: string) => {
@@ -149,40 +218,100 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
 
   return (
     <div className="calorie-shell">
-      <div className="progress-header">
-        <div>
-          <div className="eyebrow">DAILY FUEL LOG // JUDGMENT-FREE</div>
-          <h2 className="workout-hub-title">CALORIE &amp; MACRO TRACKER</h2>
+      <div className="progress-header calorie-header">
+        <PilotMascot size={84} className="calorie-header-mascot" mood="cheer" />
+        <div className="calorie-header-copy">
+          <div className="eyebrow">Daily food log · judgment-free</div>
+          <h2 className="workout-hub-title">Calorie &amp; Macro Tracker</h2>
           <p className="muted">
             Log meals and snacks in seconds, see calories and protein, carbs, and fat add up
             against your Diet Pilot 0 targets. Your log stays saved on this device.
           </p>
         </div>
-        <span className="private-device-badge">{todayLabel.toUpperCase()}</span>
+        <span className="private-device-badge">{todayLabel}</span>
       </div>
+
+
+      {/* DELIVERED MEALS ONE-TAP */}
+      <section className="delivered-banner" aria-label="Log delivered meals">
+        <div className="delivered-banner-main">
+          <span className="delivered-banner-icon" aria-hidden="true">
+            <PackageCheck size={28} />
+          </span>
+          <div className="delivered-banner-copy">
+            <div className="delivered-banner-title">Log today&apos;s delivered meals</div>
+            <p className="delivered-banner-sub">
+              One tap adds today&apos;s meals from your weekly Diet Pilot 0 grocery box
+              {profile.preferredProvider === "doordash" ? " (DoorDash)" : " (Instacart)"}
+              {profile.includeOnTheGoSnacks ? ", plus your snack" : ""}
+              {profile.includeWeeklyDessert && plan.weeklyDessert ? " and dessert" : ""}.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary delivered-banner-btn"
+            onClick={handleLogAllDelivered}
+            disabled={deliveredItems.length === 0 || deliveredPending.length === 0}
+          >
+            <Plus size={16} />
+            {deliveredItems.length > 0 && deliveredPending.length === 0
+              ? "All Delivered Meals Logged ✓"
+              : "Add Today’s Delivered Meals"}
+          </button>
+        </div>
+        {deliveredItems.length > 0 && (
+          <div className="delivered-items" role="group" aria-label="Log one delivered meal">
+            {deliveredItems.map((item) => {
+              const logged = isDeliveredItemLogged(state, todayKey, item);
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={`delivered-item ${logged ? "is-logged" : ""}`}
+                  onClick={() => handleLogOneDelivered(item.key)}
+                  disabled={logged}
+                  aria-label={logged ? `${item.name} already logged` : `Log ${item.name}, ${item.calories} calories`}
+                >
+                  <span className="delivered-item-kind">{item.detail}</span>
+                  <span className="delivered-item-name">{item.name}</span>
+                  <span className="delivered-item-meta">
+                    {item.calories} kcal · P {fmtG(item.proteinG)}g
+                  </span>
+                  <span className="delivered-item-action">{logged ? "Logged ✓" : "+ Log"}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+        {deliveredToast && (
+          <div className="delivered-toast" role="status" aria-live="polite">
+            <Check size={16} /> {deliveredToast}
+          </div>
+        )}
+      </section>
 
       {/* DAILY GOAL + PROGRESS */}
       <section className="progress-panel calorie-summary" aria-label="Daily calorie progress">
         <div className="calorie-summary-grid">
           <div className="calorie-ring-block">
             <div className="calorie-big-number display">{progress.consumed.toLocaleString()}</div>
-            <div className="calorie-big-label mono">KCAL CONSUMED</div>
+            <div className="calorie-big-label mono">Kcal Consumed</div>
           </div>
 
           <div className="calorie-progress-block">
             <div className="calorie-goal-row">
               <div>
-                <div className="eyebrow">DAILY CALORIE GOAL</div>
+                <div className="eyebrow">Daily Calorie Goal</div>
                 {!editingGoal ? (
                   <div className="calorie-goal-value">
                     <span className="display">{goal.toLocaleString()} kcal</span>
                     <span className="badge">
                       {linkedToPlan ? (
                         <>
-                          <Link2 size={11} /> LINKED TO YOUR PLAN
+                          <Link2 size={11} /> Linked to Your Plan
                         </>
                       ) : (
-                        "CUSTOM GOAL"
+                        "Custom Goal"
                       )}
                     </span>
                   </div>
@@ -198,14 +327,14 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
                       onChange={(e) => setGoalDraft(e.target.value)}
                     />
                     <button type="submit" className="btn btn-primary btn-sm">
-                      <Check size={13} /> SAVE
+                      <Check size={13} /> Save
                     </button>
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm"
                       onClick={() => setEditingGoal(false)}
                     >
-                      <X size={13} /> CANCEL
+                      <X size={13} /> Cancel
                     </button>
                   </form>
                 )}
@@ -215,11 +344,11 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
               {!editingGoal && (
                 <div className="calorie-goal-actions">
                   <button type="button" className="btn btn-secondary btn-sm" onClick={startEditGoal}>
-                    <Pencil size={12} /> EDIT GOAL
+                    <Pencil size={12} /> Edit Goal
                   </button>
                   {!linkedToPlan && (
                     <button type="button" className="btn btn-secondary btn-sm" onClick={relinkGoal}>
-                      <Link2 size={12} /> USE PLAN TARGET ({plan.macros.dailyCalories.toLocaleString()})
+                      <Link2 size={12} /> Use Plan Target ({plan.macros.dailyCalories.toLocaleString()})
                     </button>
                   )}
                 </div>
@@ -238,11 +367,11 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
             </div>
 
             <div className="calorie-bar-meta mono">
-              <span>{progress.percent}% OF GOAL</span>
+              <span>{progress.percent}% of goal</span>
               <span>
                 {progress.remaining >= 0
-                  ? `${progress.remaining.toLocaleString()} KCAL LEFT`
-                  : `${Math.abs(progress.remaining).toLocaleString()} KCAL PAST GOAL`}
+                  ? `${progress.remaining.toLocaleString()} Kcal Left`
+                  : `${Math.abs(progress.remaining).toLocaleString()} Kcal Past Goal`}
               </span>
             </div>
 
@@ -257,7 +386,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
           {macroRows.map((row) => (
             <div key={row.key} className="calorie-macro-card">
               <div className="calorie-macro-top mono">
-                <span>{row.label.toUpperCase()}</span>
+                <span>{row.label}</span>
                 <span>
                   {fmtG(row.consumed)}g / {row.target}g
                 </span>
@@ -275,19 +404,25 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
         <section className="progress-panel">
           <div className="progress-panel-head">
             <div>
-              <div className="eyebrow">ONE-TAP LOGGING</div>
-              <h3>QUICK ADD</h3>
+              <div className="eyebrow">One-tap Logging</div>
+              <h3>Quick Add</h3>
             </div>
             {lastAdded && (
               <span className="badge badge-solid" aria-live="polite">
-                <Check size={11} /> LOGGED {lastAdded.toUpperCase()}
+                <Check size={11} /> Logged {lastAdded}
               </span>
             )}
           </div>
 
+          <FoodSearchBox
+            onFill={fillFromLookup}
+            onLog={logFromLookup}
+            onOpenScanner={() => setScannerOpen(true)}
+          />
+
           {planPresets.length > 0 && (
             <>
-              <div className="calorie-preset-label mono">FROM YOUR DIET PILOT 0 PLAN</div>
+              <div className="calorie-preset-label mono">From Your Diet Pilot 0 Plan</div>
               <div className="calorie-preset-grid">
                 {planPresets.map((p) => (
                   <button
@@ -309,7 +444,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
           )}
 
           <div className="calorie-preset-label mono">
-            HIGH-PROTEIN BEGINNER STAPLES{profile.beginnerMode ? " · BEGINNER MODE" : ""}
+            High-protein Beginner Staples{profile.beginnerMode ? " · Beginner Mode" : ""}
           </div>
           <div className="calorie-preset-grid">
             {BEGINNER_STAPLE_PRESETS.map((p) => (
@@ -329,12 +464,12 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
             ))}
           </div>
 
-          <div className="calorie-form-divider mono">OR LOG ANYTHING ELSE</div>
+          <div className="calorie-form-divider mono">Or Log Anything Else</div>
 
-          <form className="calorie-form" onSubmit={handleSubmit} noValidate>
+          <form ref={formRef} className="calorie-form" onSubmit={handleSubmit} noValidate>
             <div className="calorie-form-row">
               <label className="calorie-field calorie-field-grow">
-                <span className="mono">ITEM</span>
+                <span className="mono">Item</span>
                 <input
                   className="input"
                   type="text"
@@ -345,7 +480,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
                 />
               </label>
               <label className="calorie-field">
-                <span className="mono">CALORIES</span>
+                <span className="mono">Calories</span>
                 <input
                   className="input"
                   type="text"
@@ -359,7 +494,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
 
             <div className="calorie-form-row">
               <label className="calorie-field">
-                <span className="mono">PROTEIN (G) · OPTIONAL</span>
+                <span className="mono">Protein (g) · optional</span>
                 <input
                   className="input"
                   type="text"
@@ -370,7 +505,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
                 />
               </label>
               <label className="calorie-field">
-                <span className="mono">CARBS (G) · OPTIONAL</span>
+                <span className="mono">Carbs (g) · optional</span>
                 <input
                   className="input"
                   type="text"
@@ -381,7 +516,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
                 />
               </label>
               <label className="calorie-field">
-                <span className="mono">FAT (G) · OPTIONAL</span>
+                <span className="mono">Fat (g) · optional</span>
                 <input
                   className="input"
                   type="text"
@@ -414,7 +549,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
             )}
 
             <button type="submit" className="btn btn-primary">
-              <Plus size={15} /> ADD TO TODAY
+              <Plus size={15} /> Add to Today
             </button>
           </form>
         </section>
@@ -424,9 +559,9 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
           <div className="progress-panel-head">
             <div>
               <div className="eyebrow">
-                {entries.length} {entries.length === 1 ? "ENTRY" : "ENTRIES"} · {todayKey}
+                {entries.length} {entries.length === 1 ? "Entry" : "Entries"} · {todayKey}
               </div>
-              <h3>TODAY&apos;S LOG</h3>
+              <h3>Today&apos;s log</h3>
             </div>
             {entries.length > 0 && (
               <div className="calorie-reset-actions">
@@ -435,7 +570,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
                   className="btn btn-secondary btn-sm"
                   onClick={handleReset}
                 >
-                  <RotateCcw size={12} /> {confirmReset ? "CONFIRM RESET" : "RESET DAY"}
+                  <RotateCcw size={12} /> {confirmReset ? "Confirm Reset" : "Reset Day"}
                 </button>
                 {confirmReset && (
                   <button
@@ -443,7 +578,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
                     className="btn btn-secondary btn-sm"
                     onClick={() => setConfirmReset(false)}
                   >
-                    KEEP
+                    Keep
                   </button>
                 )}
               </div>
@@ -464,8 +599,8 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
                 return (
                   <div key={slot} className="calorie-slot-group">
                     <div className="calorie-slot-head mono">
-                      <span>{MEAL_SLOT_LABELS[slot].toUpperCase()}</span>
-                      <span>{slotTotals.calories.toLocaleString()} KCAL</span>
+                      <span>{MEAL_SLOT_LABELS[slot]}</span>
+                      <span>{slotTotals.calories.toLocaleString()} kcal</span>
                     </div>
                     <ul className="calorie-entry-list">
                       {list.map((entry) => (
@@ -494,7 +629,7 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
               })}
 
               <div className="calorie-log-total mono">
-                <span>TOTAL TODAY</span>
+                <span>Total Today</span>
                 <span>
                   {totals.calories.toLocaleString()} kcal · P {fmtG(totals.proteinG)}g · C{" "}
                   {fmtG(totals.carbsG)}g · F {fmtG(totals.fatG)}g
@@ -504,6 +639,12 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
           )}
         </section>
       </div>
+      <BarcodeScannerModal
+        open={scannerOpen}
+        onClose={() => setScannerOpen(false)}
+        onFill={fillFromLookup}
+        onLog={logFromLookup}
+      />
     </div>
   );
 }

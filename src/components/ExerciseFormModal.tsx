@@ -322,7 +322,7 @@ export function ExerciseFormModal({
         <div className="recipe-modal-head">
           <div>
             <div className="recipe-eyebrow">
-              FORM VISUAL GUIDE // {guide.patternLabel}
+              Form Visual Guide // {guide.patternLabel}
             </div>
             <h2 id="form-modal-title" className="recipe-title display">
               {exercise.name}
@@ -358,7 +358,7 @@ export function ExerciseFormModal({
         {beginnerMode && exercise.beginnerNote && (
           <div className="recipe-tip recipe-tip-beginner">
             <div className="recipe-tip-label">
-              <Sparkles size={12} /> BEGINNER COACHING NOTE
+              <Sparkles size={12} /> Beginner Coaching Note
             </div>
             <p>{exercise.beginnerNote}</p>
           </div>
@@ -366,14 +366,14 @@ export function ExerciseFormModal({
 
         <div className="recipe-section">
           <div className="recipe-section-head">
-            <h3>SETUP</h3>
+            <h3>Setup</h3>
           </div>
           <p className="form-guide-copy">{guide.setup}</p>
         </div>
 
         <div className="recipe-section">
           <div className="recipe-section-head">
-            <h3>EXECUTION</h3>
+            <h3>Execution</h3>
             <span className="mono">{guide.execution.length} STEPS</span>
           </div>
           <ol className="form-steps-list">
@@ -388,7 +388,7 @@ export function ExerciseFormModal({
 
         <div className="recipe-tip">
           <div className="recipe-tip-label">
-            <Wind size={12} /> BREATHING
+            <Wind size={12} /> Breathing
           </div>
           <p>{guide.breathing}</p>
         </div>
@@ -396,7 +396,7 @@ export function ExerciseFormModal({
         <div className="recipe-section">
           <div className="recipe-section-head">
             <h3>
-              <AlertTriangle size={13} /> AVOID THESE MISTAKES
+              <AlertTriangle size={13} /> Avoid These Mistakes
             </h3>
           </div>
           <ul className="form-mistakes-list">
@@ -408,7 +408,7 @@ export function ExerciseFormModal({
 
         <div className="recipe-modal-foot">
           <button type="button" className="btn btn-primary" onClick={onClose}>
-            BACK TO WORKOUT
+            Back to Workout
           </button>
         </div>
       </div>

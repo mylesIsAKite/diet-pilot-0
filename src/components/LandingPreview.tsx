@@ -1,6 +1,6 @@
 import {
   ArrowRight,
-  Activity,
+
   BookOpen,
   Check,
   Flame,
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { RecipeModal } from "./RecipeModal";
+import { PilotMascot, PlayIcon } from "./PilotMascot";
 import {
   buildDessertRecipe,
   buildMealComponentsFromSlots,
@@ -114,7 +115,7 @@ export function LandingPreview({
         <div className="container">
           <div className="hero-eyebrow">
             <Sparkles size={12} />
-            <span>DIET PILOT 0 // AUTOMATIC WEEKLY NUTRITION &amp; TRAINING</span>
+            <span>Made for beginners · meals, tracking &amp; workouts</span>
           </div>
 
           <div className="hero-grid">
@@ -151,7 +152,7 @@ export function LandingPreview({
                   }}
                 />
                 <button type="submit" className="btn btn-primary">
-                  {joined ? "ON THE LIST ✓" : "GET EARLY ACCESS"}
+                  {joined ? "On the List ✓" : "Get Early Access"}
                 </button>
               </form>
 
@@ -162,14 +163,14 @@ export function LandingPreview({
                   onClick={shuffleMeal}
                 >
                   <Shuffle size={15} />
-                  SHUFFLE MEAL
+                  Shuffle Meal
                 </button>
                 <button
                   type="button"
                   className="btn btn-secondary"
                   onClick={() => onOpenSection("quiz")}
                 >
-                  TAKE 60-SEC QUIZ
+                  Take 60-Sec Quiz
                   <ArrowRight size={15} />
                 </button>
                 <button
@@ -178,16 +179,34 @@ export function LandingPreview({
                   onClick={() => onOpenSection("calories")}
                 >
                   <Flame size={15} />
-                  CALORIE TRACKER
+                  Calorie Tracker
                 </button>
+              </div>
+            </div>
+
+            {/* Meet Pilot mascot card */}
+            <div className="pilot-hero-card">
+              <div className="pilot-hero-mascot-wrap">
+                <span className="pilot-speech">Hi! I&apos;m Pilot 🥑</span>
+                <PilotMascot size={210} className="pilot-hero-mascot" mood="cheer" />
+              </div>
+              <div className="pilot-hero-card-title">Meet Pilot, your food &amp; fitness buddy</div>
+              <p className="pilot-hero-card-copy">
+                No judgment, no confusing charts. Just tasty meals, easy workouts,
+                and groceries that show up every week.
+              </p>
+              <div className="pilot-hero-chips">
+                <span className="pilot-chip pilot-chip-coral"><PlayIcon name="calories" size={18} /> Calorie tracker</span>
+                <span className="pilot-chip pilot-chip-mint"><PlayIcon name="groceries" size={18} /> Auto groceries</span>
+                <span className="pilot-chip pilot-chip-yellow"><PlayIcon name="beginner" size={18} /> Beginner friendly</span>
               </div>
             </div>
 
             {/* Live Hero Telemetry Card */}
             <div className="telemetry-box">
               <div className="telemetry-header">
-                <span>LIVE TELEMETRY // SHUFFLED MEAL</span>
-                <span className="badge badge-solid">ACTIVE</span>
+                <span>Today's shuffled meal</span>
+                <span className="badge badge-solid">Active</span>
               </div>
 
               <div
@@ -199,7 +218,7 @@ export function LandingPreview({
                 }}
               >
                 <div className="mono" style={{ fontSize: "0.7rem", color: "#2E2E2E", marginBottom: 6 }}>
-                  MACRO-SCALED COMBO
+                  Macro-scaled Combo
                 </div>
                 <div className="display" style={{ fontSize: "1.12rem", fontWeight: 700 }}>
                   {slotSauce.name.split(" / ")[0]} {slotProtein.name.split(" / ")[0]} Bowl
@@ -244,18 +263,18 @@ export function LandingPreview({
                   }
                 >
                   <BookOpen size={13} />
-                  RECIPE
+                  Recipe
                 </button>
               </div>
 
               <div className="stat-row">
                 <div className="stat-cell">
                   <div className="stat-value">1,920+</div>
-                  <div className="stat-label">MACRO-SCALED COMBOS</div>
+                  <div className="stat-label">Macro-scaled Combos</div>
                 </div>
                 <div className="stat-cell">
-                  <div className="stat-value">AUTO-WK</div>
-                  <div className="stat-label">INSTACART · DOORDASH</div>
+                  <div className="stat-value">Auto weekly</div>
+                  <div className="stat-label">Instacart · DoorDash</div>
                 </div>
               </div>
             </div>
@@ -268,16 +287,16 @@ export function LandingPreview({
         <div className="container">
           <div className="lp-section-head">
             <div>
-              <div className="lp-section-num">BUILT IN // EVERYTHING IN ONE PILOT</div>
+              <div className="lp-section-num">Built in · everything in one app</div>
               <h2 className="lp-section-title">Plan, Track &amp; Train</h2>
             </div>
-            <span className="badge">INCLUDES CALORIE &amp; MACRO TRACKER</span>
+            <span className="badge">Includes calorie &amp; macro tracker</span>
           </div>
 
           <div className="lp-feature-grid">
             <div className="lp-feature-card">
-              <span className="lp-feature-icon">
-                <Flame size={18} />
+              <span className="lp-feature-icon lp-feature-icon-coral">
+                <PlayIcon name="calories" size={44} />
               </span>
               <div className="lp-feature-title">Calorie &amp; Macro Tracker</div>
               <p className="lp-feature-copy">
@@ -290,14 +309,14 @@ export function LandingPreview({
                 className="btn btn-primary btn-sm"
                 onClick={() => onOpenSection("calories")}
               >
-                OPEN CALORIE TRACKER
+                Open Calorie Tracker
                 <ArrowRight size={13} />
               </button>
             </div>
 
             <div className="lp-feature-card">
-              <span className="lp-feature-icon">
-                <Truck size={18} />
+              <span className="lp-feature-icon lp-feature-icon-mint">
+                <PlayIcon name="groceries" size={44} />
               </span>
               <div className="lp-feature-title">Automatic Weekly Groceries</div>
               <p className="lp-feature-copy">
@@ -310,14 +329,14 @@ export function LandingPreview({
                 className="btn btn-secondary btn-sm"
                 onClick={() => onOpenSection("cart")}
               >
-                SEE AUTO-ORDER CART
+                See Auto-order Cart
                 <ArrowRight size={13} />
               </button>
             </div>
 
             <div className="lp-feature-card">
-              <span className="lp-feature-icon">
-                <Activity size={18} />
+              <span className="lp-feature-icon lp-feature-icon-yellow">
+                <PlayIcon name="workout" size={44} />
               </span>
               <div className="lp-feature-title">Beginner Workouts &amp; Muscle Map</div>
               <p className="lp-feature-copy">
@@ -330,9 +349,96 @@ export function LandingPreview({
                 className="btn btn-secondary btn-sm"
                 onClick={() => onOpenSection("muscles")}
               >
-                EXPLORE MUSCLE MAP
+                Explore Muscle Map
                 <ArrowRight size={13} />
               </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* HOW IT WORKS */}
+      <section id="how-it-works" className="lp-section" aria-label="How Diet Pilot 0 works">
+        <div className="container">
+          <div className="lp-section-head">
+            <div>
+              <div className="lp-section-num">Easy as 1, 2, 3</div>
+              <h2 className="lp-section-title">How it works</h2>
+            </div>
+            <span className="badge">About 60 seconds to start</span>
+          </div>
+          <div className="how-grid">
+            <div className="how-card">
+              <span className="how-step how-step-coral">1</span>
+              <span className="how-icon"><PlayIcon name="quiz" size={46} /></span>
+              <h3 className="how-title">Take the quick quiz</h3>
+              <p className="how-copy">
+                Tell us your goal, foods you love or skip, and how much time you
+                have. Pilot turns it into your calorie and macro targets.
+              </p>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => onOpenSection("quiz")}>
+                Take 60-sec quiz <ArrowRight size={13} />
+              </button>
+            </div>
+            <div className="how-card">
+              <span className="how-step how-step-mint">2</span>
+              <span className="how-icon"><PlayIcon name="groceries" size={46} /></span>
+              <h3 className="how-title">Get your weekly plan</h3>
+              <p className="how-copy">
+                A rotating meal plan with optional on-the-go snacks and a weekly
+                healthy dessert. Tap any slot to swap ingredients you like better.
+              </p>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => onOpenSection("meals")}>
+                See meal plan <ArrowRight size={13} />
+              </button>
+            </div>
+            <div className="how-card">
+              <span className="how-step how-step-yellow">3</span>
+              <span className="how-icon"><PlayIcon name="workout" size={46} /></span>
+              <h3 className="how-title">Groceries arrive, you train</h3>
+              <p className="how-copy">
+                Link your card once and your groceries order automatically every
+                week through Instacart or DoorDash. Then follow beginner workouts
+                with step-by-step form guides.
+              </p>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => onOpenSection("muscles")}>
+                Explore workouts <ArrowRight size={13} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY PEOPLE LOVE IT */}
+      <section id="why-people-love-it" className="lp-section" aria-label="Why people love Diet Pilot 0">
+        <div className="container">
+          <div className="lp-section-head">
+            <div>
+              <div className="lp-section-num">Made for real beginners</div>
+              <h2 className="lp-section-title">Why people love it</h2>
+            </div>
+          </div>
+          <div className="love-grid">
+            <div className="love-card">
+              <span className="love-icon love-icon-coral"><PlayIcon name="beginner" size={38} /></span>
+              <h3 className="love-title">Zero intimidation</h3>
+              <p className="love-copy">Beginner mode, simple words, and form visuals for every exercise. No gym experience needed.</p>
+            </div>
+            <div className="love-card">
+              <span className="love-icon love-icon-mint"><PlayIcon name="calories" size={38} /></span>
+              <h3 className="love-title">Judgment-free tracking</h3>
+              <p className="love-copy">Log meals in about two seconds. Go past your goal one day? It&apos;s just one data point, and tomorrow starts fresh.</p>
+            </div>
+            <div className="love-card">
+              <span className="love-icon love-icon-yellow"><PlayIcon name="snack" size={38} /></span>
+              <h3 className="love-title">Snacks &amp; dessert included</h3>
+              <p className="love-copy">Turn on-the-go snacks and a weekly healthy dessert on or off anytime. Eating well should still be fun.</p>
+            </div>
+            <div className="love-card">
+              <span className="love-icon love-icon-coral"><PlayIcon name="groceries" size={38} /></span>
+              <h3 className="love-title">Groceries on autopilot</h3>
+              <p className="love-copy">Automatic weekly Instacart &amp; DoorDash grocery delivery matched to your plan and budget. No weekly clicking.</p>
             </div>
           </div>
         </div>
@@ -343,10 +449,10 @@ export function LandingPreview({
         <div className="container">
           <div className="lp-section-head">
             <div>
-              <div className="lp-section-num">SECTION 01 // CALIBRATION</div>
+              <div className="lp-section-num">Step 1 · Make it yours</div>
               <h2 className="lp-section-title">Pace &amp; Customization Settings</h2>
             </div>
-            <span className="badge">LIVE MACRO ENGINE</span>
+            <span className="badge">Updates live</span>
           </div>
 
           <div className="lp-pace-grid">
@@ -436,7 +542,7 @@ export function LandingPreview({
                     className={`chip ${profile.beginnerMode ? "selected" : ""}`}
                     onClick={() => update("beginnerMode", !profile.beginnerMode)}
                   >
-                    Beginner: {profile.beginnerMode ? "ON" : "OFF"}
+                    Beginner: {profile.beginnerMode ? "On" : "Off"}
                   </button>
                   <button
                     type="button"
@@ -445,7 +551,7 @@ export function LandingPreview({
                       update("includeOnTheGoSnacks", !profile.includeOnTheGoSnacks)
                     }
                   >
-                    On-the-Go Snacks: {profile.includeOnTheGoSnacks ? "ON" : "OFF"}
+                    On-the-Go Snacks: {profile.includeOnTheGoSnacks ? "On" : "Off"}
                   </button>
                   <button
                     type="button"
@@ -454,7 +560,7 @@ export function LandingPreview({
                       update("includeWeeklyDessert", !profile.includeWeeklyDessert)
                     }
                   >
-                    Weekly Dessert: {profile.includeWeeklyDessert ? "ON" : "OFF"}
+                    Weekly Dessert: {profile.includeWeeklyDessert ? "On" : "Off"}
                   </button>
                 </div>
               </div>
@@ -465,19 +571,19 @@ export function LandingPreview({
           <div className="macro-strip" style={{ marginBottom: 0 }}>
             <div className="macro-card">
               <div className="macro-val">{plan.macros.dailyCalories}</div>
-              <div className="macro-sub">DAILY CALORIES</div>
+              <div className="macro-sub">Daily Calories</div>
             </div>
             <div className="macro-card">
               <div className="macro-val">{plan.macros.dailyProteinG}g</div>
-              <div className="macro-sub">DAILY PROTEIN</div>
+              <div className="macro-sub">Daily Protein</div>
             </div>
             <div className="macro-card">
               <div className="macro-val">{plan.macros.dailyCarbsG}g</div>
-              <div className="macro-sub">DAILY CARBS</div>
+              <div className="macro-sub">Daily Carbs</div>
             </div>
             <div className="macro-card">
               <div className="macro-val">{plan.macros.dailyFatG}g</div>
-              <div className="macro-sub">DAILY FATS</div>
+              <div className="macro-sub">Daily Fats</div>
             </div>
           </div>
         </div>
@@ -488,7 +594,7 @@ export function LandingPreview({
         <div className="container">
           <div className="lp-section-head">
             <div>
-              <div className="lp-section-num">SECTION 02 // 1,920+ VARIATIONS</div>
+              <div className="lp-section-num">Step 2 · Mix &amp; match meals</div>
               <h2 className="lp-section-title">The Eating System</h2>
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -498,21 +604,21 @@ export function LandingPreview({
                 onClick={onRotateMenu}
               >
                 <RefreshCw size={13} />
-                ROTATE WEEKLY PLAN
+                Rotate Weekly Plan
               </button>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
                 onClick={() => onOpenSection("meals")}
               >
-                FULL MEAL PLANNER
+                Full Meal Planner
               </button>
             </div>
           </div>
 
           {/* Interactive 4-slot tap-to-swap builder */}
           <div className="mono" style={{ fontSize: "0.74rem", color: "#2E2E2E", marginBottom: 10 }}>
-            TAP ANY SLOT BELOW TO SWAP INGREDIENTS LIVE (5 PROTEINS × 8 VEGGIES × 6 CARBS × 8 SAUCES = 1,920 BASE MEALS):
+            Tap any slot below to swap ingredients live (5 proteins × 8 veggies × 6 carbs × 8 sauces = 1,920 base meals):
           </div>
           <div className="lp-slot-grid">
             <button
@@ -553,7 +659,7 @@ export function LandingPreview({
               onClick={() => setCIdx((n) => (n + 1) % CARBS.length)}
             >
               <span className="mono" style={{ fontSize: "0.68rem", color: "#2E2E2E" }}>
-                03 // CARB BASE (TAP TO SWAP)
+                3 · Carb base (tap to swap)
               </span>
               <span className="display" style={{ fontSize: "1rem", fontWeight: 700 }}>
                 {slotCarb.name}
@@ -582,13 +688,13 @@ export function LandingPreview({
 
           {/* Rotating 5-Day Sample */}
           <div className="mono" style={{ fontSize: "0.74rem", color: "#2E2E2E", marginBottom: 10 }}>
-            YOUR ROTATING 5-DAY MENU FROM YOUR ACTIVE PLAN:
+            Your Rotating 5-Day Menu from Your Active Plan:
           </div>
           <div className="lp-5day-grid">
             {sample5Days.map((m, idx) => (
               <div key={m.id} className="meal-card">
                 <div className="meal-meta">
-                  <span>DAY 0{idx + 1}</span>
+                  <span>Day 0{idx + 1}</span>
                   <span>{m.prepMinutes}m</span>
                 </div>
                 <div className="meal-title">{m.title}</div>
@@ -606,7 +712,7 @@ export function LandingPreview({
                   onClick={() => setRecipe(buildMealRecipe(m, profile))}
                 >
                   <BookOpen size={13} />
-                  RECIPE
+                  Recipe
                 </button>
               </div>
             ))}
@@ -623,7 +729,7 @@ export function LandingPreview({
           >
             <div className="panel">
               <div className="panel-header" style={{ marginBottom: 12 }}>
-                <span className="panel-title">ON-THE-GO SNACKS</span>
+                <span className="panel-title">On-the-go Snacks</span>
                 <button
                   type="button"
                   className={`chip ${profile.includeOnTheGoSnacks ? "selected" : ""}`}
@@ -631,7 +737,7 @@ export function LandingPreview({
                     update("includeOnTheGoSnacks", !profile.includeOnTheGoSnacks)
                   }
                 >
-                  {profile.includeOnTheGoSnacks ? "ON" : "OFF"}
+                  {profile.includeOnTheGoSnacks ? "On" : "Off"}
                 </button>
               </div>
               {profile.includeOnTheGoSnacks && plan.weeklySnacks.length > 0 ? (
@@ -647,7 +753,7 @@ export function LandingPreview({
                     >
                       <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                         <span className="badge">
-                          {snack.kind === "grab_and_go" ? "GRAB-AND-GO" : "QUICK MAKE-AND-TAKE"}
+                          {snack.kind === "grab_and_go" ? "Grab-and-go" : "Quick Make-and-take"}
                         </span>
                         <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                           {snack.calories} kcal · P {snack.proteinG}g
@@ -669,7 +775,7 @@ export function LandingPreview({
                         }
                       >
                         <BookOpen size={13} />
-                        RECIPE
+                        Recipe
                       </button>
                     </div>
                   ))}
@@ -683,7 +789,7 @@ export function LandingPreview({
 
             <div className="panel">
               <div className="panel-header" style={{ marginBottom: 12 }}>
-                <span className="panel-title">WEEKLY HEALTHY DESSERT</span>
+                <span className="panel-title">Weekly Healthy Dessert</span>
                 <button
                   type="button"
                   className={`chip ${profile.includeWeeklyDessert ? "selected" : ""}`}
@@ -691,7 +797,7 @@ export function LandingPreview({
                     update("includeWeeklyDessert", !profile.includeWeeklyDessert)
                   }
                 >
-                  {profile.includeWeeklyDessert ? "ON" : "OFF"}
+                  {profile.includeWeeklyDessert ? "On" : "Off"}
                 </button>
               </div>
               {profile.includeWeeklyDessert && plan.weeklyDessert ? (
@@ -703,7 +809,7 @@ export function LandingPreview({
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-                    <span className="badge badge-solid">1 / WEEK INCLUDED</span>
+                    <span className="badge badge-solid">1 / Week Included</span>
                     <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                       {plan.weeklyDessert.calories} kcal · P {plan.weeklyDessert.proteinG}g
                     </span>
@@ -728,7 +834,7 @@ export function LandingPreview({
                     }
                   >
                     <BookOpen size={13} />
-                    RECIPE
+                    Recipe
                   </button>
                 </div>
               ) : (
@@ -745,7 +851,7 @@ export function LandingPreview({
               <Truck size={18} />
               <div>
                 <div className="mono" style={{ fontSize: "0.76rem", fontWeight: 600 }}>
-                  SMART CART OVERLAP · {plan.basketSummary.uniqueIngredientCount} OVERLAPPING GROCERY ITEMS
+                  Smart Cart Overlap · {plan.basketSummary.uniqueIngredientCount} Overlapping Grocery Items
                 </div>
                 <div style={{ fontSize: "0.86rem", color: "#1F1F1F", marginTop: 2 }}>
                   Ordered automatically via Instacart or DoorDash — link your card once, groceries arrive every week with zero clicking.
@@ -757,7 +863,7 @@ export function LandingPreview({
               className="btn btn-primary btn-sm"
               onClick={() => onOpenSection("cart")}
             >
-              INSPECT AUTO-ORDER CART
+              Inspect Auto-order Cart
             </button>
           </div>
         </div>
@@ -768,12 +874,12 @@ export function LandingPreview({
         <div className="container">
           <div className="lp-section-head">
             <div>
-              <div className="lp-section-num">SECTION 03 // VOLUME CALIBRATOR</div>
-              <h2 className="lp-section-title">Weekly Volume Calibrator</h2>
+              <div className="lp-section-num">Step 3 · Your weekly meals</div>
+              <h2 className="lp-section-title">Weekly meals</h2>
             </div>
             <span className="badge badge-solid">
               <Sliders size={12} />
-              15-MEAL PRO CUTOFF
+              15-Meal Pro Cutoff
             </span>
           </div>
 
@@ -790,19 +896,19 @@ export function LandingPreview({
             >
               <div>
                 <div className="mono" style={{ fontSize: "0.74rem", color: "#2E2E2E" }}>
-                  PLANNED MEALS PER WEEK
+                  Planned Meals per Week
                 </div>
                 <div className="display" style={{ fontSize: "2rem", fontWeight: 700 }}>
-                  {profile.mealsPerWeek} MEALS / WK
+                  {profile.mealsPerWeek} Meals / Wk
                 </div>
               </div>
 
               <div style={{ textAlign: "right" }}>
                 <div className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
-                  AUTO-MATCHED PLAN
+                  Auto-matched Plan
                 </div>
                 <div className="display" style={{ fontSize: "1.4rem", fontWeight: 700 }}>
-                  {calibratorDef.name.toUpperCase()} — {calibratorDef.priceLabel}
+                  {calibratorDef.name} — {calibratorDef.priceLabel}
                 </div>
                 <div className="mono" style={{ fontSize: "0.72rem", color: "#1F1F1F" }}>
                   {profile.mealsPerWeek > PRO_MEAL_LIMIT
@@ -843,9 +949,9 @@ export function LandingPreview({
                 marginTop: 8,
               }}
             >
-              <span>5 MEALS (PRO $14.99)</span>
-              <span>15 MEALS (CUTOFF)</span>
-              <span>21 MEALS (BULK DEAL $24.99)</span>
+              <span>5 Meals (Pro $14.99)</span>
+              <span>15 Meals (Cutoff)</span>
+              <span>21 Meals (Bulk Deal $24.99)</span>
             </div>
           </div>
         </div>
@@ -856,10 +962,10 @@ export function LandingPreview({
         <div className="container">
           <div className="lp-section-head">
             <div>
-              <div className="lp-section-num">SECTION 04 // MEMBERSHIP</div>
+              <div className="lp-section-num">Simple pricing</div>
               <h2 className="lp-section-title">Plans &amp; Pricing</h2>
             </div>
-            <span className="badge">4 MEMBERSHIP PLANS</span>
+            <span className="badge">4 Membership Plans</span>
           </div>
 
           <div className="pricing-strip" style={{ marginTop: 0 }}>
@@ -900,7 +1006,7 @@ export function LandingPreview({
                         onOpenSection("cart");
                       }}
                     >
-                      {isCurrent ? "CURRENT PLAN" : `CHOOSE ${tier.name.toUpperCase()}`}
+                      {isCurrent ? "Current Plan" : `Choose ${tier.name}`}
                     </button>
                   </div>
                 </div>
@@ -909,6 +1015,42 @@ export function LandingPreview({
           </div>
         </div>
       </section>
+
+      {/* FAQ */}
+      <section id="faq" className="lp-section" aria-label="Frequently asked questions">
+        <div className="container faq-container">
+          <div className="lp-section-head">
+            <div>
+              <div className="lp-section-num">Got questions?</div>
+              <h2 className="lp-section-title">Frequently asked questions</h2>
+            </div>
+            <PilotMascot size={96} className="faq-mascot" />
+          </div>
+          <div className="faq-list">
+            <details className="faq-item" open>
+              <summary>Is Diet Pilot 0 good for total beginners?</summary>
+              <p>Yes! Beginner mode adds friendly cues and step-by-step form guides, and the muscle map shows you exactly what each exercise works.</p>
+            </details>
+            <details className="faq-item">
+              <summary>How does automatic weekly grocery ordering work?</summary>
+              <p>Link your card once. Your macro-matched groceries are then ordered automatically every week through Instacart or DoorDash, so there is no weekly clicking. You can pause a week or skip items anytime.</p>
+            </details>
+            <details className="faq-item">
+              <summary>How much does it cost?</summary>
+              <p>Free is $0/mo for workouts, the muscle map, and diet plans without ordering. Pro is $14.99/mo for automatic weekly grocery ordering up to 15 meals a week, and the Bulk Deal is $24.99/mo for 16+ meals a week. Premium is $79–$99/mo and adds weekly human coaching calls in month 1.</p>
+            </details>
+            <details className="faq-item">
+              <summary>Can I track calories and macros?</summary>
+              <p>Yes. The built-in Calorie &amp; Macro Tracker starts with a goal linked to your plan, offers one-tap presets, and keeps protein, carb, and fat totals. Your log stays saved on your device.</p>
+            </details>
+            <details className="faq-item">
+              <summary>Can I turn snacks or dessert off?</summary>
+              <p>Absolutely. On-the-Go Snacks and the Weekly Healthy Dessert each have their own on/off toggle, and you can change them whenever you like.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <RecipeModal recipe={recipe} onClose={() => setRecipe(null)} />
     </div>
   );

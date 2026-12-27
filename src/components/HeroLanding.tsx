@@ -18,15 +18,15 @@ export function HeroLanding({
       <div className="container">
         <div className="hero-eyebrow">
           <Zap size={12} />
-          <span>SYSTEM 0 // NUTRITION + GROCERY + BEGINNER COACHING</span>
+          <span>Nutrition, groceries &amp; beginner coaching</span>
         </div>
 
         <div className="hero-grid">
           <div>
             <h1 className="hero-title">
-              MACRO-MATCHED GROCERIES.
+              Macro-matched Groceries.
               <br />
-              ZERO GYM INTIMIDATION.
+              Zero Gym Intimidation.
             </h1>
             <p className="hero-subtitle">
               Diet Pilot 0 turns your goal, budget cap, allergies, and cooking
@@ -41,36 +41,36 @@ export function HeroLanding({
                 className="btn btn-primary"
                 onClick={onJumpToWorkspace}
               >
-                LAUNCH INTERACTIVE PILOT
+                Launch Interactive Pilot
                 <ArrowDownRight size={16} />
               </button>
               <a href="#pricing-overview" className="btn btn-secondary">
-                VIEW 3-TIER ARCHITECTURE
+                View 3-Tier Architecture
               </a>
             </div>
           </div>
 
           <div className="telemetry-box">
             <div className="telemetry-header">
-              <span>ENGINE TELEMETRY</span>
-              <span className="badge">LIVE</span>
+              <span>Your plan at a glance</span>
+              <span className="badge">Live</span>
             </div>
             <div className="stat-row">
               <div className="stat-cell">
                 <div className="stat-value">5,760</div>
-                <div className="stat-label">MEAL VARIATIONS</div>
+                <div className="stat-label">Meal Variations</div>
               </div>
               <div className="stat-cell">
-                <div className="stat-value">AUTO-WK</div>
-                <div className="stat-label">INSTACART & DOORDASH</div>
+                <div className="stat-value">Auto weekly</div>
+                <div className="stat-label">Instacart & DoorDash</div>
               </div>
               <div className="stat-cell">
-                <div className="stat-value">15 / WK</div>
-                <div className="stat-label">PRO MEAL CAP</div>
+                <div className="stat-value">15 / Wk</div>
+                <div className="stat-label">Pro Meal Cap</div>
               </div>
               <div className="stat-cell">
-                <div className="stat-value">9 ZONES</div>
-                <div className="stat-label">BEGINNER MUSCLE MAP</div>
+                <div className="stat-value">9 Zones</div>
+                <div className="stat-label">Beginner Muscle Map</div>
               </div>
             </div>
             <div
@@ -129,7 +129,7 @@ export function HeroLanding({
                       onJumpToWorkspace();
                     }}
                   >
-                    {isCurrent ? "CURRENT PLAN" : `CHOOSE ${tier.name.toUpperCase()}`}
+                    {isCurrent ? "Current Plan" : `Choose ${tier.name}`}
                   </button>
                 </div>
               </div>

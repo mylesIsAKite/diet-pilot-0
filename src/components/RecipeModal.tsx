@@ -71,22 +71,22 @@ export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
 
         <div className="recipe-meta-grid">
           <div className="recipe-meta-cell">
-            <span className="recipe-meta-label">PREP</span>
+            <span className="recipe-meta-label">Prep</span>
             <span className="recipe-meta-value">{recipe.prepMinutes} min</span>
           </div>
           <div className="recipe-meta-cell">
-            <span className="recipe-meta-label">COOK</span>
+            <span className="recipe-meta-label">Cook</span>
             <span className="recipe-meta-value">{recipe.cookMinutes} min</span>
           </div>
           <div className="recipe-meta-cell">
             <span className="recipe-meta-label">
-              <Clock size={11} /> TOTAL
+              <Clock size={11} /> Total
             </span>
             <span className="recipe-meta-value">{recipe.totalMinutes} min</span>
           </div>
           <div className="recipe-meta-cell">
             <span className="recipe-meta-label">
-              <Users size={11} /> SERVINGS
+              <Users size={11} /> Servings
             </span>
             <span className="recipe-meta-value">{recipe.servingsLabel}</span>
           </div>
@@ -97,20 +97,20 @@ export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
           <span>P {recipe.macrosPerServing.proteinG}g</span>
           <span>C {recipe.macrosPerServing.carbsG}g</span>
           <span>F {recipe.macrosPerServing.fatG}g</span>
-          <span className="recipe-macro-note">PER SERVING</span>
+          <span className="recipe-macro-note">Per Serving</span>
         </div>
 
         {recipe.showBeginnerTip && recipe.beginnerTip && (
           <div className="recipe-tip recipe-tip-beginner">
-            <div className="recipe-tip-label">BEGINNER TIP</div>
+            <div className="recipe-tip-label">Beginner Tip</div>
             <p>{recipe.beginnerTip}</p>
           </div>
         )}
 
         <div className="recipe-section">
           <div className="recipe-section-head">
-            <h3>INGREDIENTS</h3>
-            <span className="mono">TAP TO CHECK OFF</span>
+            <h3>Ingredients</h3>
+            <span className="mono">Tap to Check Off</span>
           </div>
           <ul className="recipe-check-list">
             {recipe.ingredients.map((ing, i) => {
@@ -140,7 +140,7 @@ export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
 
         <div className="recipe-section">
           <div className="recipe-section-head">
-            <h3>EQUIPMENT</h3>
+            <h3>Equipment</h3>
           </div>
           <div className="recipe-equipment">
             {recipe.equipment.map((item) => (
@@ -153,9 +153,9 @@ export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
 
         <div className="recipe-section">
           <div className="recipe-section-head">
-            <h3>STEP-BY-STEP</h3>
+            <h3>Step-by-step</h3>
             <span className="mono">
-              {doneSteps}/{recipe.steps.length} DONE
+              {doneSteps}/{recipe.steps.length} Done
             </span>
           </div>
           <ol className="recipe-steps">
@@ -187,7 +187,7 @@ export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
 
         <div className="recipe-modal-foot">
           <button type="button" className="btn btn-primary" onClick={onClose}>
-            DONE COOKING
+            Done Cooking
           </button>
         </div>
       </div>

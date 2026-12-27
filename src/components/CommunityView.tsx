@@ -266,7 +266,7 @@ export function CommunityView({
       <div className="panel-header">
         <div className="panel-title">
           <Users size={16} />
-          <span>DIET PILOT Ø COMMUNITY // PROGRESS &amp; Q&amp;A</span>
+          <span>Diet Pilot 0 Community · Progress &amp; Q&amp;A</span>
         </div>
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -278,7 +278,7 @@ export function CommunityView({
             >
               <FileCheck2 size={13} />
               <span>
-                MEDIA RELEASE SIGNED · {mediaRelease.signerFullName.toUpperCase()} (
+                Media Release Signed · {mediaRelease.signerFullName} (
                 {formatShortDate(mediaRelease.signedAtIso)})
               </span>
             </button>
@@ -289,7 +289,7 @@ export function CommunityView({
               onClick={() => setShowReleaseModal(true)}
             >
               <ShieldCheck size={13} />
-              MEDIA RELEASE STATUS: UNSIGNED
+              Media Release Status: Unsigned
             </button>
           )}
         </div>
@@ -310,7 +310,7 @@ export function CommunityView({
               }}
             >
               <TrendingUp size={13} />
-              PROGRESS UPDATE
+              Progress Update
             </button>
             <button
               type="button"
@@ -323,12 +323,12 @@ export function CommunityView({
               }}
             >
               <HelpCircle size={13} />
-              ASK A QUESTION
+              Ask a Question
             </button>
           </div>
 
           <label className="community-handle-field">
-            <span className="mono">HANDLE</span>
+            <span className="mono">Handle</span>
             <input
               type="text"
               className="input community-handle-input"
@@ -343,7 +343,7 @@ export function CommunityView({
           <>
             <div className="community-meta-row">
               <label className="community-inline-field">
-                <span className="mono">WEEK # (OPTIONAL)</span>
+                <span className="mono">Week # (Optional)</span>
                 <input
                   type="number"
                   min={1}
@@ -354,7 +354,7 @@ export function CommunityView({
                 />
               </label>
               <div className="community-inline-field" style={{ flex: 2 }}>
-                <span className="mono">GOAL TAG</span>
+                <span className="mono">Goal Tag</span>
                 <div className="community-tag-row">
                   {GOAL_TAGS.map((tag) => (
                     <button
@@ -382,7 +382,7 @@ export function CommunityView({
             <div className="community-photo-bar">
               <label className="btn btn-secondary btn-sm community-upload-label">
                 <Camera size={14} />
-                <span>{hasPhotoAttached ? "CHANGE PROGRESS PHOTO" : "UPLOAD PROGRESS PHOTO"}</span>
+                <span>{hasPhotoAttached ? "Change Progress Photo" : "Upload Progress Photo"}</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -402,12 +402,12 @@ export function CommunityView({
                   }}
                 >
                   <Trash2 size={13} />
-                  REMOVE PHOTO
+                  Remove Photo
                 </button>
               )}
 
               <span className="mono" style={{ fontSize: "0.68rem", color: "#3A3A3A" }}>
-                PHOTO POSTS REQUIRE SIGNED MEDIA RELEASE ({MEDIA_RELEASE_VERSION})
+                Photo Posts Require Signed Media Release ({MEDIA_RELEASE_VERSION})
               </span>
             </div>
 
@@ -420,13 +420,13 @@ export function CommunityView({
                 />
                 <div className="community-photo-preview-info">
                   <div className="mono" style={{ fontSize: "0.74rem", color: "#000000" }}>
-                    ATTACHED: {photoFileName || "progress-photo.jpg"}
+                    Attached: {photoFileName || "progress-photo.jpg"}
                   </div>
                   {releaseStatus.valid && mediaRelease ? (
                     <div className="media-release-pill signed" style={{ alignSelf: "flex-start" }}>
                       <Check size={12} />
                       <span>
-                        MEDIA RELEASE SIGNED BY {mediaRelease.signerFullName.toUpperCase()}
+                        Media Release Signed by {mediaRelease.signerFullName}
                       </span>
                     </div>
                   ) : (
@@ -440,7 +440,7 @@ export function CommunityView({
                         onClick={() => setShowReleaseModal(true)}
                       >
                         <ShieldCheck size={14} />
-                        REVIEW &amp; SIGN MEDIA RELEASE
+                        Review &amp; sign media release
                       </button>
                     </div>
                   )}
@@ -451,7 +451,7 @@ export function CommunityView({
         ) : (
           <>
             <div className="community-inline-field">
-              <span className="mono">TOPIC</span>
+              <span className="mono">Topic</span>
               <div className="community-tag-row">
                 {QUESTION_TOPICS.map((topic) => (
                   <button
@@ -498,8 +498,8 @@ export function CommunityView({
         <div className="community-composer-footer">
           <span className="mono" style={{ fontSize: "0.7rem", color: "#3A3A3A" }}>
             {photoBlockedByRelease
-              ? "PUBLISHING LOCKED UNTIL MEDIA RELEASE IS SIGNED"
-              : "POSTS, REPLIES & RELEASE STATUS SAVE LOCALLY"}
+              ? "Publishing Locked Until Media Release Is Signed"
+              : "Posts, Replies & Release Status Save Locally"}
           </span>
 
           <button
@@ -508,7 +508,7 @@ export function CommunityView({
             disabled={photoBlockedByRelease}
           >
             <Send size={13} />
-            {composerKind === "progress" ? "PUBLISH PROGRESS" : "POST QUESTION"}
+            {composerKind === "progress" ? "Publish Progress" : "Post Question"}
           </button>
         </div>
       </form>
@@ -517,14 +517,14 @@ export function CommunityView({
       <div className="community-filter-bar">
         {(
           [
-            { id: "all", label: `ALL (${posts.length})` },
+            { id: "all", label: `All (${posts.length})` },
             {
               id: "progress",
-              label: `PROGRESS (${posts.filter((p) => p.kind === "progress").length})`,
+              label: `Progress (${posts.filter((p) => p.kind === "progress").length})`,
             },
             {
               id: "question",
-              label: `QUESTIONS (${posts.filter((p) => p.kind === "question").length})`,
+              label: `Questions (${posts.filter((p) => p.kind === "question").length})`,
             },
           ] as { id: CommunityFilter; label: string }[]
         ).map((tab) => (
@@ -548,16 +548,16 @@ export function CommunityView({
               <div className="community-post-header">
                 <div className="community-post-badges">
                   <span className="badge badge-solid">
-                    {post.kind === "progress" ? "PROGRESS" : "QUESTION"}
+                    {post.kind === "progress" ? "Progress" : "Question"}
                   </span>
                   {post.weekNumber && (
-                    <span className="badge">WEEK {post.weekNumber}</span>
+                    <span className="badge">Week {post.weekNumber}</span>
                   )}
                   {post.goalTag && (
-                    <span className="badge">{post.goalTag.toUpperCase()}</span>
+                    <span className="badge">{post.goalTag}</span>
                   )}
                   {post.topic && (
-                    <span className="badge">{post.topic.toUpperCase()}</span>
+                    <span className="badge">{post.topic}</span>
                   )}
                 </div>
 
@@ -583,7 +583,7 @@ export function CommunityView({
                     <div className="community-post-release-stamp mono">
                       <FileCheck2 size={12} />
                       <span>
-                        MEDIA RELEASE SIGNED ({post.mediaRelease.version}) ·{" "}
+                        Media Release Signed ({post.mediaRelease.version}) ·{" "}
                         {post.mediaRelease.signerFullName} ·{" "}
                         {formatDateTime(post.mediaRelease.signedAtIso)}
                       </span>
@@ -599,7 +599,7 @@ export function CommunityView({
                   onClick={() => setPosts((prev) => togglePostUpvote(prev, post.id))}
                 >
                   <ArrowUp size={13} />
-                  <span>SUPPORT ({post.upvotes})</span>
+                  <span>Support ({post.upvotes})</span>
                 </button>
 
                 <button
@@ -610,7 +610,7 @@ export function CommunityView({
                   }
                 >
                   <MessageSquare size={13} />
-                  <span>REPLIES ({post.replies.length})</span>
+                  <span>Replies ({post.replies.length})</span>
                 </button>
               </div>
 
@@ -644,7 +644,7 @@ export function CommunityView({
                         }
                       />
                       <button type="submit" className="btn btn-primary btn-sm">
-                        REPLY
+                        Reply
                       </button>
                     </form>
                   )}
@@ -667,10 +667,10 @@ export function CommunityView({
             <div className="modal-header">
               <div>
                 <div className="mono" style={{ fontSize: "0.68rem", color: "#3A3A3A" }}>
-                  AGREEMENT // {MEDIA_RELEASE_VERSION}
+                  Agreement // {MEDIA_RELEASE_VERSION}
                 </div>
                 <h2 id="media-release-title" className="display" style={{ fontSize: "1.2rem", marginTop: 4 }}>
-                  PHOTO &amp; MARKETING MEDIA RELEASE AGREEMENT
+                  Photo &amp; marketing media release agreement
                 </h2>
               </div>
               <button
@@ -687,7 +687,7 @@ export function CommunityView({
               <div className="community-alert success" style={{ marginBottom: 14 }}>
                 <FileCheck2 size={14} style={{ flexShrink: 0 }} />
                 <span>
-                  SIGNED BY <strong>{mediaRelease.signerFullName}</strong> ON{" "}
+                  Signed by <strong>{mediaRelease.signerFullName}</strong> On{" "}
                   {formatDateTime(mediaRelease.signedAtIso)} ({mediaRelease.version})
                 </span>
               </div>
@@ -695,7 +695,7 @@ export function CommunityView({
 
             <div className="release-summary-box">
               <div className="mono" style={{ fontSize: "0.7rem", color: "#000000", marginBottom: 6 }}>
-                PLAIN-LANGUAGE SUMMARY
+                Plain-language Summary
               </div>
               <ul>
                 {MEDIA_RELEASE_SUMMARY.map((line) => (
@@ -734,7 +734,7 @@ export function CommunityView({
               </label>
 
               <label className="quiz-number-field">
-                <span>TYPED FULL LEGAL NAME (E-SIGNATURE)</span>
+                <span>Typed Full Legal Name (E-signature)</span>
                 <input
                   type="text"
                   placeholder="Type your full name to sign..."
@@ -756,7 +756,7 @@ export function CommunityView({
                   className="btn btn-secondary btn-sm"
                   onClick={() => setShowReleaseModal(false)}
                 >
-                  CANCEL
+                  Cancel
                 </button>
                 <button
                   type="submit"
@@ -768,7 +768,7 @@ export function CommunityView({
                   }
                 >
                   <ShieldCheck size={14} />
-                  {releaseStatus.valid ? "UPDATE E-SIGNATURE" : "SIGN MEDIA RELEASE"}
+                  {releaseStatus.valid ? "Update E-signature" : "Sign Media Release"}
                 </button>
               </div>
             </form>

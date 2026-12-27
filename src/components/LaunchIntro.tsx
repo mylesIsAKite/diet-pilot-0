@@ -158,7 +158,7 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
           />
           <div className="launch-status">
             <span className="launch-status-line" />
-            <span>UNLOCKED</span>
+            <span>Let's go!</span>
             <span className="launch-status-line" />
           </div>
         </div>
@@ -166,7 +166,7 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
 
       <div className="launch-flash" />
 
-      <div className="launch-skip-hint">TAP TO SKIP</div>
+      <div className="launch-skip-hint">Tap to skip</div>
     </div>
   );
 }

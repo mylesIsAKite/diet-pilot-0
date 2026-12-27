@@ -24,6 +24,7 @@ import { MealPlanView } from "./components/MealPlanView";
 import { MuscleExplorer } from "./components/MuscleExplorer";
 import { OnboardingQuiz } from "./components/OnboardingQuiz";
 import { ProgressView } from "./components/ProgressView";
+import { PilotMascot } from "./components/PilotMascot";
 import { buildGroceryList } from "./lib/groceryCart";
 import { generateWeeklyPlan } from "./lib/mealGenerator";
 import {
@@ -126,7 +127,14 @@ export function App() {
   };
 
   return (
-    <div>
+    <div className="app-root">
+      {/* Soft animated pastel background blobs */}
+      <div className="bg-blobs" aria-hidden="true">
+        <span className="bg-blob bg-blob-coral" />
+        <span className="bg-blob bg-blob-mint" />
+        <span className="bg-blob bg-blob-yellow" />
+      </div>
+
       {/* Launch unlock animation — plays on fresh load */}
       {showLaunchIntro && (
         <LaunchIntro onComplete={() => setShowLaunchIntro(false)} />
@@ -141,6 +149,7 @@ export function App() {
             style={{ background: "none", border: "none", cursor: "pointer" }}
             onClick={() => openView("landing")}
           >
+            <PilotMascot size={40} className="brand-mascot" title="Diet Pilot 0 mascot" />
             <img
               src="/logo-wordmark.png"
               alt="DIET PILOT Ø"
@@ -155,7 +164,7 @@ export function App() {
               onClick={() => openView("landing")}
             >
               <Home size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              HOME
+              Home
             </button>
             <button
               type="button"
@@ -163,7 +172,7 @@ export function App() {
               onClick={() => openView("quiz")}
             >
               <Sparkles size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              QUIZ
+              Quiz
             </button>
             <button
               type="button"
@@ -171,7 +180,7 @@ export function App() {
               onClick={() => openView("meals")}
             >
               <Utensils size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              MEALS ({plan.meals.length})
+              Meals ({plan.meals.length})
             </button>
             <button
               type="button"
@@ -179,7 +188,7 @@ export function App() {
               onClick={() => openView("cart")}
             >
               <ShoppingCart size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              CART (${groceryList.estimatedTotalUsd.toFixed(0)})
+              Cart (${groceryList.estimatedTotalUsd.toFixed(0)})
             </button>
             <button
               type="button"
@@ -187,7 +196,7 @@ export function App() {
               onClick={() => openView("muscles")}
             >
               <Activity size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              MUSCLE MAP
+              Muscle Map
             </button>
             <button
               type="button"
@@ -195,7 +204,7 @@ export function App() {
               onClick={() => openView("calories")}
             >
               <Flame size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              CALORIES
+              Calories
             </button>
             <button
               type="button"
@@ -203,7 +212,7 @@ export function App() {
               onClick={() => openView("progress")}
             >
               <TrendingUp size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              PROGRESS
+              Progress
             </button>
             <button
               type="button"
@@ -211,7 +220,7 @@ export function App() {
               onClick={() => openView("community")}
             >
               <Users size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              COMMUNITY
+              Community
             </button>
             <button
               type="button"
@@ -219,12 +228,12 @@ export function App() {
               onClick={() => openView("tiers")}
             >
               <PhoneCall size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
-              COACHING
+              Coaching
             </button>
           </nav>
 
           <div className="tier-switcher" role="group" aria-label="Live Tier Switcher">
-            <span className="tier-switcher-label">TIER:</span>
+            <span className="tier-switcher-label">Tier:</span>
             {TIER_ORDER.map((id) => {
               const t = TIERS[id];
               return (
@@ -234,7 +243,7 @@ export function App() {
                   className={`tier-pill ${profile.activeTier === id ? "active" : ""}`}
                   onClick={() => handleSelectTier(id)}
                 >
-                  {t.name.toUpperCase()}
+                  {t.name}
                 </button>
               );
             })}
@@ -370,9 +379,17 @@ export function App() {
         </main>
       )}
 
-      <footer className="container footer">
-        <span>DIET PILOT 0 // PURE MONOCHROME NUTRITION &amp; TRAINING ENGINE</span>
-        <span>AUTOMATIC WEEKLY INSTACART &amp; DOORDASH GROCERY DELIVERY</span>
+      <footer className="footer">
+        <div className="container footer-inner">
+          <div className="footer-brand">
+            <PilotMascot size={56} className="footer-mascot" title="Diet Pilot 0 mascot" />
+            <div>
+              <div className="footer-name">Diet Pilot 0</div>
+              <div className="footer-tag">Friendly meal plans, tracking &amp; beginner workouts</div>
+            </div>
+          </div>
+          <span className="footer-delivery">Automatic weekly Instacart &amp; DoorDash grocery delivery</span>
+        </div>
       </footer>
     </div>
   );

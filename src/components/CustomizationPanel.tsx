@@ -74,9 +74,9 @@ export function CustomizationPanel({
       <div className="panel-header">
         <div className="panel-title">
           <Sliders size={15} />
-          <span>PILOT PARAMETERS</span>
+          <span>Your plan settings</span>
         </div>
-        <span className="badge">LIVE</span>
+        <span className="badge">Live</span>
       </div>
 
       {/* Goal */}
@@ -141,10 +141,10 @@ export function CustomizationPanel({
       {/* Meals Per Week */}
       <div className="field-group">
         <div className="field-label">
-          <span>Weekly Volume Calibrator</span>
+          <span>Weekly meals</span>
           <span className="field-value">
             {profile.mealsPerWeek} meals{" "}
-            {profile.mealsPerWeek > PRO_MEAL_LIMIT ? "(BULK)" : "(PRO)"}
+            {profile.mealsPerWeek > PRO_MEAL_LIMIT ? "(Bulk)" : "(Pro)"}
           </span>
         </div>
         <input
@@ -167,8 +167,8 @@ export function CustomizationPanel({
           }}
         >
           <span>3</span>
-          <span>15 PRO ($14.99) → 16+ BULK ($24.99)</span>
-          <span>21 (FULL WK)</span>
+          <span>15 Pro ($14.99) → 16+ Bulk ($24.99)</span>
+          <span>21 (Full Wk)</span>
         </div>
       </div>
 
@@ -203,7 +203,7 @@ export function CustomizationPanel({
               className={`chip ${profile.allergies.includes(a) ? "selected" : ""}`}
               onClick={() => toggleAllergy(a)}
             >
-              NO {a}
+              No {a}
             </button>
           ))}
         </div>
@@ -392,7 +392,7 @@ export function CustomizationPanel({
         >
           <div>
             <div className="toggle-row-title">
-              Beginner: {profile.beginnerMode ? "ON" : "OFF"}
+              Beginner: {profile.beginnerMode ? "On" : "Off"}
             </div>
             <div className="toggle-row-sub">
               Extra beginner guidance, simpler workouts &amp; guided machines

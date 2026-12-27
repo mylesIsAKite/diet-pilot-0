@@ -20,15 +20,15 @@ describe("Calorie tracker component wiring", () => {
   it("renders the tracker with goal, progress, quick add, log, delete, and reset controls", () => {
     expect(tracker).not.toBe("");
     for (const needle of [
-      "CALORIE &amp; MACRO TRACKER",
-      "DAILY CALORIE GOAL",
+      "Calorie &amp; Macro Tracker",
+      "Daily Calorie Goal",
       'role="progressbar"',
-      "QUICK ADD",
-      "FROM YOUR DIET PILOT 0 PLAN",
-      "HIGH-PROTEIN BEGINNER STAPLES",
+      "Quick Add",
+      "From Your Diet Pilot 0 Plan",
+      "High-protein Beginner Staples",
       "MEAL_SLOT_LABELS[slot]",
-      "TODAY&apos;S LOG",
-      "RESET DAY",
+      "Today&apos;s log",
+      "Reset Day",
       "Delete entry",
       "saveCalorieTrackerState",
     ]) {
@@ -37,14 +37,23 @@ describe("Calorie tracker component wiring", () => {
   });
 
   it("adds a CALORIES nav item and view to the app", () => {
-    expect(appSource).toContain("CALORIES");
+    expect(appSource).toContain("Calories");
     expect(appSource).toContain("<CalorieTrackerView");
     expect(appSource).toContain('| "calories"');
   });
 
+  it("features the Pilot mascot and the playful landing sections", () => {
+    expect(landing).toContain("<PilotMascot");
+    expect(landing).toContain("How it works");
+    expect(landing).toContain("Why people love it");
+    expect(landing).toContain('<details className="faq-item"');
+    expect(landing).toContain("$14.99/mo");
+    expect(appSource).toContain("bg-blob-coral");
+  });
+
   it("surfaces the built-in calorie & macro tracker on the landing page", () => {
     expect(landing).toContain("Calorie &amp; Macro Tracker");
-    expect(landing).toContain("OPEN CALORIE TRACKER");
+    expect(landing).toContain("Open Calorie Tracker");
     expect(landing).toContain('onOpenSection("calories")');
     expect(landing).toContain("Automatic Weekly Groceries");
     expect(landing).toContain("Beginner Workouts");

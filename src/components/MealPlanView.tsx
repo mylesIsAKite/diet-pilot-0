@@ -141,7 +141,7 @@ export function MealPlanView({
       <div className="panel-header">
         <div className="panel-title">
           <Utensils size={16} />
-          <span>EATING SYSTEM // ROTATING MEAL PLAN</span>
+          <span>Your rotating meal plan</span>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button
@@ -152,7 +152,7 @@ export function MealPlanView({
             title={locked ? "Unlock plan to shuffle" : undefined}
           >
             <Shuffle size={13} />
-            SHUFFLE MEAL
+            Shuffle Meal
           </button>
           <button
             type="button"
@@ -162,14 +162,14 @@ export function MealPlanView({
             title={locked ? "Unlock plan to rotate" : undefined}
           >
             <RefreshCw size={13} />
-            ROTATE WEEK
+            Rotate Week
           </button>
           <button
             type="button"
             className="btn btn-secondary btn-sm"
             onClick={onOpenCart}
           >
-            AUTO-DELIVERY CART
+            Auto-delivery Cart
           </button>
           {locked ? (
             <button
@@ -178,7 +178,7 @@ export function MealPlanView({
               onClick={onUnlockPlan}
             >
               <LockOpen size={14} />
-              UNLOCK PLAN
+              Unlock Plan
             </button>
           ) : (
             <button
@@ -187,7 +187,7 @@ export function MealPlanView({
               onClick={() => onLockPlan(slotIdx)}
             >
               <Lock size={14} />
-              LOCK PLAN
+              Lock Plan
             </button>
           )}
         </div>
@@ -197,14 +197,14 @@ export function MealPlanView({
         <div className="plan-locked-strip" role="status">
           <span className="plan-locked-pill">
             <Lock size={13} />
-            PLAN LOCKED
+            Plan Locked
           </span>
           <span className="plan-locked-text">
-            WEEKLY MENU LOCKED — READY FOR AUTOMATIC WEEKLY DELIVERY
+            Weekly Menu Locked — Ready for Automatic Weekly Delivery
           </span>
           {planLock.lockedAtIso && (
             <span className="mono plan-locked-time">
-              LOCKED {new Date(planLock.lockedAtIso).toLocaleString("en-US", {
+              Locked {new Date(planLock.lockedAtIso).toLocaleString("en-US", {
                 month: "short",
                 day: "numeric",
                 hour: "numeric",
@@ -219,19 +219,19 @@ export function MealPlanView({
       <div className="macro-strip">
         <div className="macro-card">
           <div className="macro-val">{macros.dailyCalories}</div>
-          <div className="macro-sub">DAILY KCAL ({macros.perMealCalories}/MEAL)</div>
+          <div className="macro-sub">Daily kcal ({macros.perMealCalories}/meal)</div>
         </div>
         <div className="macro-card">
           <div className="macro-val">{macros.dailyProteinG}g</div>
-          <div className="macro-sub">PROTEIN ({macros.perMealProteinG}g/MEAL)</div>
+          <div className="macro-sub">Protein ({macros.perMealProteinG}g/meal)</div>
         </div>
         <div className="macro-card">
           <div className="macro-val">{macros.dailyCarbsG}g</div>
-          <div className="macro-sub">CARBS ({macros.perMealCarbsG}g/MEAL)</div>
+          <div className="macro-sub">Carbs ({macros.perMealCarbsG}g/meal)</div>
         </div>
         <div className="macro-card">
           <div className="macro-val">{macros.dailyFatG}g</div>
-          <div className="macro-sub">FATS ({macros.perMealFatG}g/MEAL)</div>
+          <div className="macro-sub">Fats ({macros.perMealFatG}g/meal)</div>
         </div>
       </div>
 
@@ -240,9 +240,9 @@ export function MealPlanView({
         <div className="eating-system-top">
           <div>
             <div className="mono" style={{ fontSize: "0.72rem", color: "#3A3A3A" }}>
-              EATING SYSTEM // TAP ANY SLOT TO SWAP LIVE ·{" "}
+              Eating System // Tap Any Slot to Swap Live ·{" "}
               {plan.filteredBaseVariations.toLocaleString()} BASE /{" "}
-              {plan.filteredFormatVariations.toLocaleString()} FORMAT VARIATIONS
+              {plan.filteredFormatVariations.toLocaleString()} Format Variations
             </div>
             <h3 className="display" style={{ fontSize: "1.08rem", marginTop: 4 }}>
               {activeSauce.name} {activeProtein.name} {activeFormat.label}
@@ -255,7 +255,7 @@ export function MealPlanView({
               onClick={openComboRecipe}
             >
               <BookOpen size={13} />
-              RECIPE
+              Recipe
             </button>
             <button
               type="button"
@@ -265,7 +265,7 @@ export function MealPlanView({
               title={locked ? "Unlock plan to shuffle" : undefined}
             >
               {locked ? <Lock size={13} /> : <Shuffle size={13} />}
-              {locked ? "PLAN LOCKED" : "SHUFFLE MEAL"}
+              {locked ? "Plan Locked" : "Shuffle Meal"}
             </button>
           </div>
         </div>
@@ -278,7 +278,7 @@ export function MealPlanView({
             disabled={locked}
             aria-disabled={locked}
           >
-            <span className="slot-swap-kicker">{locked ? "PROTEIN · LOCKED" : "PROTEIN · TAP TO SWAP"}</span>
+            <span className="slot-swap-kicker">{locked ? "Protein · Locked" : "Protein · Tap to Swap"}</span>
             <span className="slot-swap-val">{activeProtein.name}</span>
           </button>
           <button
@@ -288,7 +288,7 @@ export function MealPlanView({
             disabled={locked}
             aria-disabled={locked}
           >
-            <span className="slot-swap-kicker">{locked ? "VEGGIE · LOCKED" : "VEGGIE · TAP TO SWAP"}</span>
+            <span className="slot-swap-kicker">{locked ? "Veggie · Locked" : "Veggie · Tap to Swap"}</span>
             <span className="slot-swap-val">{activeVeggie.name}</span>
           </button>
           <button
@@ -298,7 +298,7 @@ export function MealPlanView({
             disabled={locked}
             aria-disabled={locked}
           >
-            <span className="slot-swap-kicker">{locked ? "CARB · LOCKED" : "CARB · TAP TO SWAP"}</span>
+            <span className="slot-swap-kicker">{locked ? "Carb · Locked" : "Carb · Tap to Swap"}</span>
             <span className="slot-swap-val">{activeCarb.name}</span>
           </button>
           <button
@@ -308,20 +308,20 @@ export function MealPlanView({
             disabled={locked}
             aria-disabled={locked}
           >
-            <span className="slot-swap-kicker">{locked ? "SAUCE · LOCKED" : "SAUCE · TAP TO SWAP"}</span>
+            <span className="slot-swap-kicker">{locked ? "Sauce · Locked" : "Sauce · Tap to Swap"}</span>
             <span className="slot-swap-val">{activeSauce.name}</span>
           </button>
         </div>
 
         <div className="eating-system-foot mono">
           <span>
-            TARGET PER MEAL: {macros.perMealCalories} KCAL · P {macros.perMealProteinG}G · C{" "}
-            {macros.perMealCarbsG}G · F {macros.perMealFatG}G
+            Target per Meal: {macros.perMealCalories} kcal · P {macros.perMealProteinG}g · C{" "}
+            {macros.perMealCarbsG}g · F {macros.perMealFatG}g
           </span>
           <span className="badge">
             {basketSummary.mode === "budget"
-              ? `SMART BUDGET BASKET · ${basketSummary.uniqueIngredientCount} ITEMS`
-              : `VARIETY MODE · ${basketSummary.uniqueIngredientCount} ITEMS`}
+              ? `Smart Budget Basket · ${basketSummary.uniqueIngredientCount} Items`
+              : `Variety Mode · ${basketSummary.uniqueIngredientCount} Items`}
           </span>
         </div>
       </div>
@@ -355,7 +355,7 @@ export function MealPlanView({
         >
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span className={`badge ${includeWeeklyDessert ? "badge-solid" : ""}`}>
-              WEEKLY HEALTHY DESSERT: {includeWeeklyDessert ? "ON" : "OFF"}
+              Weekly Healthy Dessert: {includeWeeklyDessert ? "On" : "Off"}
             </span>
             {includeWeeklyDessert && weeklyDessert && (
               <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
@@ -368,7 +368,7 @@ export function MealPlanView({
             className="btn btn-secondary btn-sm"
             onClick={onToggleDessert}
           >
-            {includeWeeklyDessert ? "TURN OFF DESSERT" : "ADD WEEKLY DESSERT"}
+            {includeWeeklyDessert ? "Turn Off Dessert" : "Add Weekly Dessert"}
           </button>
         </div>
 
@@ -419,12 +419,12 @@ export function MealPlanView({
               }
             >
               <BookOpen size={13} />
-              RECIPE
+              Recipe
             </button>
           </div>
         ) : (
           <p className="mono" style={{ fontSize: "0.74rem", color: "#3A3A3A", marginTop: 10 }}>
-            EXCLUDED FROM THIS WEEK&apos;S PLAN &amp; AUTOMATIC GROCERY ORDER — MEALS ONLY.
+            Excluded from this week&apos;s plan &amp; automatic grocery order — meals only.
           </p>
         )}
       </div>
@@ -449,11 +449,11 @@ export function MealPlanView({
         >
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span className={`badge ${includeOnTheGoSnacks ? "badge-solid" : ""}`}>
-              ON-THE-GO SNACKS: {includeOnTheGoSnacks ? "ON" : "OFF"}
+              On-the-go Snacks: {includeOnTheGoSnacks ? "On" : "Off"}
             </span>
             {includeOnTheGoSnacks && (
               <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
-                GRAB-AND-GO + QUICK MAKE-AND-TAKE · ROTATING WEEKLY
+                Grab-and-go + Quick Make-and-take · Rotating Weekly
               </span>
             )}
           </div>
@@ -462,7 +462,7 @@ export function MealPlanView({
             className="btn btn-secondary btn-sm"
             onClick={onToggleSnacks}
           >
-            {includeOnTheGoSnacks ? "TURN OFF SNACKS" : "ADD ON-THE-GO SNACKS"}
+            {includeOnTheGoSnacks ? "Turn Off Snacks" : "Add On-the-go Snacks"}
           </button>
         </div>
 
@@ -489,7 +489,7 @@ export function MealPlanView({
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                   <span className="badge">
-                    {snack.kind === "grab_and_go" ? "GRAB-AND-GO" : "QUICK MAKE-AND-TAKE"}
+                    {snack.kind === "grab_and_go" ? "Grab-and-go" : "Quick Make-and-take"}
                   </span>
                   <span className="mono" style={{ fontSize: "0.72rem", color: "#2E2E2E" }}>
                     {snack.servingLabel} · ${snack.estimatedCostPerServingUsd.toFixed(2)}
@@ -517,14 +517,14 @@ export function MealPlanView({
                   }
                 >
                   <BookOpen size={13} />
-                  RECIPE
+                  Recipe
                 </button>
               </div>
             ))}
           </div>
         ) : (
           <p className="mono" style={{ fontSize: "0.74rem", color: "#3A3A3A", marginTop: 10 }}>
-            EXCLUDED FROM THIS WEEK&apos;S PLAN &amp; AUTOMATIC GROCERY ORDER — MEALS ONLY.
+            Excluded from this week&apos;s plan &amp; automatic grocery order — meals only.
           </p>
         )}
       </div>
@@ -571,7 +571,7 @@ export function MealPlanView({
               onClick={() => openMealRecipe(meal)}
             >
               <BookOpen size={13} />
-              RECIPE
+              Recipe
             </button>
           </article>
         ))}
