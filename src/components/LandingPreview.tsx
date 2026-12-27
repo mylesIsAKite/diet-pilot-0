@@ -1,7 +1,9 @@
 import {
   ArrowRight,
+  Activity,
   BookOpen,
   Check,
+  Flame,
   RefreshCw,
   Shuffle,
   Sliders,
@@ -34,7 +36,7 @@ interface LandingPreviewProps {
   onChangeProfile: (next: UserProfile) => void;
   onRotateMenu: () => void;
   onSelectTier: (tier: TierId) => void;
-  onOpenSection: (section: "quiz" | "meals" | "cart" | "muscles") => void;
+  onOpenSection: (section: "quiz" | "meals" | "cart" | "muscles" | "calories") => void;
 }
 
 const PACE_CARDS: { id: Pace; title: string; desc: string }[] = [
@@ -124,9 +126,10 @@ export function LandingPreview({
               </h1>
               <p className="hero-subtitle">
                 Macro-matched weekly meal plans, rotating healthy desserts &amp;
-                on-the-go snacks, and automatic weekly Instacart &amp; DoorDash
-                grocery delivery — link your card once and groceries order
-                automatically every week with no clicking required.
+                on-the-go snacks, a built-in calorie &amp; macro tracker, beginner
+                workouts, and automatic weekly Instacart &amp; DoorDash grocery
+                delivery — link your card once and groceries order automatically
+                every week with no clicking required.
               </p>
 
               <form
@@ -168,6 +171,14 @@ export function LandingPreview({
                 >
                   TAKE 60-SEC QUIZ
                   <ArrowRight size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => onOpenSection("calories")}
+                >
+                  <Flame size={15} />
+                  CALORIE TRACKER
                 </button>
               </div>
             </div>
@@ -247,6 +258,81 @@ export function LandingPreview({
                   <div className="stat-label">INSTACART · DOORDASH</div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BUILT-IN FEATURES STRIP */}
+      <section id="built-in-features" className="lp-section" aria-label="What Diet Pilot 0 includes">
+        <div className="container">
+          <div className="lp-section-head">
+            <div>
+              <div className="lp-section-num">BUILT IN // EVERYTHING IN ONE PILOT</div>
+              <h2 className="lp-section-title">Plan, Track &amp; Train</h2>
+            </div>
+            <span className="badge">INCLUDES CALORIE &amp; MACRO TRACKER</span>
+          </div>
+
+          <div className="lp-feature-grid">
+            <div className="lp-feature-card">
+              <span className="lp-feature-icon">
+                <Flame size={18} />
+              </span>
+              <div className="lp-feature-title">Calorie &amp; Macro Tracker</div>
+              <p className="lp-feature-copy">
+                A judgment-free daily log with one-tap presets, your plan-linked
+                calorie goal, and protein, carb, and fat totals. Log a meal in
+                about two seconds.
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => onOpenSection("calories")}
+              >
+                OPEN CALORIE TRACKER
+                <ArrowRight size={13} />
+              </button>
+            </div>
+
+            <div className="lp-feature-card">
+              <span className="lp-feature-icon">
+                <Truck size={18} />
+              </span>
+              <div className="lp-feature-title">Automatic Weekly Groceries</div>
+              <p className="lp-feature-copy">
+                Link your card once and your macro-matched groceries order
+                automatically every week through Instacart or DoorDash, with
+                zero clicking.
+              </p>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => onOpenSection("cart")}
+              >
+                SEE AUTO-ORDER CART
+                <ArrowRight size={13} />
+              </button>
+            </div>
+
+            <div className="lp-feature-card">
+              <span className="lp-feature-icon">
+                <Activity size={18} />
+              </span>
+              <div className="lp-feature-title">Beginner Workouts &amp; Muscle Map</div>
+              <p className="lp-feature-copy">
+                Beginner-friendly workout tracks, an interactive muscle map, and
+                step-by-step exercise form guides so you always know what to do
+                next.
+              </p>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => onOpenSection("muscles")}
+              >
+                EXPLORE MUSCLE MAP
+                <ArrowRight size={13} />
+              </button>
             </div>
           </div>
         </div>

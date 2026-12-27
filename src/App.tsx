@@ -1,5 +1,6 @@
 import {
   Activity,
+  Flame,
   Home,
   PhoneCall,
   ShoppingCart,
@@ -9,6 +10,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { CalorieTrackerView } from "./components/CalorieTrackerView";
 import { CoachingPanel } from "./components/CoachingPanel";
 import {
   CommunityView,
@@ -38,6 +40,7 @@ type AppView =
   | "landing"
   | "quiz"
   | "meals"
+  | "calories"
   | "cart"
   | "muscles"
   | "progress"
@@ -188,6 +191,14 @@ export function App() {
             </button>
             <button
               type="button"
+              className={`tier-pill ${activeView === "calories" ? "active" : ""}`}
+              onClick={() => openView("calories")}
+            >
+              <Flame size={11} style={{ marginRight: 5, verticalAlign: "-1px" }} />
+              CALORIES
+            </button>
+            <button
+              type="button"
               className={`tier-pill ${activeView === "progress" ? "active" : ""}`}
               onClick={() => openView("progress")}
             >
@@ -258,6 +269,7 @@ export function App() {
       {/* Full Interactive App Workspace Views */}
       {(activeView === "meals" ||
         activeView === "cart" ||
+        activeView === "calories" ||
         activeView === "muscles" ||
         activeView === "progress" ||
         activeView === "community" ||
@@ -310,6 +322,10 @@ export function App() {
                       setProfile((prev) => ({ ...prev, preferredProvider }))
                     }
                   />
+                )}
+
+                {activeView === "calories" && (
+                  <CalorieTrackerView profile={profile} plan={plan} />
                 )}
 
                 {activeView === "muscles" && (
