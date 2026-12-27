@@ -1563,7 +1563,7 @@ select:focus {
 
 
 /* ==========================================================================
-   PILOT INTRO ANIMATION (~2.3s)
+   PILOT INTRO — CANNON GAG (~2.7s)
    ========================================================================== */
 
 .pilot-intro {
@@ -1578,7 +1578,7 @@ select:focus {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  animation: pilot-intro-exit 450ms cubic-bezier(0.6, 0, 0.3, 1) 1850ms both;
+  animation: pilot-intro-exit 350ms cubic-bezier(0.6, 0, 0.3, 1) 2350ms both;
 }
 
 .pilot-intro-skipping {
@@ -1587,7 +1587,7 @@ select:focus {
 
 @keyframes pilot-intro-exit {
   0% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.06); }
 }
 
 @keyframes pilot-intro-skip-fade {
@@ -1636,156 +1636,209 @@ select:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  width: min(92vw, 460px);
+  gap: 4px;
+  width: min(94vw, 760px);
 }
 
-.pilot-intro-flight {
-  position: relative;
-  width: min(80vw, 300px);
-  height: min(80vw, 300px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pilot-intro-trail {
-  position: absolute;
-  left: -34%;
-  top: -6%;
-  width: 120%;
+.pilot-cannon-scene {
+  width: 100%;
   height: auto;
+  max-height: min(62vh, 460px);
   overflow: visible;
+  display: block;
+}
+
+.pilot-cannon-body {
+  transform-box: fill-box;
+  transform-origin: 30% 80%;
+  animation: pilot-cannon-recoil 420ms cubic-bezier(0.2, 0.8, 0.3, 1.2) 450ms both;
+}
+
+@keyframes pilot-cannon-recoil {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  28% { transform: translate(-22px, 6px) rotate(-7deg); }
+  62% { transform: translate(6px, -2px) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.pilot-cannon-smoke {
   opacity: 0;
-  animation: pilot-trail 1500ms ease-out 120ms both;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pilot-cannon-smoke 620ms ease-out 460ms both;
 }
 
-.pilot-intro-trail path {
-  stroke-dasharray: 1 18;
-  animation: pilot-trail-draw 900ms ease-out 120ms both;
+@keyframes pilot-cannon-smoke {
+  0% { opacity: 0; transform: translate(0, 8px) scale(0.3); }
+  25% { opacity: 0.95; transform: translate(8px, -6px) scale(1); }
+  100% { opacity: 0; transform: translate(28px, -28px) scale(1.35); }
 }
 
-@keyframes pilot-trail {
+.pilot-cannon-pow {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pilot-cannon-pow 700ms cubic-bezier(0.2, 0.9, 0.3, 1.4) 450ms both;
+}
+
+@keyframes pilot-cannon-pow {
+  0% { opacity: 0; transform: scale(0.2) rotate(-18deg); }
+  30% { opacity: 1; transform: scale(1.12) rotate(6deg); }
+  62% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.86) rotate(8deg); }
+}
+
+.pilot-cannon-trail {
+  opacity: 0;
+  animation: pilot-cannon-trail 780ms ease-out 470ms both;
+}
+
+@keyframes pilot-cannon-trail {
   0% { opacity: 0; }
-  20% { opacity: 0.95; }
-  75% { opacity: 0.8; }
+  18% { opacity: 0.9; }
+  78% { opacity: 0.75; }
   100% { opacity: 0; }
 }
 
-.pilot-intro-mascot-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation:
-    pilot-swoop 650ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both,
-    pilot-hop 520ms ease-in-out 700ms 1 both;
-}
-
-.pilot-intro-mascot {
-  width: min(62vw, 230px);
-  height: auto;
-  display: block;
-  transform-origin: 50% 90%;
-  animation: pilot-wave-tilt 520ms ease-in-out 700ms 1 both;
-}
-
-@keyframes pilot-swoop {
-  0% { opacity: 0; transform: translate(-70vw, -46vh) rotate(-28deg) scale(0.55); }
-  55% { opacity: 1; transform: translate(4vw, 3vh) rotate(8deg) scale(1.04); }
-  75% { transform: translate(-1vw, -2.2vh) rotate(-4deg) scale(0.98); }
-  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
-}
-
-@keyframes pilot-hop {
-  0%, 100% { transform: translateY(0); }
-  35% { transform: translateY(-22px) scale(1.03, 0.98); }
-  60% { transform: translateY(0) scale(0.98, 1.02); }
-  80% { transform: translateY(-8px); }
-}
-
-@keyframes pilot-wave-tilt {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-7deg); }
-  55% { transform: rotate(6deg); }
-  80% { transform: rotate(-3deg); }
-}
-
-.pilot-intro-shadow {
-  width: 46%;
-  height: 12px;
-  margin-top: -6px;
-  border-radius: 50%;
-  background: rgba(26, 42, 74, 0.12);
-  animation: pilot-shadow 650ms ease-out both, pilot-shadow-hop 520ms ease-in-out 700ms 1 both;
-}
-
-@keyframes pilot-shadow {
-  0% { opacity: 0; transform: scale(0.4); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes pilot-shadow-hop {
-  0%, 100% { transform: scale(1); }
-  35% { transform: scale(0.78); opacity: 0.7; }
-}
-
-/* Cloud puffs on landing */
-.pilot-intro-cloud {
-  position: absolute;
-  bottom: 8%;
-  width: 54px;
-  height: 26px;
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 3px 0 rgba(26, 42, 74, 0.06);
+.pilot-cannon-pit {
   opacity: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: pilot-cannon-flight 700ms cubic-bezier(0.25, 0.55, 0.35, 1) 450ms both;
 }
 
-.pilot-intro-cloud::before,
-.pilot-intro-cloud::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: #ffffff;
+@keyframes pilot-cannon-flight {
+  0% { opacity: 0; transform: translate(228px, 176px) scale(0.72); }
+  8% { opacity: 1; transform: translate(251px, 144px) scale(1); }
+  20% { opacity: 1; transform: translate(289px, 107px) scale(1); }
+  30% { opacity: 1; transform: translate(323px, 87px) scale(1); }
+  40% { opacity: 1; transform: translate(358px, 78px) scale(1); }
+  50% { opacity: 1; transform: translate(394px, 80px) scale(1); }
+  60% { opacity: 1; transform: translate(430px, 93px) scale(1); }
+  70% { opacity: 1; transform: translate(465px, 118px) scale(1); }
+  80% { opacity: 1; transform: translate(498px, 155px) scale(1); }
+  90% { opacity: 1; transform: translate(528px, 205px) scale(1); }
+  100% { opacity: 0; transform: translate(556px, 268px) scale(0.92); }
 }
 
-.pilot-intro-cloud::before { width: 26px; height: 26px; left: 8px; top: -12px; }
-.pilot-intro-cloud::after { width: 20px; height: 20px; right: 8px; top: -8px; }
-
-.pilot-intro-cloud-1 { left: 2%; animation: pilot-puff-left 700ms ease-out 520ms both; }
-.pilot-intro-cloud-2 { right: 2%; animation: pilot-puff-right 700ms ease-out 540ms both; }
-.pilot-intro-cloud-3 { left: 40%; bottom: 2%; width: 40px; animation: pilot-puff-down 700ms ease-out 560ms both; }
-
-@keyframes pilot-puff-left {
-  0% { opacity: 0; transform: translate(30px, 0) scale(0.4); }
-  30% { opacity: 0.95; }
-  100% { opacity: 0; transform: translate(-34px, -10px) scale(1.15); }
+.pilot-cannon-avo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation:
+    pilot-avo-hit 400ms cubic-bezier(0.2, 0.8, 0.3, 1) 1150ms both,
+    pilot-avo-bounce 780ms cubic-bezier(0.2, 0.9, 0.25, 1.15) 1550ms both;
 }
 
-@keyframes pilot-puff-right {
-  0% { opacity: 0; transform: translate(-30px, 0) scale(0.4); }
-  30% { opacity: 0.95; }
-  100% { opacity: 0; transform: translate(34px, -10px) scale(1.15); }
+@keyframes pilot-avo-hit {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
+  35% { transform: translate(16px, 8px) rotate(11deg) scale(1.08, 0.84); }
+  70% { transform: translate(10px, 4px) rotate(7deg) scale(0.98, 1.04); }
+  100% { transform: translate(8px, 6px) rotate(8deg) scale(1.04, 0.9); }
 }
 
-@keyframes pilot-puff-down {
-  0% { opacity: 0; transform: translateY(-10px) scale(0.4); }
-  30% { opacity: 0.9; }
-  100% { opacity: 0; transform: translateY(18px) scale(1.1); }
+@keyframes pilot-avo-bounce {
+  0% { transform: translate(8px, 6px) rotate(8deg) scale(1.04, 0.9); }
+  38% { transform: translate(-2px, -42px) rotate(-5deg) scale(0.94, 1.1); }
+  62% { transform: translate(0, 8px) rotate(2deg) scale(1.06, 0.92); }
+  80% { transform: translate(0, -12px) rotate(-1deg) scale(0.98, 1.04); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
 }
 
-/* Sparkles */
+.pilot-cannon-seated {
+  opacity: 0;
+  animation: pilot-seated-in 160ms ease-out 1150ms both;
+}
+
+.pilot-cannon-hollow {
+  animation: pilot-hollow-out 120ms ease-out 1160ms both;
+}
+
+@keyframes pilot-seated-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pilot-hollow-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.pilot-cannon-impact {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pilot-impact 480ms ease-out 1150ms both;
+}
+
+@keyframes pilot-impact {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+.pilot-cannon-thump {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pilot-thump 620ms cubic-bezier(0.2, 0.9, 0.3, 1.4) 1160ms both;
+}
+
+@keyframes pilot-thump {
+  0% { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  28% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+  70% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-10px) scale(0.9); }
+}
+
+.pilot-cannon-eyes-smile,
+.pilot-cannon-mouth-smile {
+  opacity: 0;
+  animation: pilot-smile-in 220ms ease-out 1760ms both;
+}
+
+.pilot-cannon-eyes-wait,
+.pilot-cannon-mouth-wait {
+  animation: pilot-wait-out 180ms ease-out 1760ms both;
+}
+
+@keyframes pilot-smile-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pilot-wait-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.pilot-cannon-gleam {
+  animation: pilot-gleam 520ms ease-out 1820ms both;
+}
+
+@keyframes pilot-gleam {
+  0%, 100% { opacity: 0.85; }
+  40% { opacity: 1; stroke-width: 5; }
+}
+
+.pilot-cannon-cheek {
+  opacity: 0.55;
+  animation: pilot-cheek 280ms ease-out 1780ms both;
+}
+
+@keyframes pilot-cheek {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
 .pilot-intro-sparkle {
   position: absolute;
   opacity: 0;
-  transform-origin: center;
+  pointer-events: none;
 }
 
-.pilot-intro-sparkle-1 { width: 30px; height: 30px; left: 4%; top: 14%; color: #ffd93d; animation: pilot-sparkle 900ms ease-out 760ms both; }
-.pilot-intro-sparkle-2 { width: 22px; height: 22px; right: 2%; top: 6%; color: #ff6b6b; animation: pilot-sparkle 900ms ease-out 860ms both; }
-.pilot-intro-sparkle-3 { width: 18px; height: 18px; right: 10%; bottom: 22%; color: #4ecdc4; animation: pilot-sparkle 900ms ease-out 960ms both; }
-.pilot-intro-sparkle-4 { width: 16px; height: 16px; left: 12%; bottom: 30%; color: #ffd93d; animation: pilot-sparkle 900ms ease-out 1040ms both; }
+.pilot-intro-sparkle-1 { width: 28px; height: 28px; left: 62%; top: 8%; color: #ffd93d; animation: pilot-sparkle 800ms ease-out 1780ms both; }
+.pilot-intro-sparkle-2 { width: 20px; height: 20px; right: 4%; top: 18%; color: #ff6b6b; animation: pilot-sparkle 800ms ease-out 1880ms both; }
+.pilot-intro-sparkle-3 { width: 18px; height: 18px; right: 12%; top: 2%; color: #4ecdc4; animation: pilot-sparkle 800ms ease-out 1960ms both; }
 
 @keyframes pilot-sparkle {
   0% { opacity: 0; transform: scale(0) rotate(-40deg); }
@@ -1794,23 +1847,23 @@ select:focus {
   100% { opacity: 0; transform: scale(0.4) rotate(30deg); }
 }
 
-/* Title, tagline, progress */
 .pilot-intro-copy {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   text-align: center;
+  margin-top: -8px;
 }
 
 .pilot-intro-title {
   font-family: "Fredoka", "Nunito", system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  font-size: clamp(2.2rem, 7vw, 3.3rem);
   line-height: 1.05;
   color: #1a2a4a;
   opacity: 0;
-  animation: pilot-pop 520ms cubic-bezier(0.2, 0.9, 0.3, 1.4) 1150ms both;
+  animation: pilot-pop 480ms cubic-bezier(0.2, 0.9, 0.3, 1.4) 1720ms both;
 }
 
 .pilot-intro-zero {
@@ -1821,10 +1874,10 @@ select:focus {
 .pilot-intro-tagline {
   font-family: "Nunito", system-ui, sans-serif;
   font-weight: 800;
-  font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+  font-size: clamp(1.02rem, 3.4vw, 1.28rem);
   color: #3bb5ad;
   opacity: 0;
-  animation: pilot-pop 480ms cubic-bezier(0.2, 0.9, 0.3, 1.35) 1300ms both;
+  animation: pilot-pop 440ms cubic-bezier(0.2, 0.9, 0.3, 1.35) 1840ms both;
 }
 
 @keyframes pilot-pop {
@@ -1833,7 +1886,7 @@ select:focus {
 }
 
 .pilot-intro-progress {
-  margin-top: 8px;
+  margin-top: 6px;
   width: min(60vw, 220px);
   height: 12px;
   border-radius: 999px;
@@ -1841,7 +1894,7 @@ select:focus {
   border: 2px solid #f1e6da;
   overflow: hidden;
   opacity: 0;
-  animation: pilot-fade-in 200ms ease-out 1350ms both;
+  animation: pilot-fade-in 180ms ease-out 1900ms both;
 }
 
 .pilot-intro-progress-fill {
@@ -1852,7 +1905,7 @@ select:focus {
   background: linear-gradient(90deg, #4ecdc4 0%, #ffd93d 50%, #ff6b6b 100%);
   transform-origin: left center;
   transform: scaleX(0);
-  animation: pilot-sweep 520ms cubic-bezier(0.4, 0, 0.2, 1) 1380ms both;
+  animation: pilot-sweep 420ms cubic-bezier(0.4, 0, 0.2, 1) 1940ms both;
 }
 
 @keyframes pilot-fade-in {
@@ -1886,7 +1939,6 @@ select:focus {
   box-shadow: 0 2px 0 #eadfd2;
 }
 
-/* Reduced motion: show the finished frame briefly, then fade */
 .pilot-intro-reduced {
   animation: pilot-intro-skip-fade 160ms ease-out 160ms both;
 }
@@ -1900,7 +1952,9 @@ select:focus {
 .pilot-intro-reduced .pilot-intro-title,
 .pilot-intro-reduced .pilot-intro-tagline,
 .pilot-intro-reduced .pilot-intro-progress,
-.pilot-intro-reduced .pilot-intro-shadow {
+.pilot-intro-reduced .pilot-cannon-seated,
+.pilot-intro-reduced .pilot-cannon-eyes-smile,
+.pilot-intro-reduced .pilot-cannon-mouth-smile {
   opacity: 1;
 }
 
@@ -1908,8 +1962,15 @@ select:focus {
   transform: scaleX(1);
 }
 
-.pilot-intro-reduced .pilot-intro-trail,
-.pilot-intro-reduced .pilot-intro-cloud,
+.pilot-intro-reduced .pilot-cannon-pit,
+.pilot-intro-reduced .pilot-cannon-hollow,
+.pilot-intro-reduced .pilot-cannon-eyes-wait,
+.pilot-intro-reduced .pilot-cannon-mouth-wait,
+.pilot-intro-reduced .pilot-cannon-smoke,
+.pilot-intro-reduced .pilot-cannon-pow,
+.pilot-intro-reduced .pilot-cannon-trail,
+.pilot-intro-reduced .pilot-cannon-impact,
+.pilot-intro-reduced .pilot-cannon-thump,
 .pilot-intro-reduced .pilot-intro-sparkle {
   opacity: 0;
 }
@@ -1919,8 +1980,26 @@ select:focus {
   .pilot-intro * { animation: none !important; }
   .pilot-intro-title,
   .pilot-intro-tagline,
-  .pilot-intro-progress { opacity: 1; }
+  .pilot-intro-progress,
+  .pilot-cannon-seated,
+  .pilot-cannon-eyes-smile,
+  .pilot-cannon-mouth-smile { opacity: 1; }
   .pilot-intro-progress-fill { transform: scaleX(1); }
+  .pilot-cannon-pit,
+  .pilot-cannon-hollow,
+  .pilot-cannon-eyes-wait,
+  .pilot-cannon-mouth-wait,
+  .pilot-cannon-smoke,
+  .pilot-cannon-pow,
+  .pilot-cannon-trail,
+  .pilot-cannon-impact,
+  .pilot-cannon-thump,
+  .pilot-intro-sparkle { opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .pilot-intro-stage { width: min(96vw, 520px); }
+  .pilot-cannon-scene { max-height: 52vh; }
 }
 
 /* Replay intro button */

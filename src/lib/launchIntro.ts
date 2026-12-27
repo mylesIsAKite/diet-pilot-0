@@ -4,10 +4,10 @@
  */
 
 export type LaunchIntroPhase =
-  | "pilot-swoop"
-  | "pilot-wave"
-  | "title-pop"
-  | "exit"
+  | "cannon-ready"
+  | "pit-flight"
+  | "pit-impact"
+  | "smile-bounce"
   | "done";
 
 export interface LaunchPhaseWindow {
@@ -16,15 +16,19 @@ export interface LaunchPhaseWindow {
   endMs: number;
 }
 
-/** Full Pilot timeline (~2.3s): swoop in, wave + hop, title + progress sweep, zoom/fade out. */
+/**
+ * Cannon gag (~2.7s):
+ * ready cannon + empty avocado, pit flies in an arc, thump into the hollow,
+ * Pilot springs back up smiling, then the overlay fades into the site.
+ */
 export const LAUNCH_PHASES: readonly LaunchPhaseWindow[] = [
-  { phase: "pilot-swoop", startMs: 0, endMs: 650 },
-  { phase: "pilot-wave", startMs: 650, endMs: 1200 },
-  { phase: "title-pop", startMs: 1200, endMs: 1850 },
-  { phase: "exit", startMs: 1850, endMs: 2300 },
+  { phase: "cannon-ready", startMs: 0, endMs: 450 },
+  { phase: "pit-flight", startMs: 450, endMs: 1150 },
+  { phase: "pit-impact", startMs: 1150, endMs: 1550 },
+  { phase: "smile-bounce", startMs: 1550, endMs: 2700 },
 ];
 
-export const LAUNCH_INTRO_DURATION_MS = 2300;
+export const LAUNCH_INTRO_DURATION_MS = 2700;
 
 /** Ultra-brief clean fade used when the user prefers reduced motion. */
 export const LAUNCH_REDUCED_MOTION_DURATION_MS = 320;
@@ -58,7 +62,7 @@ export function getLaunchIntroPhase(
   const elapsed = Math.max(0, elapsedMs);
 
   if (options.reducedMotion) {
-    return elapsed >= LAUNCH_REDUCED_MOTION_DURATION_MS ? "done" : "exit";
+    return elapsed >= LAUNCH_REDUCED_MOTION_DURATION_MS ? "done" : "smile-bounce";
   }
 
   for (const window of LAUNCH_PHASES) {

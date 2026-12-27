@@ -15,13 +15,17 @@ describe("Pilot intro component", () => {
   const intro = sources["../../components/PilotIntro.tsx"] ?? "";
   const app = sources["../../App.tsx"] ?? "";
 
-  it("renders Pilot the avocado with the Diet Pilot 0 title and tagline", () => {
+  it("renders the cannon, flying pit, and empty-then-smiling avocado", () => {
     expect(html).toContain('data-testid="pilot-intro"');
-    expect(html).toContain("Pilot the avocado flying in");
-    expect(html).toContain("<svg");
+    expect(html).toContain("pilot-cannon-scene");
+    expect(html).toContain("pilot-cannon-pit");
+    expect(html).toContain("pilot-cannon-hollow");
+    expect(html).toContain("pilot-cannon-seated");
+    expect(html).toContain("pilot-cannon-mouth-smile");
+    expect(html).toContain("POW!");
+    expect(html).toContain("THUMP!");
     expect(html).toContain("Diet Pilot");
     expect(html).toContain("Your friendly fuel co-pilot");
-    expect(html).toContain("pilot-intro-trail");
   });
 
   it("shows a Skip button and skips when tapping anywhere", () => {
