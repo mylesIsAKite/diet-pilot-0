@@ -143,7 +143,7 @@ export function MealPlanView({
           <Utensils size={16} />
           <span>Your rotating meal plan</span>
         </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div className="meal-plan-actions">
           <button
             type="button"
             className="btn btn-primary btn-sm"
@@ -169,7 +169,7 @@ export function MealPlanView({
             className="btn btn-secondary btn-sm"
             onClick={onOpenCart}
           >
-            Auto-delivery Cart
+            Delivery Cart
           </button>
           {locked ? (
             <button

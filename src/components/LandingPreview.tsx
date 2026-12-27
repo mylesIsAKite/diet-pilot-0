@@ -463,7 +463,7 @@ export function LandingPreview({
                 className={`lp-pace-card ${profile.pace === p.id ? "selected" : ""}`}
                 onClick={() => update("pace", p.id)}
               >
-                <div className="display" style={{ fontWeight: 700, fontSize: "1.05rem", textTransform: "uppercase" }}>
+                <div className="display" style={{ fontWeight: 700, fontSize: "1.05rem", textTransform: "none" }}>
                   {p.title}
                 </div>
                 <div className="lp-card-sub">{p.desc}</div>

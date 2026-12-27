@@ -2048,3 +2048,67 @@ select:focus {
     font-size: 1.35rem;
   }
 }
+
+
+/* Final polish: mobile navigation shows every tab, even button rows */
+@media (max-width: 860px) {
+  .hud-nav-inner {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .brand-mark {
+    align-self: flex-start;
+  }
+  .nav-links {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible !important;
+    width: 100%;
+    gap: 6px;
+    padding: 0 0 2px !important;
+  }
+  .nav-links .tier-pill {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 4px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .workout-subtabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .workout-subtab {
+    justify-content: center;
+  }
+  .workout-subtab:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.meal-plan-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .meal-plan-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .meal-plan-actions .btn {
+    width: 100%;
+  }
+}
