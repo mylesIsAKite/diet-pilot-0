@@ -93,10 +93,10 @@ export interface QuizSection {
 }
 
 export const QUIZ_SECTIONS: QuizSection[] = [
-  { id: "profile", label: "01 PROFILE", steps: [0, 1, 2] },
-  { id: "training", label: "02 BODY & TRAINING", steps: [3, 4, 5, 6] },
-  { id: "nutrition", label: "03 NUTRITION & VOLUME", steps: [7, 8, 9, 10] },
-  { id: "protocol", label: "04 YOUR PROTOCOL", steps: [11, 12] },
+  { id: "profile", label: "1 · Profile", steps: [0, 1, 2] },
+  { id: "training", label: "2 · Body & training", steps: [3, 4, 5, 6] },
+  { id: "nutrition", label: "3 · Nutrition", steps: [7, 8, 9, 10] },
+  { id: "protocol", label: "4 · Your plan", steps: [11, 12] },
 ];
 
 export const TOTAL_QUIZ_STEPS = 13;

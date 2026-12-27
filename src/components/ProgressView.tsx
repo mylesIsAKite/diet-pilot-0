@@ -295,7 +295,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
       ? ` (${formatWeightDisplay(photo.weightLbs, state.weightUnit)})`
       : "";
     onShareToCommunity({
-      body: `${photo.caption}${weightTag} — Logged ${photo.dateKey} on Diet Pilot Ø.`,
+      body: `${photo.caption}${weightTag} — Logged ${photo.dateKey} on Diet Pilot 0.`,
       photoDataUrl: photo.photoDataUrl,
       photoFileName: photo.fileName,
     });
@@ -312,7 +312,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
       <div className="progress-header">
         <div>
           <div className="eyebrow">Private · stays on this device</div>
-          <h2 className="workout-hub-title">PROGRESS &amp; STREAK TRACKER</h2>
+          <h2 className="workout-hub-title">Progress &amp; streak tracker</h2>
           <p className="muted">
             Log daily consistency, track weight trend against your goal, and keep private
             progress photos stored only on this device.
@@ -328,8 +328,8 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
       <section className="progress-panel">
         <div className="progress-panel-head">
           <div>
-            <div className="eyebrow">TODAY&apos;S 2-TAP CHECK-IN ({todayKey})</div>
-            <h3>DAILY CONSISTENCY &amp; STREAK</h3>
+            <div className="eyebrow">Today's 2-tap check-in ({todayKey})</div>
+            <h3>Daily consistency &amp; streak</h3>
           </div>
           <div className="streak-stat-pills">
             <div className="streak-stat-box">
@@ -425,7 +425,7 @@ export function ProgressView({ profile, onShareToCommunity }: ProgressViewProps)
         <div className="progress-panel-head">
           <div>
             <div className="eyebrow">Body weight trend</div>
-            <h3>WEIGHT LOG &amp; TREND CHART</h3>
+            <h3>Weight log &amp; trend chart</h3>
           </div>
           <div className="unit-toggle-group">
             <button

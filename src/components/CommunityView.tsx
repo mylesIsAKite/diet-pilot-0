@@ -407,7 +407,7 @@ export function CommunityView({
               )}
 
               <span className="mono" style={{ fontSize: "0.68rem", color: "#3A3A3A" }}>
-                Photo Posts Require Signed Media Release ({MEDIA_RELEASE_VERSION})
+                Photo posts need a signed media release
               </span>
             </div>
 
@@ -432,7 +432,7 @@ export function CommunityView({
                   ) : (
                     <div className="community-release-gate">
                       <p>
-                        <strong>Signature Required:</strong> Before publishing a progress photo, sign our Photo &amp; Marketing Media Release Agreement allowing Diet Pilot Ø to feature your photo in ads &amp; marketing.
+                        <strong>Signature Required:</strong> Before publishing a progress photo, sign our Photo &amp; Marketing Media Release Agreement allowing Diet Pilot 0 to feature your photo in ads &amp; marketing.
                       </p>
                       <button
                         type="button"
@@ -667,7 +667,7 @@ export function CommunityView({
             <div className="modal-header">
               <div>
                 <div className="mono" style={{ fontSize: "0.68rem", color: "#3A3A3A" }}>
-                  Agreement // {MEDIA_RELEASE_VERSION}
+                  Agreement · {MEDIA_RELEASE_VERSION}
                 </div>
                 <h2 id="media-release-title" className="display" style={{ fontSize: "1.2rem", marginTop: 4 }}>
                   Photo &amp; marketing media release agreement
@@ -718,7 +718,7 @@ export function CommunityView({
                 <span>
                   I have read and explicitly consent to the{" "}
                   <strong>Photo &amp; Marketing Media Release Agreement ({MEDIA_RELEASE_VERSION})</strong>,
-                  granting Diet Pilot Ø permission to use my uploaded progress photos, captions, and testimonials in paid ads, social media, website, app store listings, and promotional materials without compensation.
+                  granting Diet Pilot 0 permission to use my uploaded progress photos, captions, and testimonials in paid ads, social media, website, app store listings, and promotional materials without compensation.
                 </span>
               </label>
 

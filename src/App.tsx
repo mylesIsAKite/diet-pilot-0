@@ -19,7 +19,7 @@ import {
 import { CustomizationPanel } from "./components/CustomizationPanel";
 import { GroceryCartView } from "./components/GroceryCartView";
 import { LandingPreview } from "./components/LandingPreview";
-import { LaunchIntro } from "./components/LaunchIntro";
+import { PilotIntro } from "./components/PilotIntro";
 import { MealPlanView } from "./components/MealPlanView";
 import { MuscleExplorer } from "./components/MuscleExplorer";
 import { OnboardingQuiz } from "./components/OnboardingQuiz";
@@ -137,7 +137,7 @@ export function App() {
 
       {/* Launch unlock animation — plays on fresh load */}
       {showLaunchIntro && (
-        <LaunchIntro onComplete={() => setShowLaunchIntro(false)} />
+        <PilotIntro onComplete={() => setShowLaunchIntro(false)} />
       )}
 
       {/* Sticky Monochrome HUD Navbar */}
@@ -149,12 +149,17 @@ export function App() {
             style={{ background: "none", border: "none", cursor: "pointer" }}
             onClick={() => openView("landing")}
           >
-            <PilotMascot size={40} className="brand-mascot" title="Diet Pilot 0 mascot" />
-            <img
-              src="/logo-wordmark.png"
-              alt="DIET PILOT Ø"
-              className="brand-wordmark"
-            />
+            <span
+              className="brand-mascot-tap"
+              title="Replay Pilot intro"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowLaunchIntro(true);
+              }}
+            >
+              <PilotMascot size={40} className="brand-mascot" title="Diet Pilot 0 mascot" />
+            </span>
+            <span className="brand-wordmark-text">Diet Pilot <span>0</span></span>
           </button>
 
           <nav className="nav-links" aria-label="Primary Navigation">
@@ -389,6 +394,9 @@ export function App() {
             </div>
           </div>
           <span className="footer-delivery">Automatic weekly Instacart &amp; DoorDash grocery delivery</span>
+          <button type="button" className="replay-intro-btn" onClick={() => setShowLaunchIntro(true)}>
+            <Sparkles size={14} /> Replay intro
+          </button>
         </div>
       </footer>
     </div>

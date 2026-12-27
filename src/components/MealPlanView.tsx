@@ -240,9 +240,9 @@ export function MealPlanView({
         <div className="eating-system-top">
           <div>
             <div className="mono" style={{ fontSize: "0.72rem", color: "#3A3A3A" }}>
-              Eating System // Tap Any Slot to Swap Live ·{" "}
-              {plan.filteredBaseVariations.toLocaleString()} BASE /{" "}
-              {plan.filteredFormatVariations.toLocaleString()} Format Variations
+              Mix &amp; match · tap any slot to swap ·{" "}
+              {plan.filteredBaseVariations.toLocaleString()} base ·{" "}
+              {plan.filteredFormatVariations.toLocaleString()} format variations
             </div>
             <h3 className="display" style={{ fontSize: "1.08rem", marginTop: 4 }}>
               {activeSauce.name} {activeProtein.name} {activeFormat.label}
@@ -336,14 +336,7 @@ export function MealPlanView({
       )}
 
       {/* Optional Rotating Weekly Healthy Dessert */}
-      <div
-        style={{
-          border: includeWeeklyDessert ? "1px solid var(--fg)" : "1px solid var(--line)",
-          background: "#F7F7F7",
-          padding: 16,
-          marginBottom: 14,
-        }}
-      >
+      <div className={"meal-extra-card" + (includeWeeklyDessert ? " is-on" : "")}>
         <div
           style={{
             display: "flex",
@@ -430,14 +423,7 @@ export function MealPlanView({
       </div>
 
       {/* Optional Rotating On-the-Go Snacks */}
-      <div
-        style={{
-          border: includeOnTheGoSnacks ? "1px solid var(--line-strong)" : "1px solid var(--line)",
-          background: "#F7F7F7",
-          padding: 16,
-          marginBottom: 18,
-        }}
-      >
+      <div className={"meal-extra-card" + (includeOnTheGoSnacks ? " is-on" : "")}>
         <div
           style={{
             display: "flex",

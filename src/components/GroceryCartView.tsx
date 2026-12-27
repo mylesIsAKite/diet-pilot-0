@@ -347,7 +347,7 @@ export function GroceryCartView({
         if (items.length === 0) return null;
         return (
           <div key={aisle} className="aisle-group">
-            <div className="aisle-head">
+            <div className="aisle-header">
               <span>{aisle}</span>
               <span>{items.length} {items.length === 1 ? "item" : "items"}</span>
             </div>

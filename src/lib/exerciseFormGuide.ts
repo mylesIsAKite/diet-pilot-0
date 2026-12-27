@@ -78,9 +78,9 @@ interface PatternTemplate {
 
 const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
   horizontal_push: {
-    patternLabel: "HORIZONTAL PUSH",
-    startLabel: "START // LOADED AT CHEST",
-    finishLabel: "FINISH // CONTROLLED LOCKOUT",
+    patternLabel: "Horizontal Push",
+    startLabel: "Start · Loaded at Chest",
+    finishLabel: "Finish · Controlled Lockout",
     setup: (ex) =>
       `Set your ${ex.equipment.toLowerCase()} station at mid-chest height. Plant both feet flat on the floor and gently pinch your shoulder blades together.`,
     execution: (ex) => [
@@ -97,9 +97,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   vertical_push: {
-    patternLabel: "VERTICAL PUSH",
-    startLabel: "START // AT SHOULDER HEIGHT",
-    finishLabel: "FINISH // STACKED OVERHEAD",
+    patternLabel: "Vertical Push",
+    startLabel: "Start · at Shoulder Height",
+    finishLabel: "Finish · Stacked Overhead",
     setup: (ex) =>
       `Set your ${ex.equipment.toLowerCase()} grip just outside shoulder width. Stack your ribs directly over your hips and squeeze your glutes.`,
     execution: (ex) => [
@@ -116,9 +116,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   horizontal_pull: {
-    patternLabel: "HORIZONTAL PULL",
-    startLabel: "START // FULL ARM REACH",
-    finishLabel: "FINISH // ELBOWS BACK & SQUEEZE",
+    patternLabel: "Horizontal Pull",
+    startLabel: "Start · Full Arm Reach",
+    finishLabel: "Finish · Elbows Back & Squeeze",
     setup: (ex) =>
       `Grip the ${ex.equipment.toLowerCase()} handle with a tall chest and neutral spine. Start with shoulders relaxed forward into a light stretch.`,
     execution: (ex) => [
@@ -135,9 +135,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   vertical_pull: {
-    patternLabel: "VERTICAL PULL",
-    startLabel: "START // FULL OVERHEAD STRETCH",
-    finishLabel: "FINISH // ELBOWS TO RIBS",
+    patternLabel: "Vertical Pull",
+    startLabel: "Start · Full Overhead Stretch",
+    finishLabel: "Finish · Elbows to Ribs",
     setup: (ex) =>
       `Grip the ${ex.equipment.toLowerCase()} bar slightly wider than shoulder width and lock your body in a stable, tall posture.`,
     execution: (ex) => [
@@ -154,9 +154,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   squat: {
-    patternLabel: "LOWER-BODY SQUAT",
-    startLabel: "START // TALL & BRACED",
-    finishLabel: "BOTTOM // PARALLEL DEPTH",
+    patternLabel: "Lower-body Squat",
+    startLabel: "Start · Tall & Braced",
+    finishLabel: "Bottom · Parallel Depth",
     setup: (ex) =>
       `Take a shoulder-width stance with toes turned slightly out (10–20°). Balance weight evenly across your whole foot for this ${ex.equipment.toLowerCase()} movement.`,
     execution: (ex) => [
@@ -173,9 +173,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   hinge: {
-    patternLabel: "HIP HINGE",
-    startLabel: "START // TALL NEUTRAL SPINE",
-    finishLabel: "HINGE // HIPS BACK & STRETCH",
+    patternLabel: "Hip Hinge",
+    startLabel: "Start · Tall Neutral Spine",
+    finishLabel: "Hinge · Hips Back & Stretch",
     setup: (ex) =>
       `Stand tall with feet hip-width apart and knees softly unlocked. Keep your ${ex.equipment.toLowerCase()} load close to your thighs.`,
     execution: (ex) => [
@@ -192,9 +192,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   hip_thrust: {
-    patternLabel: "GLUTE EXTENSION / THRUST",
-    startLabel: "START // HIPS LOWERED",
-    finishLabel: "PEAK // FLAT TABLETOP SQUEEZE",
+    patternLabel: "Glute Extension / Thrust",
+    startLabel: "Start · Hips Lowered",
+    finishLabel: "Peak · Flat Tabletop Squeeze",
     setup: (ex) =>
       `Position your feet so shins are vertical at the top of the ${ex.equipment.toLowerCase()} movement, with chin gently tucked toward your chest.`,
     execution: (ex) => [
@@ -211,9 +211,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   curl: {
-    patternLabel: "ISOLATION CURL",
-    startLabel: "START // FULL STRETCH",
-    finishLabel: "PEAK // CONTROLLED SQUEEZE",
+    patternLabel: "Isolation Curl",
+    startLabel: "Start · Full Stretch",
+    finishLabel: "Peak · Controlled Squeeze",
     setup: (ex) =>
       `Lock your anchor joint in place for this ${ex.equipment.toLowerCase()} curl so only the target hinge moves.`,
     execution: (ex) => [
@@ -230,9 +230,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   tricep_extension: {
-    patternLabel: "TRICEP EXTENSION",
-    startLabel: "START // ELBOWS BENT 90°+",
-    finishLabel: "FINISH // CLEAN LOCKOUT",
+    patternLabel: "Tricep Extension",
+    startLabel: "Start · Elbows Bent 90°+",
+    finishLabel: "Finish · Clean Lockout",
     setup: (ex) =>
       `Pin your upper arms steadily in place for this ${ex.equipment.toLowerCase()} extension — your elbows act like a fixed door hinge.`,
     execution: (ex) => [
@@ -249,9 +249,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   raise_fly: {
-    patternLabel: "ARC RAISE / FLY",
-    startLabel: "START // ARMS LONG & SOFT",
-    finishLabel: "PEAK // CONTROLLED ARC",
+    patternLabel: "Arc Raise / Fly",
+    startLabel: "Start · Arms Long & Soft",
+    finishLabel: "Peak · Controlled Arc",
     setup: (ex) =>
       `Keep a slight, fixed 10–15° bend in your elbows throughout this ${ex.equipment.toLowerCase()} arc so tension stays off the joint.`,
     execution: (ex) => [
@@ -268,9 +268,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   calf_raise: {
-    patternLabel: "ANKLE PLANTARFLEXION",
-    startLabel: "START // DEEP HEEL STRETCH",
-    finishLabel: "PEAK // TALL ON BIG TOES",
+    patternLabel: "Ankle Plantarflexion",
+    startLabel: "Start · Deep Heel Stretch",
+    finishLabel: "Peak · Tall on Big Toes",
     setup: (ex) =>
       `Place the balls of your feet firmly on the edge of the ${ex.equipment.toLowerCase()} platform with heels free to drop.`,
     execution: (ex) => [
@@ -287,9 +287,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   core: {
-    patternLabel: "CORE BRACE / FLEXION",
-    startLabel: "START // RIBS STACKED",
-    finishLabel: "PEAK // BRACED CONTRACTION",
+    patternLabel: "Core Brace / Flexion",
+    startLabel: "Start · Ribs Stacked",
+    finishLabel: "Peak · Braced Contraction",
     setup: (ex) =>
       `Set your pelvis neutral and draw your ribs slightly down before starting this ${ex.equipment.toLowerCase()} core drill.`,
     execution: (ex) => [
@@ -306,9 +306,9 @@ const PATTERN_TEMPLATES: Record<MovementPattern, PatternTemplate> = {
     ],
   },
   forearm: {
-    patternLabel: "GRIP & WRIST STRENGTH",
-    startLabel: "START // FULL WRIST EXTENSION",
-    finishLabel: "FINISH // CONTROLLED GRIP PEAK",
+    patternLabel: "Grip & Wrist Strength",
+    startLabel: "Start · Full Wrist Extension",
+    finishLabel: "Finish · Controlled Grip Peak",
     setup: (ex) =>
       `Stabilize your forearms and shoulders cleanly for this ${ex.equipment.toLowerCase()} grip movement.`,
     execution: (ex) => [

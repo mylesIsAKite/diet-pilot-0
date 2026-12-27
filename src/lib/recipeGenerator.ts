@@ -559,7 +559,7 @@ export function buildMealRecipe(
   return {
     id: `meal_${meal.protein.item.id}_${meal.veggie.item.id}_${meal.carb.item.id}_${meal.sauce.item.id}_${format}`,
     kind: "meal",
-    eyebrow: `COOKING GUIDE // ${meal.formatLabel.toUpperCase()}`,
+    eyebrow: `Cooking guide · ${meal.formatLabel}`,
     title,
     subtitle: `${proteinName} · ${veggieName} · ${carbName} · ${sauceName}`,
     servings,
@@ -725,7 +725,7 @@ export function buildDessertRecipe(
   return {
     id: `dessert_${dessert.id}`,
     kind: "dessert",
-    eyebrow: "COOKING GUIDE // WEEKLY HEALTHY DESSERT",
+    eyebrow: "Cooking guide · Weekly healthy dessert",
     title: dessert.name,
     subtitle: dessert.description,
     servings: n,
@@ -903,8 +903,8 @@ export function buildSnackRecipe(
     id: `snack_${snack.id}`,
     kind: "snack",
     eyebrow: makeAndTake
-      ? "COOKING GUIDE // QUICK MAKE-AND-TAKE SNACK"
-      : "SNACK GUIDE // GRAB-AND-GO",
+      ? "Cooking guide · Quick make-and-take snack"
+      : "Snack guide · Grab-and-go",
     title: snack.name,
     subtitle: snack.description,
     servings: n,

@@ -926,7 +926,7 @@ export interface StarterTemplateSeed {
 export const STARTER_TEMPLATES: StarterTemplateSeed[] = [
   {
     id: "starter_push",
-    name: "PUSH DAY",
+    name: "Push day",
     notes: "Chest, shoulders & triceps hypertrophy rotation.",
     exercises: [
       { exerciseId: "chest_barbell_bench_press", sets: 4, reps: "6-8" },
@@ -938,7 +938,7 @@ export const STARTER_TEMPLATES: StarterTemplateSeed[] = [
   },
   {
     id: "starter_pull",
-    name: "PULL DAY",
+    name: "Pull day",
     notes: "Back width, thickness, rear delts & biceps.",
     exercises: [
       { exerciseId: "back_lat_pulldown", sets: 4, reps: "8-12" },
@@ -951,7 +951,7 @@ export const STARTER_TEMPLATES: StarterTemplateSeed[] = [
   },
   {
     id: "starter_legs",
-    name: "LEG DAY",
+    name: "Leg day",
     notes: "Quads, hamstrings, glutes & calves.",
     exercises: [
       { exerciseId: "quad_barbell_back_squat", sets: 4, reps: "6-8" },
@@ -964,7 +964,7 @@ export const STARTER_TEMPLATES: StarterTemplateSeed[] = [
   },
   {
     id: "starter_full_body_beginner",
-    name: "FULL BODY BEGINNER",
+    name: "Full body beginner",
     notes: "Guided machine-first full-body session — easy to learn, zero guesswork.",
     exercises: [
       { exerciseId: "chest_pec_deck", sets: 3, reps: "12-15" },
@@ -977,7 +977,7 @@ export const STARTER_TEMPLATES: StarterTemplateSeed[] = [
   },
   {
     id: "starter_home_calisthenics",
-    name: "HOME CALISTHENICS",
+    name: "Home calisthenics",
     notes: "Zero-machine bodyweight strength & core protocol anywhere.",
     exercises: [
       { exerciseId: "chest_push_ups", sets: 4, reps: "10-15" },

@@ -1,12 +1,12 @@
 /**
- * Launch unlock animation ("Ø" slash strike) — timing, phases, and skip logic.
+ * Pilot intro animation — timing, phases, and skip logic.
  * Pure helpers so the choreography can be unit-tested without a DOM.
  */
 
 export type LaunchIntroPhase =
-  | "zero-enter"
-  | "slash-strike"
-  | "unlock-flash"
+  | "pilot-swoop"
+  | "pilot-wave"
+  | "title-pop"
   | "exit"
   | "done";
 
@@ -16,15 +16,15 @@ export interface LaunchPhaseWindow {
   endMs: number;
 }
 
-/** Full cinematic timeline (~2.05s). */
+/** Full Pilot timeline (~2.3s): swoop in, wave + hop, title + progress sweep, zoom/fade out. */
 export const LAUNCH_PHASES: readonly LaunchPhaseWindow[] = [
-  { phase: "zero-enter", startMs: 0, endMs: 450 },
-  { phase: "slash-strike", startMs: 450, endMs: 920 },
-  { phase: "unlock-flash", startMs: 920, endMs: 1550 },
-  { phase: "exit", startMs: 1550, endMs: 2050 },
+  { phase: "pilot-swoop", startMs: 0, endMs: 650 },
+  { phase: "pilot-wave", startMs: 650, endMs: 1200 },
+  { phase: "title-pop", startMs: 1200, endMs: 1850 },
+  { phase: "exit", startMs: 1850, endMs: 2300 },
 ];
 
-export const LAUNCH_INTRO_DURATION_MS = 2050;
+export const LAUNCH_INTRO_DURATION_MS = 2300;
 
 /** Ultra-brief clean fade used when the user prefers reduced motion. */
 export const LAUNCH_REDUCED_MOTION_DURATION_MS = 320;

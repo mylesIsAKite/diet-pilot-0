@@ -273,7 +273,7 @@ export function LandingPreview({
                   <div className="stat-label">Macro-scaled Combos</div>
                 </div>
                 <div className="stat-cell">
-                  <div className="stat-value">Auto weekly</div>
+                  <div className="stat-value">Every week</div>
                   <div className="stat-label">Instacart · DoorDash</div>
                 </div>
               </div>
@@ -627,7 +627,7 @@ export function LandingPreview({
               onClick={() => setPIdx((n) => (n + 1) % PROTEINS.length)}
             >
               <span className="mono" style={{ fontSize: "0.68rem", color: "#2E2E2E" }}>
-                01 // PROTEIN (TAP TO SWAP)
+                1 · Protein (tap to swap)
               </span>
               <span className="display" style={{ fontSize: "1rem", fontWeight: 700 }}>
                 {slotProtein.name}
@@ -643,7 +643,7 @@ export function LandingPreview({
               onClick={() => setVIdx((n) => (n + 1) % VEGGIES.length)}
             >
               <span className="mono" style={{ fontSize: "0.68rem", color: "#2E2E2E" }}>
-                02 // VEGGIE (TAP TO SWAP)
+                2 · Veggie (tap to swap)
               </span>
               <span className="display" style={{ fontSize: "1rem", fontWeight: 700 }}>
                 {slotVeggie.name}
@@ -675,7 +675,7 @@ export function LandingPreview({
               onClick={() => setSIdx((n) => (n + 1) % SAUCES.length)}
             >
               <span className="mono" style={{ fontSize: "0.68rem", color: "#2E2E2E" }}>
-                04 // SAUCE (TAP TO SWAP)
+                4 · Sauce (tap to swap)
               </span>
               <span className="display" style={{ fontSize: "1rem", fontWeight: 700 }}>
                 {slotSauce.name}

@@ -322,7 +322,7 @@ export function ExerciseFormModal({
         <div className="recipe-modal-head">
           <div>
             <div className="recipe-eyebrow">
-              Form Visual Guide // {guide.patternLabel}
+              Form guide · {guide.patternLabel}
             </div>
             <h2 id="form-modal-title" className="recipe-title display">
               {exercise.name}
