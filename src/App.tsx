@@ -19,12 +19,11 @@ import {
 import { CustomizationPanel } from "./components/CustomizationPanel";
 import { GroceryCartView } from "./components/GroceryCartView";
 import { LandingPreview } from "./components/LandingPreview";
-import { PilotIntro } from "./components/PilotIntro";
+import { LaunchIntro } from "./components/LaunchIntro";
 import { MealPlanView } from "./components/MealPlanView";
 import { MuscleExplorer } from "./components/MuscleExplorer";
 import { OnboardingQuiz } from "./components/OnboardingQuiz";
 import { ProgressView } from "./components/ProgressView";
-import { PilotMascot } from "./components/PilotMascot";
 import { buildGroceryList } from "./lib/groceryCart";
 import { generateWeeklyPlan } from "./lib/mealGenerator";
 import {
@@ -128,16 +127,9 @@ export function App() {
 
   return (
     <div className="app-root">
-      {/* Soft animated pastel background blobs */}
-      <div className="bg-blobs" aria-hidden="true">
-        <span className="bg-blob bg-blob-coral" />
-        <span className="bg-blob bg-blob-mint" />
-        <span className="bg-blob bg-blob-yellow" />
-      </div>
-
       {/* Launch unlock animation — plays on fresh load */}
       {showLaunchIntro && (
-        <PilotIntro onComplete={() => setShowLaunchIntro(false)} />
+        <LaunchIntro onComplete={() => setShowLaunchIntro(false)} />
       )}
 
       {/* Sticky Monochrome HUD Navbar */}
@@ -149,17 +141,11 @@ export function App() {
             style={{ background: "none", border: "none", cursor: "pointer" }}
             onClick={() => openView("landing")}
           >
-            <span
-              className="brand-mascot-tap"
-              title="Replay Pilot intro"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowLaunchIntro(true);
-              }}
-            >
-              <PilotMascot size={40} className="brand-mascot" title="Diet Pilot 0 mascot" />
-            </span>
-            <span className="brand-wordmark-text">Diet Pilot <span>0</span></span>
+            <img
+              className="brand-wordmark"
+              src="./logo-wordmark-light.png"
+              alt="Diet Pilot 0"
+            />
           </button>
 
           <nav className="nav-links" aria-label="Primary Navigation">
@@ -387,10 +373,14 @@ export function App() {
       <footer className="footer">
         <div className="container footer-inner">
           <div className="footer-brand">
-            <PilotMascot size={56} className="footer-mascot" title="Diet Pilot 0 mascot" />
+            <img
+              className="footer-wordmark"
+              src="./logo-wordmark-light.png"
+              alt="Diet Pilot 0"
+            />
             <div>
               <div className="footer-name">Diet Pilot 0</div>
-              <div className="footer-tag">Friendly meal plans, tracking &amp; beginner workouts</div>
+              <div className="footer-tag">Meal plans, calorie tracking &amp; beginner workouts</div>
             </div>
           </div>
           <span className="footer-delivery">Automatic weekly Instacart &amp; DoorDash grocery delivery</span>

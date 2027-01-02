@@ -2,6 +2,10 @@ import {
   ArrowRight,
 
   BookOpen,
+  ClipboardList,
+  Cookie,
+  Dumbbell,
+  HeartHandshake,
   Check,
   Flame,
   RefreshCw,
@@ -12,7 +16,6 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { RecipeModal } from "./RecipeModal";
-import { PilotMascot, PlayIcon } from "./PilotMascot";
 import {
   buildDessertRecipe,
   buildMealComponentsFromSlots,
@@ -184,22 +187,26 @@ export function LandingPreview({
               </div>
             </div>
 
-            {/* Meet Pilot mascot card */}
-            <div className="pilot-hero-card">
-              <div className="pilot-hero-mascot-wrap">
-                <span className="pilot-speech">Hi! I&apos;m Pilot 🥑</span>
-                <PilotMascot size={210} className="pilot-hero-mascot" mood="cheer" />
-              </div>
-              <div className="pilot-hero-card-title">Meet Pilot, your food &amp; fitness buddy</div>
-              <p className="pilot-hero-card-copy">
-                No judgment, no confusing charts. Just tasty meals, easy workouts,
-                and groceries that show up every week.
+            <div className="hero-side">
+            {/* Brand panel with the official DIET PILOT Ø wordmark */}
+            <div className="hero-brand-card">
+              <span className="hero-brand-eyebrow">The Diet Pilot 0 method</span>
+              <img
+                className="hero-brand-wordmark"
+                src="./logo-wordmark-light.png"
+                alt="Diet Pilot 0"
+              />
+              <div className="hero-brand-rule" aria-hidden="true" />
+              <p className="hero-brand-copy">
+                A considered approach to eating and training: precisely matched
+                meals, effortless tracking, guided beginner workouts, and
+                groceries delivered to your door every week.
               </p>
-              <div className="pilot-hero-chips">
-                <span className="pilot-chip pilot-chip-coral"><PlayIcon name="calories" size={18} /> Calorie tracker</span>
-                <span className="pilot-chip pilot-chip-mint"><PlayIcon name="groceries" size={18} /> Auto groceries</span>
-                <span className="pilot-chip pilot-chip-yellow"><PlayIcon name="beginner" size={18} /> Beginner friendly</span>
-              </div>
+              <ul className="hero-brand-list">
+                <li><Flame size={15} /> Calorie &amp; macro tracking</li>
+                <li><Truck size={15} /> Automatic weekly groceries</li>
+                <li><Dumbbell size={15} /> Beginner-friendly workouts</li>
+              </ul>
             </div>
 
             {/* Live Hero Telemetry Card */}
@@ -278,6 +285,7 @@ export function LandingPreview({
                 </div>
               </div>
             </div>
+            </div>
           </div>
         </div>
       </section>
@@ -296,7 +304,7 @@ export function LandingPreview({
           <div className="lp-feature-grid">
             <div className="lp-feature-card">
               <span className="lp-feature-icon lp-feature-icon-coral">
-                <PlayIcon name="calories" size={44} />
+                <Flame size={44} strokeWidth={1.25} />
               </span>
               <div className="lp-feature-title">Calorie &amp; Macro Tracker</div>
               <p className="lp-feature-copy">
@@ -316,7 +324,7 @@ export function LandingPreview({
 
             <div className="lp-feature-card">
               <span className="lp-feature-icon lp-feature-icon-mint">
-                <PlayIcon name="groceries" size={44} />
+                <Truck size={44} strokeWidth={1.25} />
               </span>
               <div className="lp-feature-title">Automatic Weekly Groceries</div>
               <p className="lp-feature-copy">
@@ -336,7 +344,7 @@ export function LandingPreview({
 
             <div className="lp-feature-card">
               <span className="lp-feature-icon lp-feature-icon-yellow">
-                <PlayIcon name="workout" size={44} />
+                <Dumbbell size={44} strokeWidth={1.25} />
               </span>
               <div className="lp-feature-title">Beginner Workouts &amp; Muscle Map</div>
               <p className="lp-feature-copy">
@@ -371,11 +379,11 @@ export function LandingPreview({
           <div className="how-grid">
             <div className="how-card">
               <span className="how-step how-step-coral">1</span>
-              <span className="how-icon"><PlayIcon name="quiz" size={46} /></span>
+              <span className="how-icon"><ClipboardList size={46} strokeWidth={1.25} /></span>
               <h3 className="how-title">Take the quick quiz</h3>
               <p className="how-copy">
                 Tell us your goal, foods you love or skip, and how much time you
-                have. Pilot turns it into your calorie and macro targets.
+                have. Your answers become your calorie and macro targets.
               </p>
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => onOpenSection("quiz")}>
                 Take 60-sec quiz <ArrowRight size={13} />
@@ -383,7 +391,7 @@ export function LandingPreview({
             </div>
             <div className="how-card">
               <span className="how-step how-step-mint">2</span>
-              <span className="how-icon"><PlayIcon name="groceries" size={46} /></span>
+              <span className="how-icon"><Truck size={46} strokeWidth={1.25} /></span>
               <h3 className="how-title">Get your weekly plan</h3>
               <p className="how-copy">
                 A rotating meal plan with optional on-the-go snacks and a weekly
@@ -395,7 +403,7 @@ export function LandingPreview({
             </div>
             <div className="how-card">
               <span className="how-step how-step-yellow">3</span>
-              <span className="how-icon"><PlayIcon name="workout" size={46} /></span>
+              <span className="how-icon"><Dumbbell size={46} strokeWidth={1.25} /></span>
               <h3 className="how-title">Groceries arrive, you train</h3>
               <p className="how-copy">
                 Link your card once and your groceries order automatically every
@@ -421,22 +429,22 @@ export function LandingPreview({
           </div>
           <div className="love-grid">
             <div className="love-card">
-              <span className="love-icon love-icon-coral"><PlayIcon name="beginner" size={38} /></span>
+              <span className="love-icon love-icon-coral"><HeartHandshake size={38} strokeWidth={1.25} /></span>
               <h3 className="love-title">Zero intimidation</h3>
               <p className="love-copy">Beginner mode, simple words, and form visuals for every exercise. No gym experience needed.</p>
             </div>
             <div className="love-card">
-              <span className="love-icon love-icon-mint"><PlayIcon name="calories" size={38} /></span>
+              <span className="love-icon love-icon-mint"><Flame size={38} strokeWidth={1.25} /></span>
               <h3 className="love-title">Judgment-free tracking</h3>
               <p className="love-copy">Log meals in about two seconds. Go past your goal one day? It&apos;s just one data point, and tomorrow starts fresh.</p>
             </div>
             <div className="love-card">
-              <span className="love-icon love-icon-yellow"><PlayIcon name="snack" size={38} /></span>
+              <span className="love-icon love-icon-yellow"><Cookie size={38} strokeWidth={1.25} /></span>
               <h3 className="love-title">Snacks &amp; dessert included</h3>
               <p className="love-copy">Turn on-the-go snacks and a weekly healthy dessert on or off anytime. Eating well should still be fun.</p>
             </div>
             <div className="love-card">
-              <span className="love-icon love-icon-coral"><PlayIcon name="groceries" size={38} /></span>
+              <span className="love-icon love-icon-coral"><Truck size={38} strokeWidth={1.25} /></span>
               <h3 className="love-title">Groceries on autopilot</h3>
               <p className="love-copy">Automatic weekly Instacart &amp; DoorDash grocery delivery matched to your plan and budget. No weekly clicking.</p>
             </div>
@@ -1024,12 +1032,11 @@ export function LandingPreview({
               <div className="lp-section-num">Got questions?</div>
               <h2 className="lp-section-title">Frequently asked questions</h2>
             </div>
-            <PilotMascot size={96} className="faq-mascot" />
           </div>
           <div className="faq-list">
             <details className="faq-item" open>
               <summary>Is Diet Pilot 0 good for total beginners?</summary>
-              <p>Yes! Beginner mode adds friendly cues and step-by-step form guides, and the muscle map shows you exactly what each exercise works.</p>
+              <p>Yes. Beginner mode adds friendly cues and step-by-step form guides, and the muscle map shows you exactly what each exercise works.</p>
             </details>
             <details className="faq-item">
               <summary>How does automatic weekly grocery ordering work?</summary>

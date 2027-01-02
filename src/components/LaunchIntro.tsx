@@ -77,7 +77,6 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
     <div
       className={className}
       role="presentation"
-      aria-hidden="true"
       onPointerDown={skip}
     >
       <div className="launch-grid" />
@@ -92,8 +91,16 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
         >
           <defs>
             <linearGradient id="launch-slash-trail" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="#000000" stopOpacity="0" />
-              <stop offset="100%" stopColor="#000000" stopOpacity="0.55" />
+              <stop offset="0%" stopColor="#C9CDD3" stopOpacity="0" />
+              <stop offset="100%" stopColor="#F4F5F7" stopOpacity="0.6" />
+            </linearGradient>
+            {/* Subtle silver metallic sheen for the Ø */}
+            <linearGradient id="launch-silver" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#8E939B" />
+              <stop offset="28%" stopColor="#F7F8F9" />
+              <stop offset="50%" stopColor="#B9BDC4" />
+              <stop offset="72%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#9BA0A8" />
             </linearGradient>
             <clipPath id="launch-slash-clip">
               <rect x="0" y="0" width="240" height="240" />
@@ -101,7 +108,7 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
           </defs>
 
           {/* Corner reticle ticks */}
-          <g className="launch-reticle" stroke="#000000" strokeWidth="1">
+          <g className="launch-reticle" stroke="#B9BDC4" strokeWidth="1">
             <path d="M28 44 V28 H44" />
             <path d="M196 28 H212 V44" />
             <path d="M212 196 V212 H196" />
@@ -109,8 +116,8 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
           </g>
 
           {/* Shockwave rings */}
-          <circle className="launch-shock launch-shock-1" cx="120" cy="120" r="58" stroke="#000000" strokeWidth="1" />
-          <circle className="launch-shock launch-shock-2" cx="120" cy="120" r="58" stroke="#000000" strokeWidth="1" />
+          <circle className="launch-shock launch-shock-1" cx="120" cy="120" r="58" stroke="#C9CDD3" strokeWidth="1" />
+          <circle className="launch-shock launch-shock-2" cx="120" cy="120" r="58" stroke="#C9CDD3" strokeWidth="1" />
 
           {/* The 0 — geometric tall oval */}
           <ellipse
@@ -119,7 +126,7 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
             cy="120"
             rx="46"
             ry="64"
-            stroke="#000000"
+            stroke="url(#launch-silver)"
             strokeWidth="7"
             pathLength={1}
           />
@@ -142,7 +149,7 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
                 y1="186"
                 x2="170"
                 y2="54"
-                stroke="#000000"
+                stroke="url(#launch-silver)"
                 strokeWidth="7"
                 strokeLinecap="butt"
               />
@@ -152,13 +159,13 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
 
         <div className="launch-wordmark-wrap">
           <img
-            src="/logo-wordmark.png"
+            src="./logo-wordmark-light.png"
             alt=""
             className="launch-wordmark"
           />
           <div className="launch-status">
             <span className="launch-status-line" />
-            <span>Let's go!</span>
+            <span>Precision nutrition &amp; training</span>
             <span className="launch-status-line" />
           </div>
         </div>
@@ -166,7 +173,17 @@ export function LaunchIntro({ onComplete }: LaunchIntroProps) {
 
       <div className="launch-flash" />
 
-      <div className="launch-skip-hint">Tap to skip</div>
+      <button
+        type="button"
+        className="launch-skip-btn"
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          skip();
+        }}
+      >
+        Skip
+      </button>
     </div>
   );
 }

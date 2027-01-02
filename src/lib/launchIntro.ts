@@ -1,13 +1,13 @@
 /**
- * Pilot intro animation — timing, phases, and skip logic.
+ * Launch unlock animation ("Ø" slash strike) — timing, phases, and skip logic.
  * Pure helpers so the choreography can be unit-tested without a DOM.
  */
 
 export type LaunchIntroPhase =
-  | "cannon-ready"
-  | "pit-flight"
-  | "pit-impact"
-  | "smile-bounce"
+  | "zero-enter"
+  | "slash-strike"
+  | "unlock-flash"
+  | "exit"
   | "done";
 
 export interface LaunchPhaseWindow {
@@ -16,19 +16,15 @@ export interface LaunchPhaseWindow {
   endMs: number;
 }
 
-/**
- * Cannon gag (~2.7s):
- * ready cannon + empty avocado, pit flies in an arc, thump into the hollow,
- * Pilot springs back up smiling, then the overlay fades into the site.
- */
+/** Full cinematic timeline (~2.05s). */
 export const LAUNCH_PHASES: readonly LaunchPhaseWindow[] = [
-  { phase: "cannon-ready", startMs: 0, endMs: 450 },
-  { phase: "pit-flight", startMs: 450, endMs: 1150 },
-  { phase: "pit-impact", startMs: 1150, endMs: 1550 },
-  { phase: "smile-bounce", startMs: 1550, endMs: 2700 },
+  { phase: "zero-enter", startMs: 0, endMs: 450 },
+  { phase: "slash-strike", startMs: 450, endMs: 920 },
+  { phase: "unlock-flash", startMs: 920, endMs: 1550 },
+  { phase: "exit", startMs: 1550, endMs: 2050 },
 ];
 
-export const LAUNCH_INTRO_DURATION_MS = 2700;
+export const LAUNCH_INTRO_DURATION_MS = 2050;
 
 /** Ultra-brief clean fade used when the user prefers reduced motion. */
 export const LAUNCH_REDUCED_MOTION_DURATION_MS = 320;
@@ -62,7 +58,7 @@ export function getLaunchIntroPhase(
   const elapsed = Math.max(0, elapsedMs);
 
   if (options.reducedMotion) {
-    return elapsed >= LAUNCH_REDUCED_MOTION_DURATION_MS ? "done" : "smile-bounce";
+    return elapsed >= LAUNCH_REDUCED_MOTION_DURATION_MS ? "done" : "exit";
   }
 
   for (const window of LAUNCH_PHASES) {

@@ -1,6 +1,5 @@
 import { Check, Flame, Link2, PackageCheck, Pencil, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { BarcodeScannerModal, FoodSearchBox } from "./FoodLookup";
-import { PilotMascot } from "./PilotMascot";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   addEntry,
@@ -219,7 +218,6 @@ export function CalorieTrackerView({ profile, plan }: CalorieTrackerViewProps) {
   return (
     <div className="calorie-shell">
       <div className="progress-header calorie-header">
-        <PilotMascot size={84} className="calorie-header-mascot" mood="cheer" />
         <div className="calorie-header-copy">
           <div className="eyebrow">Daily food log · judgment-free</div>
           <h2 className="workout-hub-title">Calorie &amp; Macro Tracker</h2>

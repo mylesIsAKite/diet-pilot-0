@@ -42,13 +42,12 @@ describe("Calorie tracker component wiring", () => {
     expect(appSource).toContain('| "calories"');
   });
 
-  it("features the Pilot mascot and the playful landing sections", () => {
-    expect(landing).toContain("<PilotMascot");
+  it("keeps the landing sections", () => {
     expect(landing).toContain("How it works");
     expect(landing).toContain("Why people love it");
     expect(landing).toContain('<details className="faq-item"');
     expect(landing).toContain("$14.99/mo");
-    expect(appSource).toContain("bg-blob-coral");
+    expect(landing).toContain("hero-brand-card");
   });
 
   it("surfaces the built-in calorie & macro tracker on the landing page", () => {

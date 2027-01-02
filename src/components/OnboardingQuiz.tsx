@@ -683,7 +683,7 @@ export function OnboardingQuiz({
         {/* Top Navigation & 4-Section Segmented Progress Bar */}
         <div className="quiz-topbar">
           <div className="quiz-brand-row">
-            <span className="brand-wordmark-text quiz-brand-logo">Diet Pilot <span>0</span></span>
+            <img className="brand-wordmark quiz-brand-logo" src="./logo-wordmark-light.png" alt="Diet Pilot 0" />
           </div>
           <div className="quiz-topbar-row">
             <button
